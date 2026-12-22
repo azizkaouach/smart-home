@@ -24,10 +24,11 @@ def create_app():
     @app.post("/api/command")
     def command():
         """A sentence from the chat box."""
-        text = json_body().get("text")
+        body = json_body()
+        text = body.get("text")
         if not isinstance(text, str) or not text.strip():
             return jsonify(error="Type something first."), 400
-        result = interpret(text)
+        result = interpret(text, linguistics=body.get("linguistics") is not False)
         if result["device"]:
             house.apply(result["device"], result["action"], result["room"])
         state = house.state()

@@ -1,8 +1,8 @@
 import pytest
 
 from app import create_app
-from assistant import interpret
 from house import House
+from keyword_baseline import interpret
 
 
 def test_window_opens_and_closes():
@@ -48,16 +48,16 @@ def test_impossible_actions_are_rejected(device, action, room):
     ("Turn off the oven", "oven", "off"),
     ("close the door please", "door", "close"),
 ])
-def test_placeholder_understands_simple_commands(text, device, action):
+def test_baseline_understands_simple_commands(text, device, action):
     result = interpret(text)
     assert (result["device"], result["action"]) == (device, action)
 
 
-def test_placeholder_finds_the_room():
+def test_baseline_finds_the_room():
     assert interpret("turn on the kitchen light")["room"] == "kitchen"
 
 
-def test_placeholder_admits_when_it_does_not_understand():
+def test_baseline_admits_when_it_does_not_understand():
     assert interpret("tell me a story")["device"] is None
 
 

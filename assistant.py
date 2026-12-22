@@ -1,69 +1,96 @@
-"""PLACEHOLDER language understanding: plain keyword matching.
+"""Understands a sentence and writes the reply.
 
-It exists so the web page can be tried before the real NLP is built. It looks
-for words and ignores meaning, so it gets many sentences wrong:
-
-    "Don't open the window"   -> opens the window   (ignores negation)
-    "The window won't open!"  -> opens the window   (misses the complaint)
-
-Step 2 replaces interpret() with a trained classifier, and step 3 adds the
-linguistic rules. Keep the same return format and nothing else has to change.
+The classifiers guess first. With linguistics on, the rules then check the guess
+and may correct it. With linguistics off, the guess is used as it is.
 """
 import re
+from functools import lru_cache
 
-DEVICE_WORDS = {
-    "window": "window", "door": "door", "oven": "oven",
-    "light": "lights", "lights": "lights", "lamp": "lights", "lamps": "lights",
-    "thermostat": "thermostat", "heating": "thermostat", "temperature": "thermostat",
-}
-ACTION_WORDS = {
-    "lights": {"on": "on", "off": "off"},
-    "oven": {"on": "on", "off": "off"},
-    "window": {"open": "open", "close": "close", "shut": "close"},
-    "door": {"open": "open", "close": "close", "shut": "close"},
-    "thermostat": {"up": "up", "raise": "up", "increase": "up",
-                   "down": "down", "lower": "down", "decrease": "down"},
-}
-# Used only when no device is named: "It's freezing in here".
-FEELING_WORDS = {
-    "freezing": "up", "cold": "up", "chilly": "up",
-    "hot": "down", "boiling": "down", "warm": "down",
+from classifier import CHOSEN_ALPHA, CHOSEN_FEATURES, build, load
+from house import ROOMS
+from keyword_baseline import DEVICE_WORDS
+from rules import analyse
+
+# Below this confidence the house asks instead of acting (see compare_models.py).
+MINIMUM_CONFIDENCE = 0.40
+
+ACTIONS = {
+    "lights_on": ("lights", "on"), "lights_off": ("lights", "off"),
+    "window_open": ("window", "open"), "window_close": ("window", "close"),
+    "door_open": ("door", "open"), "door_close": ("door", "close"),
+    "oven_on": ("oven", "on"), "oven_off": ("oven", "off"),
+    "heat_up": ("thermostat", "up"), "heat_down": ("thermostat", "down"),
 }
 
 
-def interpret(text):
-    """Return the device, action and room, plus the words that decided it."""
+@lru_cache
+def models():
+    """Train both classifiers once, the first time they are needed."""
+    rows = load("training.csv")
+    texts = [row["text"] for row in rows]
+    return {target: build(CHOSEN_FEATURES, CHOSEN_ALPHA).fit(texts, [row[target] for row in rows])
+            for target in ("intent", "sentiment")}
+
+
+def classify(text):
+    """Return the most likely intent, how sure the model is, and the sentiment."""
+    chances = models()["intent"].predict_proba([text])[0]
+    best = chances.argmax()
+    return (str(models()["intent"].classes_[best]), float(chances[best]),
+            str(models()["sentiment"].predict([text])[0]))
+
+
+def interpret(text, linguistics=True):
+    guess, confidence, guessed_sentiment = classify(text)
+    rules = analyse(text) if linguistics else {"act": None, "intent": None, "sentiment": None, "reasons": []}
+    intent = rules["intent"] or guess
+    sentiment = rules["sentiment"] or guessed_sentiment
     lowered = text.lower()
-    words = re.findall(r"[a-z']+", lowered)
-    room = next((r for r in ("living room", "kitchen") if r in lowered), None)
+    words = re.findall(r"[a-z]+", lowered)
+    mentioned = next((DEVICE_WORDS[word] for word in words if word in DEVICE_WORDS), None)
+    sure = rules["intent"] is not None or confidence >= MINIMUM_CONFIDENCE
+    device, action = ACTIONS.get(intent, (None, None)) if sure else (None, None)
+    return {
+        "linguistics": linguistics,
+        "guess": guess, "confidence": confidence, "guessed_sentiment": guessed_sentiment,
+        "act": rules["act"], "reasons": rules["reasons"],
+        "intent": intent, "sure": sure, "sentiment": sentiment,
+        "device": device, "action": action, "mentioned": mentioned,
+        "room": next((room for room in ROOMS if room in lowered), None),
+    }
 
-    for device_word in words:
-        device = DEVICE_WORDS.get(device_word)
-        if device is None:
-            continue
-        for action_word in words:
-            action = ACTION_WORDS[device].get(action_word)
-            if action:
-                return {"device": device, "action": action,
-                        "room": room if device == "lights" else None,
-                        "matched": [action_word, device_word]}
 
-    for word in words:
-        if word in FEELING_WORDS:
-            return {"device": "thermostat", "action": FEELING_WORDS[word],
-                    "room": None, "matched": [word]}
+def describe(device, state):
+    if device == "lights":
+        return " and ".join(f"the {room} light is {value}" for room, value in state["lights"].items())
+    if device == "thermostat":
+        return f"the thermostat is at {state['thermostat']}°C"
+    return f"the {device} is {state[device]}"
 
-    return {"device": None, "action": None, "room": None, "matched": []}
+
+def sentence(text):
+    return text[0].upper() + text[1:] + "."
 
 
 def reply_for(result, state):
     """The sentence the assistant says back."""
-    device, action = result["device"], result["action"]
-    if device is None:
-        return "I didn't understand that. What would you like me to change?"
-    if device == "thermostat":
-        return f"The thermostat is now at {state['thermostat']}°C."
-    if device == "lights":
-        where = f"{result['room']} light is" if result["room"] else "lights are"
-        return f"The {where} now {action}."
-    return f"The {device} is now {state[device]}."
+    intent, mentioned = result["intent"], result["mentioned"]
+    opening = "I'm sorry about that. " if result["sentiment"] == "negative" else ""
+
+    if not result["sure"]:
+        return opening + "I'm not sure what you mean. What would you like me to do?"
+    if result["device"] == "lights" and result["room"]:
+        return opening + f"The {result['room']} light is now {result['action']}."
+    if result["device"]:
+        return opening + sentence(describe(result["device"], state))
+    if intent == "ask_state":
+        devices = [mentioned] if mentioned else ["window", "door", "oven", "lights", "thermostat"]
+        return opening + sentence(", ".join(describe(device, state) for device in devices))
+    if intent == "report_problem":
+        about = f"the {mentioned}" if mentioned else "it"
+        return f"I'm sorry about that. What would you like me to do about {about}?"
+    if intent == "forbid":
+        return opening + "Okay, I won't change anything."
+    if intent == "praise":
+        return "Thank you, I'm glad you like it!"
+    return opening + "I can only help with the lights, heating, door, window and oven."

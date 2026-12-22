@@ -10,6 +10,12 @@ ourselves, honestly. The instructor may ask to see our prompts, so keep the chat
 | 2026-12-22 | An idea that stands out for the smart-home topic | Project question, five linguistic requirements, experiment plan, work split | _to fill in_ | _to fill in_ |
 | 2026-12-22 | Questions before coding | A choice of languages, tools, way of working and LLM use. We chose English, Python with a simple page, step-by-step work, and an online LLM for comparison | _to fill in_ | _to fill in_ |
 | 2026-12-22 | Start with the web page, with an interactive 3D house (the 3D house was our idea) | All the code for step 1, the tests, and the first version of these documents | _to fill in_ | _to fill in_ |
+| 2026-12-22 | Use a public dataset and generated sentences instead of a large survey (our suggestion) | Checked what MASSIVE contains, wrote the generated sentences and first labels, the build script, a survey (later dropped) and the labelling guide | _to fill in_ | _to fill in_ |
+| 2026-12-22 | Drop the survey to save time, generate the test sentences, and check the training sentences for us | Reviewed all training sentences (8 changes, listed in `data/LABELLING_GUIDE.md`), wrote 108 test sentences and selected 38 from MASSIVE | _to fill in_ | We rejected the suggested survey because it would take too long |
+| 2026-12-22 | Build the classifiers | The intent and sentiment classifiers, model comparison, evaluation script and first results (measured by running `evaluate.py`) | _to fill in_ | _to fill in_ |
+| 2026-12-22 | Write the linguistic rules (we asked the AI to do it instead of sending our own list) | `rules.py`, the ON/OFF switch, the reasoning panel, and before/after results (measured by running `evaluate.py`) | _to fill in_ | _to fill in_ |
+| 2026-12-22 | We tested the site and found that "the oven made the room so hott!!!" turned the oven on | Found the cause and added two rules (event, comfort) with tests | Tried the sentence on the site | We found this error in the AI's first rules and had it corrected |
+| 2026-12-22 | "It's not cold in here" raised the heating. We decided that it should lower it | Wrote our decision as a rule, with tests, and added the "not too cold" case | _to fill in_ | The meaning of the rule was our decision |
 
 ## Still needed
 

@@ -1,0 +1,37 @@
+INTENT, % correct
+                              n        keywords      classifier         + rules
+all                         146             33%             62%             73%
+generated                   108             20%             53%             67%
+massive                      38             68%             89%             89%
+macro-F1, all sentences                    0.29            0.60            0.70
+
+INTENT, % correct by challenge
+                              n        keywords      classifier         + rules
+(none)                       69             57%             77%             78%
+contrast                      6             50%             67%             83%
+idiom                         3              0%             67%             67%
+indirect                     26              0%             23%             23%
+irony                         3              0%             67%            100%
+keyword_trap                 18             22%             61%             89%
+negation                     12              0%             42%            100%
+typo                          9             22%             89%             89%
+
+SENTIMENT, % correct
+                              n  always neutral      classifier         + rules
+all                         146             64%             76%             85%
+generated                   108             52%             68%             80%
+massive                      38            100%            100%            100%
+negative                     29              0%             52%             62%
+neutral                      94            100%             96%             96%
+positive                     23              0%             26%             70%
+macro-F1, all sentences                    0.26            0.61            0.79
+
+WHAT THE RULES CHANGED
+intent      fixed  19   broke   4
+sentiment   fixed  15   broke   2
+
+WHAT THE HOUSE WOULD DO, out of 146
+                wrong actions   asks instead
+keywords                   23              0
+classifier                 19             30
++ rules                     7             25

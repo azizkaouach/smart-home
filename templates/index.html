@@ -19,10 +19,23 @@
       <div id="house"></div>
       <p id="hint">Drag to look around. Click a device to use it.</p>
       <div id="tooltip" hidden></div>
+      <section id="reasoning" aria-labelledby="reasoning-title" hidden>
+        <h2 id="reasoning-title">How I understood it</h2>
+        <dl>
+          <dt>Classifier guess</dt><dd id="r-guess"></dd>
+          <dt>Dialogue act</dt><dd id="r-act"></dd>
+          <dt>Rules used</dt><dd><ul id="r-reasons"></ul></dd>
+          <dt>Final answer</dt><dd id="r-final"></dd>
+        </dl>
+      </section>
     </section>
 
     <aside>
       <h1>Smart Home Assistant</h1>
+      <label class="switch">
+        <input type="checkbox" role="switch" id="linguistics" checked>
+        Use linguistic rules
+      </label>
 
       <section class="chat" aria-label="Chat">
         <ol id="messages" aria-live="polite">

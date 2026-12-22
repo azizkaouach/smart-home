@@ -1,0 +1,524 @@
+id,text,intent,request_type,sentiment,source,checked_by
+1,Is the window open?,ask_state,,neutral,generated,AI
+2,Is the door closed?,ask_state,,neutral,generated,AI
+3,Is the oven on?,ask_state,,neutral,generated,AI
+4,Are the lights on in the kitchen?,ask_state,,neutral,generated,AI
+5,What's the temperature in here?,ask_state,,neutral,generated,AI
+6,How warm is it inside?,ask_state,,neutral,generated,AI
+7,Did I leave the oven on?,ask_state,,neutral,generated,AI
+8,Did you close the window?,ask_state,,neutral,generated,AI
+9,Is the front door shut?,ask_state,,neutral,generated,AI
+10,Which lights are on?,ask_state,,neutral,generated,AI
+11,Did I forget to turn off the lights?,ask_state,,neutral,generated,AI
+12,Is the oven still on?,ask_state,,neutral,generated,AI
+13,Have you closed the door?,ask_state,,neutral,generated,AI
+14,What is the thermostat set to?,ask_state,,neutral,generated,AI
+15,Can you tell me if the window is open?,ask_state,,neutral,generated,AI
+16,Do you know whether the oven is off?,ask_state,,neutral,generated,AI
+17,Is anything still switched on?,ask_state,,neutral,generated,AI
+18,Has the oven been turned off?,ask_state,,neutral,generated,AI
+19,Is it warmer in the kitchen than in the living room?,ask_state,,neutral,generated,AI
+20,Are all the lights off?,ask_state,,neutral,generated,AI
+21,Was the door open all night?,ask_state,,neutral,generated,AI
+22,Can you check the oven?,ask_state,,neutral,generated,AI
+23,Check whether the window is shut.,ask_state,,neutral,generated,AI
+24,Tell me the temperature.,ask_state,,neutral,generated,AI
+25,Are any windows open?,ask_state,,neutral,generated,AI
+26,Is the heating on?,ask_state,,neutral,generated,AI
+27,How many lights are on right now?,ask_state,,neutral,generated,AI
+28,I wonder if I left the oven on.,ask_state,,neutral,generated,AI
+29,I can't remember whether I closed the door.,ask_state,,neutral,generated,AI
+30,"I'm really worried, did I leave the oven on?",ask_state,,negative,generated,AI
+31,Why on earth is the window open?,ask_state,,negative,generated,AI
+32,"It's lovely in here, what's the temperature?",ask_state,,positive,generated,AI
+33,Close the door.,door_close,direct,neutral,generated,AI
+34,"Shut the front door, please.",door_close,direct,neutral,generated,AI
+35,Close the door behind me.,door_close,direct,neutral,generated,AI
+36,I want the door shut.,door_close,direct,neutral,generated,AI
+37,Please make sure the door is shut.,door_close,direct,neutral,generated,AI
+38,"Door closed, please.",door_close,direct,neutral,generated,AI
+39,Close the door before the cat gets out.,door_close,direct,neutral,generated,AI
+40,You can shut the door now.,door_close,direct,neutral,generated,AI
+41,Can you close the door?,door_close,conventional,neutral,generated,AI
+42,"Could you shut the front door, please?",door_close,conventional,neutral,generated,AI
+43,Would you mind closing the door?,door_close,conventional,neutral,generated,AI
+44,Will you close the door after the guests leave?,door_close,conventional,neutral,generated,AI
+45,The cat is trying to escape.,door_close,hint,neutral,generated,AI
+46,Anyone could walk in from the street.,door_close,hint,neutral,generated,AI
+47,"Everyone has left now, and the entrance is wide open.",door_close,hint,neutral,generated,AI
+48,Were you born in a barn?,door_close,hint,negative,generated,AI
+49,The neighbours can see right into the hallway.,door_close,hint,neutral,generated,AI
+51,I don't feel safe with the entrance open like that.,door_close,hint,negative,generated,AI
+52,"For the last time, shut the door!",door_close,direct,negative,generated,AI
+53,"Close the door please, you're the best.",door_close,direct,positive,generated,AI
+54,Open the door.,door_open,direct,neutral,generated,AI
+55,"Open the front door, please.",door_open,direct,neutral,generated,AI
+56,Unlock the door and open it.,door_open,direct,neutral,generated,AI
+57,Let my sister in.,door_open,direct,neutral,generated,AI
+58,"Let the guests in, please.",door_open,direct,neutral,generated,AI
+59,I want the door open.,door_open,direct,neutral,generated,AI
+60,"Open up, I'm home.",door_open,direct,neutral,generated,AI
+61,"Get the door, please.",door_open,direct,neutral,generated,AI
+62,Can you open the door for me?,door_open,conventional,neutral,generated,AI
+63,Could you open the front door?,door_open,conventional,neutral,generated,AI
+64,Would you mind opening the door?,door_open,conventional,neutral,generated,AI
+65,Can you get the door?,door_open,conventional,neutral,generated,AI
+66,Someone is knocking.,door_open,hint,neutral,generated,AI
+67,The pizza delivery is here.,door_open,hint,neutral,generated,AI
+68,My hands are full of shopping bags.,door_open,hint,neutral,generated,AI
+69,There's somebody at the door.,door_open,hint,neutral,generated,AI
+70,I think our guests have arrived.,door_open,hint,neutral,generated,AI
+71,The dog wants to go out.,door_open,hint,neutral,generated,AI
+72,"I've been standing out here in the rain for ages, this is ridiculous.",door_open,hint,negative,generated,AI
+73,"Open the door now, I'm tired of waiting.",door_open,direct,negative,generated,AI
+74,"Great, they're here! Open the door!",door_open,direct,positive,generated,AI
+75,Don't open the window.,forbid,,neutral,generated,AI
+76,Don't close the window yet.,forbid,,neutral,generated,AI
+77,Please don't turn off the lights.,forbid,,neutral,generated,AI
+78,Do not open the door.,forbid,,neutral,generated,AI
+79,Don't turn on the oven.,forbid,,neutral,generated,AI
+80,Leave the window closed.,forbid,,neutral,generated,AI
+81,Leave the lights on.,forbid,,neutral,generated,AI
+82,Keep the door shut.,forbid,,neutral,generated,AI
+83,Keep the oven on.,forbid,,neutral,generated,AI
+84,Don't touch the thermostat.,forbid,,neutral,generated,AI
+85,Never open the door to strangers.,forbid,,neutral,generated,AI
+86,Please don't change the temperature.,forbid,,neutral,generated,AI
+87,You shouldn't open the window when it's raining.,forbid,,neutral,generated,AI
+88,I don't want the lights on.,forbid,,neutral,generated,AI
+89,I don't want you to open the door.,forbid,,neutral,generated,AI
+90,"Stop, don't turn the oven off yet.",forbid,,neutral,generated,AI
+91,Can you not open the window?,forbid,,neutral,generated,AI
+92,Could you please not turn off the light?,forbid,,neutral,generated,AI
+93,No need to close the door.,forbid,,neutral,generated,AI
+94,There's no need to turn the heating up.,forbid,,neutral,generated,AI
+95,Leave the temperature as it is.,forbid,,neutral,generated,AI
+96,Don't bother opening the window.,forbid,,neutral,generated,AI
+97,Don't let anyone in.,forbid,,neutral,generated,AI
+98,"Wait, not the window.",forbid,,neutral,generated,AI
+99,Don't you dare open that window.,forbid,,negative,generated,AI
+100,Stop turning the lights off!,forbid,,negative,generated,AI
+101,Don't you ever open the door again without asking.,forbid,,negative,generated,AI
+102,"Leave the heating alone, for goodness' sake!",forbid,,negative,generated,AI
+103,"It's perfect in here, don't change anything.",forbid,,positive,generated,AI
+104,"I love the breeze, don't close the window.",forbid,,positive,generated,AI
+105,"The light is lovely, leave it on.",forbid,,positive,generated,AI
+106,Turn down the heating.,heat_down,direct,neutral,generated,AI
+107,"Lower the temperature, please.",heat_down,direct,neutral,generated,AI
+108,Turn the thermostat down.,heat_down,direct,neutral,generated,AI
+109,Make it cooler in here.,heat_down,direct,neutral,generated,AI
+110,Decrease the temperature a bit.,heat_down,direct,neutral,generated,AI
+111,Cool the house down.,heat_down,direct,neutral,generated,AI
+112,I want it cooler.,heat_down,direct,neutral,generated,AI
+113,Put the heating down two degrees.,heat_down,direct,neutral,generated,AI
+114,Bring the temperature down.,heat_down,direct,neutral,generated,AI
+115,Can you make it cooler?,heat_down,conventional,neutral,generated,AI
+116,"Could you turn the heating down, please?",heat_down,conventional,neutral,generated,AI
+117,Would you mind lowering the temperature?,heat_down,conventional,neutral,generated,AI
+118,Can you cool this place down?,heat_down,conventional,neutral,generated,AI
+119,It's too hot in here.,heat_down,hint,neutral,generated,AI
+120,I'm boiling.,heat_down,hint,neutral,generated,AI
+121,It's like an oven in here.,heat_down,hint,neutral,generated,AI
+122,I'm sweating.,heat_down,hint,neutral,generated,AI
+123,It feels like a sauna.,heat_down,hint,neutral,generated,AI
+124,I'm melting.,heat_down,hint,neutral,generated,AI
+125,It's really warm tonight.,heat_down,hint,neutral,generated,AI
+126,I had to take my jumper off.,heat_down,hint,neutral,generated,AI
+127,We don't need this much heating.,heat_down,hint,neutral,generated,AI
+128,I can't sleep in this horrible heat.,heat_down,hint,negative,generated,AI
+129,"This heat is killing me, I hate it.",heat_down,hint,negative,generated,AI
+130,"Turn the heating down, it's awful in here.",heat_down,direct,negative,generated,AI
+131,"Nice and warm, but turn it down a bit now, thank you so much.",heat_down,direct,positive,generated,AI
+132,Turn up the heating.,heat_up,direct,neutral,generated,AI
+133,"Raise the temperature, please.",heat_up,direct,neutral,generated,AI
+134,Turn the thermostat up.,heat_up,direct,neutral,generated,AI
+135,Make it warmer in here.,heat_up,direct,neutral,generated,AI
+136,Increase the temperature a bit.,heat_up,direct,neutral,generated,AI
+137,Warm the house up.,heat_up,direct,neutral,generated,AI
+138,I want it warmer.,heat_up,direct,neutral,generated,AI
+139,Put the heating up two degrees.,heat_up,direct,neutral,generated,AI
+140,Heat the living room.,heat_up,direct,neutral,generated,AI
+141,Can you make it warmer?,heat_up,conventional,neutral,generated,AI
+142,"Could you turn the heating up, please?",heat_up,conventional,neutral,generated,AI
+143,Would you mind raising the temperature?,heat_up,conventional,neutral,generated,AI
+144,Can you warm this place up?,heat_up,conventional,neutral,generated,AI
+145,It's freezing in here.,heat_up,hint,neutral,generated,AI
+146,I'm cold.,heat_up,hint,neutral,generated,AI
+147,It's a bit chilly tonight.,heat_up,hint,neutral,generated,AI
+148,My feet are like ice.,heat_up,hint,neutral,generated,AI
+149,I need a blanket.,heat_up,hint,neutral,generated,AI
+150,I'm shivering.,heat_up,hint,neutral,generated,AI
+151,I can see my own breath.,heat_up,hint,neutral,generated,AI
+152,It feels like the North Pole in here.,heat_up,hint,neutral,generated,AI
+153,The baby's hands are cold.,heat_up,hint,neutral,generated,AI
+154,I hate how cold this house gets.,heat_up,hint,negative,generated,AI
+155,It's miserably cold in here.,heat_up,hint,negative,generated,AI
+156,"Turn the heating up, this is unbearable.",heat_up,direct,negative,generated,AI
+157,"This is lovely, just make it a little warmer, please.",heat_up,direct,positive,generated,AI
+158,lights out,lights_off,direct,neutral,massive,AI
+159,turn out the lights,lights_off,direct,neutral,massive,AI
+160,time to sleep,lights_off,hint,neutral,massive,AI
+161,turn off the light in the bathroom,lights_off,direct,neutral,massive,AI
+162,good night lights off,lights_off,direct,neutral,massive,AI
+163,i want the light switched off can you do it for me,lights_off,conventional,neutral,massive,AI
+164,turn off the garage light,lights_off,direct,neutral,massive,AI
+165,lights off bathroom,lights_off,direct,neutral,massive,AI
+166,turn off one light on porch,lights_off,direct,neutral,massive,AI
+167,please turn off the light,lights_off,direct,neutral,massive,AI
+168,turn the lamp off,lights_off,direct,neutral,massive,AI
+169,shutoff light in the kitchen,lights_off,direct,neutral,massive,AI
+170,please shut the lights,lights_off,direct,neutral,massive,AI
+171,turn this room light off,lights_off,direct,neutral,massive,AI
+172,turn off the lights in the bedroom,lights_off,direct,neutral,massive,AI
+173,turn the left light off,lights_off,direct,neutral,massive,AI
+174,turn off the lights in the living room,lights_off,direct,neutral,massive,AI
+175,please turn off only right side light,lights_off,direct,neutral,massive,AI
+176,turn off the upstairs bathroom light,lights_off,direct,neutral,massive,AI
+177,i want the light in the kitchen powered off,lights_off,direct,neutral,massive,AI
+178,shift the balcony light to off,lights_off,direct,neutral,massive,AI
+179,switch off main light,lights_off,direct,neutral,massive,AI
+180,i don't need light,lights_off,hint,neutral,massive,AI
+181,i don't need the lights,lights_off,hint,neutral,massive,AI
+182,turn off the light in the kitchen,lights_off,direct,neutral,massive,AI
+183,kitchen light off,lights_off,direct,neutral,massive,AI
+184,please turn off kitchen light for me,lights_off,direct,neutral,massive,AI
+185,turn off the living room light,lights_off,direct,neutral,massive,AI
+186,lights off in the kitchen please,lights_off,direct,neutral,massive,AI
+187,please turn off the porch light,lights_off,direct,neutral,massive,AI
+188,turn lights in the room off,lights_off,direct,neutral,massive,AI
+189,please turn off the lights in the kitchen,lights_off,direct,neutral,massive,AI
+190,turn off the lamp in the living room,lights_off,direct,neutral,massive,AI
+191,office lights off,lights_off,direct,neutral,massive,AI
+192,turn off the lights in the kitchen,lights_off,direct,neutral,massive,AI
+193,can you turn my bathroom lights off,lights_off,conventional,neutral,massive,AI
+194,turn off lights in my room,lights_off,direct,neutral,massive,AI
+195,please turn off all the lights in the house,lights_off,direct,neutral,massive,AI
+196,turn house lights off,lights_off,direct,neutral,massive,AI
+197,turn off lights in kitchen,lights_off,direct,neutral,massive,AI
+198,turn the light off,lights_off,direct,neutral,massive,AI
+199,good night,lights_off,hint,neutral,massive,AI
+200,i want to sleep,lights_off,hint,neutral,massive,AI
+201,lights off in the living room,lights_off,direct,neutral,massive,AI
+202,turn the living rooms lights off,lights_off,direct,neutral,massive,AI
+203,please shut off the kitchen lights,lights_off,direct,neutral,massive,AI
+204,turn off the lights in my room,lights_off,direct,neutral,massive,AI
+205,bedroom lights off now,lights_off,direct,neutral,massive,AI
+206,bed room two switch off the lights,lights_off,direct,neutral,massive,AI
+207,cut the lights off,lights_off,direct,neutral,massive,AI
+208,turn off lights of kitchen,lights_off,direct,neutral,massive,AI
+209,turn off lights in bathroom,lights_off,direct,neutral,massive,AI
+210,lights turn off,lights_off,direct,neutral,massive,AI
+211,off lights,lights_off,direct,neutral,massive,AI
+212,turn room light off,lights_off,direct,neutral,massive,AI
+213,turn off the lights please,lights_off,direct,neutral,massive,AI
+214,switch off light,lights_off,direct,neutral,massive,AI
+215,please switch off the light,lights_off,direct,neutral,massive,AI
+216,could you turn off light,lights_off,conventional,neutral,massive,AI
+217,bedroom light off,lights_off,direct,neutral,massive,AI
+218,it's awfully dark here,lights_on,hint,neutral,massive,AI
+219,it's too dark i can't even see my hands,lights_on,hint,neutral,massive,AI
+220,turn the lights on,lights_on,direct,neutral,massive,AI
+221,turn on hall lights,lights_on,direct,neutral,massive,AI
+222,turn on all upstairs lights,lights_on,direct,neutral,massive,AI
+223,put the disco lights on,lights_on,direct,neutral,massive,AI
+224,switch on all the lights,lights_on,direct,neutral,massive,AI
+225,turn the lights on brighter,lights_on,direct,neutral,massive,AI
+226,it's dark in the living room,lights_on,hint,neutral,massive,AI
+227,turn on the lamp,lights_on,direct,neutral,massive,AI
+228,can you put the lights on the high setting,lights_on,conventional,neutral,massive,AI
+229,please turn on the lights in my house,lights_on,direct,neutral,massive,AI
+230,it is dark,lights_on,hint,neutral,massive,AI
+231,overhead lights on please,lights_on,direct,neutral,massive,AI
+232,turn corner light on,lights_on,direct,neutral,massive,AI
+233,turn all lights on,lights_on,direct,neutral,massive,AI
+234,please turn on the lights,lights_on,direct,neutral,massive,AI
+236,turn on the lights,lights_on,direct,neutral,massive,AI
+237,i can't see anything,lights_on,hint,neutral,massive,AI
+238,please make the room brighter,lights_on,direct,neutral,massive,AI
+239,more light please,lights_on,direct,neutral,massive,AI
+240,i need more light,lights_on,hint,neutral,massive,AI
+241,i can't see let's make it brighter,lights_on,direct,neutral,massive,AI
+242,it's a bit dark increase lighting,lights_on,direct,neutral,massive,AI
+243,Turn the kitchen light on.,lights_on,direct,neutral,generated,AI
+244,"Switch on the living room light, please.",lights_on,direct,neutral,generated,AI
+245,Lights on.,lights_on,direct,neutral,generated,AI
+246,Put the lights on in here.,lights_on,direct,neutral,generated,AI
+247,I want the kitchen light on.,lights_on,direct,neutral,generated,AI
+248,Can you turn on the light in the kitchen?,lights_on,conventional,neutral,generated,AI
+249,"Could you switch the lights on, please?",lights_on,conventional,neutral,generated,AI
+250,Would you mind putting the lights on?,lights_on,conventional,neutral,generated,AI
+251,I can barely read my book.,lights_on,hint,neutral,generated,AI
+252,It's getting dark in the kitchen.,lights_on,hint,neutral,generated,AI
+253,I can't find my keys in this darkness.,lights_on,hint,neutral,generated,AI
+254,The sun has gone down already.,lights_on,hint,neutral,generated,AI
+255,"Ugh, I keep bumping into the furniture in the dark.",lights_on,hint,negative,generated,AI
+256,I hate cooking when I can't see what I'm doing.,lights_on,hint,negative,generated,AI
+257,"Lights on please, you're wonderful.",lights_on,direct,positive,generated,AI
+258,Turn off the oven.,oven_off,direct,neutral,generated,AI
+259,"Switch the oven off, please.",oven_off,direct,neutral,generated,AI
+260,Shut off the oven.,oven_off,direct,neutral,generated,AI
+261,I want the oven off.,oven_off,direct,neutral,generated,AI
+262,Stop the oven.,oven_off,direct,neutral,generated,AI
+263,Kill the oven.,oven_off,direct,neutral,generated,AI
+264,"Oven off, please.",oven_off,direct,neutral,generated,AI
+265,Please make sure the oven is off.,oven_off,direct,neutral,generated,AI
+266,You can turn the oven off now.,oven_off,direct,neutral,generated,AI
+267,Can you turn off the oven?,oven_off,conventional,neutral,generated,AI
+268,"Could you switch the oven off, please?",oven_off,conventional,neutral,generated,AI
+269,Would you mind turning off the oven?,oven_off,conventional,neutral,generated,AI
+270,Will you turn the oven off for me?,oven_off,conventional,neutral,generated,AI
+271,The cake is done.,oven_off,hint,neutral,generated,AI
+272,The roast is ready.,oven_off,hint,neutral,generated,AI
+273,I've taken the pizza out.,oven_off,hint,neutral,generated,AI
+274,Something is burning in the kitchen.,oven_off,hint,neutral,generated,AI
+275,The biscuits look golden brown.,oven_off,hint,neutral,generated,AI
+276,We've finished cooking.,oven_off,hint,neutral,generated,AI
+277,"Oh no, the chicken is burning!",oven_off,hint,negative,generated,AI
+278,"Turn that oven off, it's ruining my food!",oven_off,direct,negative,generated,AI
+279,"Perfect, the cake is ready, turn off the oven.",oven_off,direct,positive,generated,AI
+280,Turn on the oven.,oven_on,direct,neutral,generated,AI
+281,"Switch the oven on, please.",oven_on,direct,neutral,generated,AI
+282,Preheat the oven.,oven_on,direct,neutral,generated,AI
+283,Start the oven.,oven_on,direct,neutral,generated,AI
+284,Get the oven going.,oven_on,direct,neutral,generated,AI
+285,I want the oven on.,oven_on,direct,neutral,generated,AI
+286,Heat up the oven for the pizza.,oven_on,direct,neutral,generated,AI
+287,Fire up the oven.,oven_on,direct,neutral,generated,AI
+288,"Oven on, please.",oven_on,direct,neutral,generated,AI
+289,Can you turn on the oven?,oven_on,conventional,neutral,generated,AI
+290,Could you preheat the oven for me?,oven_on,conventional,neutral,generated,AI
+291,Would you mind switching the oven on?,oven_on,conventional,neutral,generated,AI
+292,"Will you start the oven, please?",oven_on,conventional,neutral,generated,AI
+293,I'm about to bake a cake.,oven_on,hint,neutral,generated,AI
+294,The lasagne is ready to go in.,oven_on,hint,neutral,generated,AI
+295,The chicken needs an hour to roast.,oven_on,hint,neutral,generated,AI
+296,I've just finished making the bread dough.,oven_on,hint,neutral,generated,AI
+297,We're having homemade pizza in half an hour.,oven_on,hint,neutral,generated,AI
+298,I'm so excited to bake these cookies!,oven_on,hint,positive,generated,AI
+299,"Turn the oven on, I'm starving and fed up.",oven_on,direct,negative,generated,AI
+300,"Lovely, now turn the oven on.",oven_on,direct,positive,generated,AI
+301,"Thank you, that's perfect.",praise,,positive,generated,AI
+302,Great job with the lights.,praise,,positive,generated,AI
+303,I love how warm it is in here.,praise,,positive,generated,AI
+304,The temperature is perfect now.,praise,,positive,generated,AI
+305,You're so helpful.,praise,,positive,generated,AI
+306,Well done.,praise,,positive,generated,AI
+307,"That's much better, thanks.",praise,,positive,generated,AI
+308,The lights look beautiful tonight.,praise,,positive,generated,AI
+309,The oven works brilliantly.,praise,,positive,generated,AI
+310,"Wow, that was fast!",praise,,positive,generated,AI
+311,This is so cosy.,praise,,positive,generated,AI
+312,I really like the new thermostat.,praise,,positive,generated,AI
+313,"Excellent, exactly what I wanted.",praise,,positive,generated,AI
+314,The house feels wonderful today.,praise,,positive,generated,AI
+315,You always know what I need.,praise,,positive,generated,AI
+316,Nice work closing the window before the rain.,praise,,positive,generated,AI
+317,I'm very happy with this assistant.,praise,,positive,generated,AI
+318,The kitchen looks amazing with that light.,praise,,positive,generated,AI
+319,Thanks for opening the door.,praise,,positive,generated,AI
+320,That breeze feels great.,praise,,positive,generated,AI
+321,"Not bad at all, I'm impressed.",praise,,positive,generated,AI
+322,The bread came out perfectly.,praise,,positive,generated,AI
+323,"You saved my dinner, thank you!",praise,,positive,generated,AI
+324,I couldn't be happier with the heating.,praise,,positive,generated,AI
+325,Much more comfortable now.,praise,,positive,generated,AI
+326,You're the best.,praise,,positive,generated,AI
+327,The fresh air is lovely.,praise,,positive,generated,AI
+328,I'm glad you closed the door.,praise,,positive,generated,AI
+329,The lights keep turning off by themselves. This is annoying.,report_problem,,negative,generated,AI
+330,The window won't open!,report_problem,,negative,generated,AI
+331,The door is stuck again.,report_problem,,negative,generated,AI
+332,The oven isn't heating up and I'm furious.,report_problem,,negative,generated,AI
+333,"The kitchen light keeps flickering, it's driving me mad.",report_problem,,negative,generated,AI
+334,The thermostat is useless.,report_problem,,negative,generated,AI
+335,You opened the wrong window again.,report_problem,,negative,generated,AI
+336,"I asked you to turn off the lights, not the oven!",report_problem,,negative,generated,AI
+337,The heating never works when I need it.,report_problem,,negative,generated,AI
+338,"This door is so annoying, it never closes.",report_problem,,negative,generated,AI
+339,The oven burned my dinner because it didn't turn off.,report_problem,,negative,generated,AI
+340,I'm fed up with these lights.,report_problem,,negative,generated,AI
+341,You never listen to me.,report_problem,,negative,generated,AI
+342,That's not what I asked for.,report_problem,,negative,generated,AI
+343,"The window keeps opening on its own, it's scary.",report_problem,,negative,generated,AI
+344,Nothing works in this house.,report_problem,,negative,generated,AI
+345,The oven is terrible.,report_problem,,negative,generated,AI
+346,Why does the light always go out when I'm reading?,report_problem,,negative,generated,AI
+347,I told you three times to close the door.,door_close,hint,negative,generated,AI
+348,"The temperature is wrong again, I'm so tired of this.",report_problem,,negative,generated,AI
+349,The door makes a horrible noise.,report_problem,,negative,generated,AI
+350,"Oh great, the lights are off again.",report_problem,,negative,generated,AI
+351,"Fantastic, another cold night with broken heating.",report_problem,,negative,generated,AI
+352,The living room light doesn't turn on.,report_problem,,neutral,generated,AI
+353,The window doesn't close properly.,report_problem,,neutral,generated,AI
+354,The oven takes a long time to heat up.,report_problem,,neutral,generated,AI
+355,The thermostat shows the wrong temperature.,report_problem,,neutral,generated,AI
+356,The door doesn't open when I ask.,report_problem,,neutral,generated,AI
+357,The kitchen light is flickering.,report_problem,,neutral,generated,AI
+358,The heating stopped at midnight.,report_problem,,neutral,generated,AI
+359,The oven light is out.,report_problem,,neutral,generated,AI
+360,is it raining in barcelona,unrelated,,neutral,massive,AI
+361,give me tomorrow's weather update,unrelated,,neutral,massive,AI
+362,what will the weather be like a week from now,unrelated,,neutral,massive,AI
+363,give me the weather detail of fifteenth march,unrelated,,neutral,massive,AI
+364,please brief me about this week's weather,unrelated,,neutral,massive,AI
+365,display weather for the week,unrelated,,neutral,massive,AI
+366,get me the weather forecast of beijing,unrelated,,neutral,massive,AI
+367,i wish to know the weather in s. f.,unrelated,,neutral,massive,AI
+368,tell me the weather in shanghai,unrelated,,neutral,massive,AI
+369,what is the weather now,unrelated,,neutral,massive,AI
+370,i need an alarm set for five hundred and thirty am tomorrow,unrelated,,neutral,massive,AI
+371,set alarm of whole week morning ten am in april month,unrelated,,neutral,massive,AI
+372,please set an alarm at six am,unrelated,,neutral,massive,AI
+373,make an alarm,unrelated,,neutral,massive,AI
+374,make me a wake up alarm for eight forty five am,unrelated,,neutral,massive,AI
+375,turn on an alarm for nine am,unrelated,,neutral,massive,AI
+376,set my alarm for tuesday at six p. m.,unrelated,,neutral,massive,AI
+377,set my alarm for six am tomorrow,unrelated,,neutral,massive,AI
+378,if my package shows that it is for delivery tomorrow can you set up an alarm one hour after thank you,unrelated,,neutral,massive,AI
+379,set an alarm for seven am,unrelated,,neutral,massive,AI
+380,remind me to play this song tonight,unrelated,,neutral,massive,AI
+381,please play games by disturbed,unrelated,,neutral,massive,AI
+382,please play me a song from my favorite list,unrelated,,neutral,massive,AI
+383,play the last hit song of metallica last album please,unrelated,,neutral,massive,AI
+384,play metallica,unrelated,,neutral,massive,AI
+385,play music from my favorite pandora artist station,unrelated,,neutral,massive,AI
+386,hey play the playlist,unrelated,,neutral,massive,AI
+387,after this song ends i want to hear hotel california next,unrelated,,neutral,massive,AI
+388,play hotel california after this song,unrelated,,neutral,massive,AI
+389,play music now,unrelated,,neutral,massive,AI
+390,remind me to read book next week,unrelated,,neutral,massive,AI
+391,set reminder for two p. m. about my meeting,unrelated,,neutral,massive,AI
+392,please remind me my doctor appointment on thirteenth july,unrelated,,neutral,massive,AI
+393,add event for this evening meeting with jake,unrelated,,neutral,massive,AI
+394,set an event,unrelated,,neutral,massive,AI
+395,reminders for card payments,unrelated,,neutral,massive,AI
+396,there's a good band playing tonight at nine at jazz bar i want to go,unrelated,,neutral,massive,AI
+397,create meeting with paul tomorrow at six p. m.,unrelated,,neutral,massive,AI
+398,repeating event meeting on mondays,unrelated,,neutral,massive,AI
+399,can you add this event with joey,unrelated,,neutral,massive,AI
+400,how old is tony bennett,unrelated,,neutral,massive,AI
+401,who is obama,unrelated,,neutral,massive,AI
+402,what color is the sky,unrelated,,neutral,massive,AI
+403,how did charlize theron learn how to speak english,unrelated,,neutral,massive,AI
+404,what is the worlds record for the longest head of hair,unrelated,,neutral,massive,AI
+405,how many sides are on a pentagon,unrelated,,neutral,massive,AI
+406,name the capital of nigeria,unrelated,,neutral,massive,AI
+407,who is barack obama,unrelated,,neutral,massive,AI
+408,when was bryan adams born,unrelated,,neutral,massive,AI
+409,how many stars has swat received on i. m. d. b.,unrelated,,neutral,massive,AI
+410,could you please search my new news provider for the latest news,unrelated,,neutral,massive,AI
+411,tell me the latest news from b. b. c. sports,unrelated,,neutral,massive,AI
+412,can you show me the last breaking news form wsj,unrelated,,neutral,massive,AI
+413,show me some news from b. b. c.,unrelated,,neutral,massive,AI
+414,what is trending,unrelated,,neutral,massive,AI
+415,i want to get hourly notification on financial news,unrelated,,neutral,massive,AI
+416,tell me c. n. n. news for me right now,unrelated,,neutral,massive,AI
+417,find me the latest news story on us politics,unrelated,,neutral,massive,AI
+418,current world news,unrelated,,neutral,massive,AI
+419,open my morning briefing email from the new york times,unrelated,,neutral,massive,AI
+420,what is the cooking time for mashed potatoes,unrelated,,neutral,massive,AI
+421,how to cook a pizza,unrelated,,neutral,massive,AI
+422,how long do you cook it,unrelated,,neutral,massive,AI
+423,show me tutorials on cooking food,unrelated,,neutral,massive,AI
+424,what is the best recipe for tacos,unrelated,,neutral,massive,AI
+425,how can i learn cooking,unrelated,,neutral,massive,AI
+426,what are the best recipes for pesto,unrelated,,neutral,massive,AI
+427,how to cook that meal,unrelated,,neutral,massive,AI
+428,what is a substitute for margarine,unrelated,,neutral,massive,AI
+429,tell me how to cook a cheese souffle,unrelated,,neutral,massive,AI
+430,what are the train times at millennium station departing toward indiana today,unrelated,,neutral,massive,AI
+431,what time can i catch the train to d. c. and arrive by nine am,unrelated,,neutral,massive,AI
+432,show me today all train times of next two hours at jodhpur to pali,unrelated,,neutral,massive,AI
+433,set direction to central market,unrelated,,neutral,massive,AI
+434,tell me how to get from here to the chimes in covington,unrelated,,neutral,massive,AI
+435,show me the train schedules between madrid and barcelona for tomorrow,unrelated,,neutral,massive,AI
+437,where is the closest train depot,unrelated,,neutral,massive,AI
+438,when does the train from kansas city to iowa leave,unrelated,,neutral,massive,AI
+439,how do i get to old street,unrelated,,neutral,massive,AI
+440,email to matthew with content project finished send me invoice please,unrelated,,neutral,massive,AI
+441,respond to all that i am on my way,unrelated,,neutral,massive,AI
+443,go to contacts and add a new email to the list,unrelated,,neutral,massive,AI
+444,email my mom,unrelated,,neutral,massive,AI
+445,mail administrator,unrelated,,neutral,massive,AI
+446,send john a mail for financial report two thousand and seventeen,unrelated,,neutral,massive,AI
+447,hey email jan about our meeting,unrelated,,neutral,massive,AI
+448,send an email to rae telling her my phone is back in service,unrelated,,neutral,massive,AI
+449,email family,unrelated,,neutral,massive,AI
+450,tell me a joke about dogs,unrelated,,neutral,massive,AI
+451,make me happy,unrelated,,neutral,massive,AI
+452,tell me a good joke,unrelated,,neutral,massive,AI
+453,tell me something funny,unrelated,,neutral,massive,AI
+454,tell me a joke about lawyers,unrelated,,neutral,massive,AI
+455,any funny jokes,unrelated,,neutral,massive,AI
+456,please tell me a joke,unrelated,,neutral,massive,AI
+457,find a joke in your vault and tell me,unrelated,,neutral,massive,AI
+458,what's a silly joke you know,unrelated,,neutral,massive,AI
+459,show me a funny joke,unrelated,,neutral,massive,AI
+460,i want the coffee machine to make me coffee,unrelated,,neutral,massive,AI
+461,start brewing please,unrelated,,neutral,massive,AI
+462,i would like a cup of coffee with one cream and three sugars,unrelated,,neutral,massive,AI
+463,make me a coffee,unrelated,,neutral,massive,AI
+464,instruct the coffee maker to make a filter coffee ready in ten minutes,unrelated,,neutral,massive,AI
+465,please make me a cup of coffee,unrelated,,neutral,massive,AI
+466,i want a coffee now,unrelated,,neutral,massive,AI
+467,brew a pot of coffee,unrelated,,neutral,massive,AI
+468,please make me nice coffee,unrelated,,neutral,massive,AI
+469,brew my coffee,unrelated,,neutral,massive,AI
+470,open vacuum cleaner,unrelated,,neutral,massive,AI
+471,turn on the roomba for me,unrelated,,neutral,massive,AI
+472,start the robotic vacuum,unrelated,,neutral,massive,AI
+473,run the vacuum cleaner,unrelated,,neutral,massive,AI
+474,is there anything i need to know before i activate the robot vacuum cleaner,unrelated,,neutral,massive,AI
+475,switch on robot vacuum cleaner,unrelated,,neutral,massive,AI
+476,please turn on my vacuum cleaner,unrelated,,neutral,massive,AI
+477,please turn on my robot vacuum cleaner,unrelated,,neutral,massive,AI
+478,please start the vacuum,unrelated,,neutral,massive,AI
+479,clean the flat,unrelated,,neutral,massive,AI
+480,Close the window.,window_close,direct,neutral,generated,AI
+481,"Shut the window, please.",window_close,direct,neutral,generated,AI
+482,Close the living room window.,window_close,direct,neutral,generated,AI
+483,I want the window closed.,window_close,direct,neutral,generated,AI
+484,Please close the window before it rains.,window_close,direct,neutral,generated,AI
+485,"Window shut, please.",window_close,direct,neutral,generated,AI
+486,"It's windy, close the window.",window_close,direct,neutral,generated,AI
+487,You can close the window now.,window_close,direct,neutral,generated,AI
+488,Make sure the window is closed tonight.,window_close,direct,neutral,generated,AI
+489,Can you close the window?,window_close,conventional,neutral,generated,AI
+490,"Could you shut the window, please?",window_close,conventional,neutral,generated,AI
+491,Would you mind closing the window?,window_close,conventional,neutral,generated,AI
+492,Will you close the window for me?,window_close,conventional,neutral,generated,AI
+493,The rain is coming in.,window_close,hint,neutral,generated,AI
+494,There's a draught in here.,window_close,hint,neutral,generated,AI
+495,The traffic is really loud tonight.,window_close,hint,neutral,generated,AI
+496,Mosquitoes are getting in.,window_close,hint,neutral,generated,AI
+497,The curtains are blowing everywhere.,window_close,hint,neutral,generated,AI
+498,My papers are flying off the table.,window_close,hint,neutral,generated,AI
+499,That noise from the street is driving me crazy.,window_close,hint,negative,generated,AI
+500,I'm so sick of these flies coming in.,window_close,hint,negative,generated,AI
+501,"Shut that window, the noise is unbearable.",window_close,direct,negative,generated,AI
+502,"Close the window please, thanks a lot.",window_close,direct,positive,generated,AI
+503,Open the window.,window_open,direct,neutral,generated,AI
+504,"Open the living room window, please.",window_open,direct,neutral,generated,AI
+505,Please open the window a little.,window_open,direct,neutral,generated,AI
+506,I want the window open.,window_open,direct,neutral,generated,AI
+507,"It's too hot, open the window.",window_open,direct,neutral,generated,AI
+508,Let some fresh air in.,window_open,direct,neutral,generated,AI
+509,Let's air out the living room.,window_open,direct,neutral,generated,AI
+510,"Window open, please.",window_open,direct,neutral,generated,AI
+511,I need you to open the window.,window_open,direct,neutral,generated,AI
+512,Can you open the window?,window_open,conventional,neutral,generated,AI
+513,Could you open the window for a few minutes?,window_open,conventional,neutral,generated,AI
+514,Would you mind opening the window?,window_open,conventional,neutral,generated,AI
+515,"Will you let some air in, please?",window_open,conventional,neutral,generated,AI
+516,Why don't you open the window?,window_open,conventional,neutral,generated,AI
+517,It's stuffy in here.,window_open,hint,neutral,generated,AI
+518,We could use some fresh air.,window_open,hint,neutral,generated,AI
+519,The room smells of paint.,window_open,hint,neutral,generated,AI
+520,I'd like to hear the birds outside.,window_open,hint,neutral,generated,AI
+521,There's no air in this room.,window_open,hint,neutral,generated,AI
+522,It smells like burnt toast in here.,window_open,hint,neutral,generated,AI
+523,This smell is disgusting.,window_open,hint,negative,generated,AI
+524,"I can't breathe in here, it's awful.",window_open,hint,negative,generated,AI
+525,Just open the stupid window already.,window_open,direct,negative,generated,AI
+526,"What a beautiful morning, open the window!",window_open,direct,positive,generated,AI
+527,"Open the window please, I love this breeze.",window_open,direct,positive,generated,AI

@@ -1,0 +1,401 @@
+# AI-GENERATED sentences (Claude Opus 5.6, 2026-12-22), kept unchanged as a record.
+# Do not correct mistakes here: correct them in training.csv, so the report can
+# compare the two and say how many the group changed.
+# Block header: [intent | request_type | sentiment]
+
+[lights_on | direct | neutral]
+Turn the kitchen light on.
+Switch on the living room light, please.
+Lights on.
+Put the lights on in here.
+I want the kitchen light on.
+[lights_on | conventional | neutral]
+Can you turn on the light in the kitchen?
+Could you switch the lights on, please?
+Would you mind putting the lights on?
+[lights_on | hint | neutral]
+I can barely read my book.
+It's getting dark in the kitchen.
+I can't find my keys in this darkness.
+The sun has gone down already.
+[lights_on | hint | negative]
+Ugh, I keep bumping into the furniture in the dark.
+I hate cooking when I can't see what I'm doing.
+[lights_on | direct | positive]
+Lights on please, you're wonderful.
+
+[window_open | direct | neutral]
+Open the window.
+Open the living room window, please.
+Please open the window a little.
+I want the window open.
+It's too hot, open the window.
+Let some fresh air in.
+Let's air out the living room.
+Window open, please.
+I need you to open the window.
+[window_open | conventional | neutral]
+Can you open the window?
+Could you open the window for a few minutes?
+Would you mind opening the window?
+Will you let some air in, please?
+Why don't you open the window?
+[window_open | hint | neutral]
+It's stuffy in here.
+We could use some fresh air.
+The room smells of paint.
+I'd like to hear the birds outside.
+There's no air in this room.
+It smells like burnt toast in here.
+[window_open | hint | negative]
+This smell is disgusting.
+I can't breathe in here, it's awful.
+[window_open | direct | negative]
+Just open the stupid window already.
+[window_open | direct | positive]
+What a beautiful morning, open the window!
+Open the window please, I love this breeze.
+
+[window_close | direct | neutral]
+Close the window.
+Shut the window, please.
+Close the living room window.
+I want the window closed.
+Please close the window before it rains.
+Window shut, please.
+It's windy, close the window.
+You can close the window now.
+Make sure the window is closed tonight.
+[window_close | conventional | neutral]
+Can you close the window?
+Could you shut the window, please?
+Would you mind closing the window?
+Will you close the window for me?
+[window_close | hint | neutral]
+The rain is coming in.
+There's a draught in here.
+The traffic is really loud tonight.
+Mosquitoes are getting in.
+The curtains are blowing everywhere.
+My papers are flying off the table.
+[window_close | hint | negative]
+That noise from the street is driving me crazy.
+I'm so sick of these flies coming in.
+[window_close | direct | negative]
+Shut that window, the noise is unbearable.
+[window_close | direct | positive]
+Close the window please, thanks a lot.
+
+[door_open | direct | neutral]
+Open the door.
+Open the front door, please.
+Unlock the door and open it.
+Let my sister in.
+Let the guests in, please.
+I want the door open.
+Open up, I'm home.
+Get the door, please.
+[door_open | conventional | neutral]
+Can you open the door for me?
+Could you open the front door?
+Would you mind opening the door?
+Can you get the door?
+[door_open | hint | neutral]
+Someone is knocking.
+The pizza delivery is here.
+My hands are full of shopping bags.
+There's somebody at the door.
+I think our guests have arrived.
+The dog wants to go out.
+[door_open | hint | negative]
+I've been standing out here in the rain for ages, this is ridiculous.
+[door_open | direct | negative]
+Open the door now, I'm tired of waiting.
+[door_open | direct | positive]
+Great, they're here! Open the door!
+
+[door_close | direct | neutral]
+Close the door.
+Shut the front door, please.
+Close the door behind me.
+I want the door shut.
+Please make sure the door is shut.
+Door closed, please.
+Close the door before the cat gets out.
+You can shut the door now.
+[door_close | conventional | neutral]
+Can you close the door?
+Could you shut the front door, please?
+Would you mind closing the door?
+Will you close the door after the guests leave?
+[door_close | hint | neutral]
+The cat is trying to escape.
+Anyone could walk in from the street.
+Everyone has left now, and the entrance is wide open.
+Were you born in a barn?
+The neighbours can see right into the hallway.
+I've just come in and my hands are full.
+[door_close | hint | negative]
+I don't feel safe with the entrance open like that.
+[door_close | direct | negative]
+For the last time, shut the door!
+[door_close | direct | positive]
+Close the door please, you're the best.
+
+[oven_on | direct | neutral]
+Turn on the oven.
+Switch the oven on, please.
+Preheat the oven.
+Start the oven.
+Get the oven going.
+I want the oven on.
+Heat up the oven for the pizza.
+Fire up the oven.
+Oven on, please.
+[oven_on | conventional | neutral]
+Can you turn on the oven?
+Could you preheat the oven for me?
+Would you mind switching the oven on?
+Will you start the oven, please?
+[oven_on | hint | neutral]
+I'm about to bake a cake.
+The lasagne is ready to go in.
+The chicken needs an hour to roast.
+I've just finished making the bread dough.
+We're having homemade pizza in half an hour.
+[oven_on | hint | positive]
+I'm so excited to bake these cookies!
+[oven_on | direct | negative]
+Turn the oven on, I'm starving and fed up.
+[oven_on | direct | positive]
+Lovely, now turn the oven on.
+
+[oven_off | direct | neutral]
+Turn off the oven.
+Switch the oven off, please.
+Shut off the oven.
+I want the oven off.
+Stop the oven.
+Kill the oven.
+Oven off, please.
+Please make sure the oven is off.
+You can turn the oven off now.
+[oven_off | conventional | neutral]
+Can you turn off the oven?
+Could you switch the oven off, please?
+Would you mind turning off the oven?
+Will you turn the oven off for me?
+[oven_off | hint | neutral]
+The cake is done.
+The roast is ready.
+I've taken the pizza out.
+Something is burning in the kitchen.
+The biscuits look golden brown.
+We've finished cooking.
+[oven_off | hint | negative]
+Oh no, dinner is burnt again!
+[oven_off | direct | negative]
+Turn that oven off, it's ruining my food!
+[oven_off | direct | positive]
+Perfect, the cake is ready, turn off the oven.
+
+[heat_up | direct | neutral]
+Turn up the heating.
+Raise the temperature, please.
+Turn the thermostat up.
+Make it warmer in here.
+Increase the temperature a bit.
+Warm the house up.
+I want it warmer.
+Put the heating up two degrees.
+Heat the living room.
+[heat_up | conventional | neutral]
+Can you make it warmer?
+Could you turn the heating up, please?
+Would you mind raising the temperature?
+Can you warm this place up?
+[heat_up | hint | neutral]
+It's freezing in here.
+I'm cold.
+It's a bit chilly tonight.
+My feet are like ice.
+I need a blanket.
+I'm shivering.
+I can see my own breath.
+It feels like the North Pole in here.
+The baby's hands are cold.
+[heat_up | hint | negative]
+I hate how cold this house gets.
+It's miserably cold in here.
+[heat_up | direct | negative]
+Turn the heating up, this is unbearable.
+[heat_up | direct | positive]
+Could be cosier! Make it a little warmer, please, you star.
+
+[heat_down | direct | neutral]
+Turn down the heating.
+Lower the temperature, please.
+Turn the thermostat down.
+Make it cooler in here.
+Decrease the temperature a bit.
+Cool the house down.
+I want it cooler.
+Put the heating down two degrees.
+Bring the temperature down.
+[heat_down | conventional | neutral]
+Can you make it cooler?
+Could you turn the heating down, please?
+Would you mind lowering the temperature?
+Can you cool this place down?
+[heat_down | hint | neutral]
+It's too hot in here.
+I'm boiling.
+It's like an oven in here.
+I'm sweating.
+It feels like a sauna.
+I'm melting.
+It's really warm tonight.
+I had to take my jumper off.
+We don't need this much heating.
+[heat_down | hint | negative]
+I can't sleep in this horrible heat.
+This heat is killing me, I hate it.
+[heat_down | direct | negative]
+Turn the heating down, it's awful in here.
+[heat_down | direct | positive]
+Nice and warm, but turn it down a bit now, thank you so much.
+
+[ask_state | - | neutral]
+Is the window open?
+Is the door closed?
+Is the oven on?
+Are the lights on in the kitchen?
+What's the temperature in here?
+How warm is it inside?
+Did I leave the oven on?
+Did you close the window?
+Is the front door shut?
+Which lights are on?
+Did I forget to turn off the lights?
+Is the oven still on?
+Have you closed the door?
+What is the thermostat set to?
+Can you tell me if the window is open?
+Do you know whether the oven is off?
+Is anything still switched on?
+Has the oven been turned off?
+Is it warmer in the kitchen than in the living room?
+Are all the lights off?
+Was the door open all night?
+Can you check the oven?
+Check whether the window is shut.
+Tell me the temperature.
+Are any windows open?
+Is the heating on?
+How many lights are on right now?
+I wonder if I left the oven on.
+I can't remember whether I closed the door.
+[ask_state | - | negative]
+I'm really worried, did I leave the oven on?
+Why on earth is the window open?
+[ask_state | - | positive]
+It's lovely in here, what's the temperature?
+
+[report_problem | - | negative]
+The lights keep turning off by themselves. This is annoying.
+The window won't open!
+The door is stuck again.
+The oven isn't heating up and I'm furious.
+The kitchen light keeps flickering, it's driving me mad.
+The thermostat is useless.
+You opened the wrong window again.
+I asked you to turn off the lights, not the oven!
+The heating never works when I need it.
+This door is so annoying, it never closes.
+The oven burned my dinner because it didn't turn off.
+I'm fed up with these lights.
+You never listen to me.
+That's not what I asked for.
+The window keeps opening on its own, it's scary.
+Nothing works in this house.
+The oven is terrible.
+Why does the light always go out when I'm reading?
+I told you three times to close the door.
+The temperature is wrong again, I'm so tired of this.
+The door makes a horrible noise.
+Oh great, the lights are off again.
+Fantastic, another cold night with broken heating.
+[report_problem | - | neutral]
+The living room light doesn't turn on.
+The window doesn't close properly.
+The oven takes a long time to heat up.
+The thermostat shows the wrong temperature.
+The door doesn't open when I ask.
+The kitchen light is flickering.
+The heating stopped at midnight.
+The oven light is out.
+
+[forbid | - | neutral]
+Don't open the window.
+Don't close the window yet.
+Please don't turn off the lights.
+Do not open the door.
+Don't turn on the oven.
+Leave the window closed.
+Leave the lights on.
+Keep the door shut.
+Keep the oven on.
+Don't touch the thermostat.
+Never open the door to strangers.
+Please don't change the temperature.
+You shouldn't open the window when it's raining.
+I don't want the lights on.
+I don't want you to open the door.
+Stop, don't turn the oven off yet.
+Can you not open the window?
+Could you please not turn off the light?
+No need to close the door.
+There's no need to turn the heating up.
+Leave the temperature as it is.
+Don't bother opening the window.
+Don't let anyone in.
+Wait, not the window.
+[forbid | - | negative]
+Don't you dare open that window.
+Stop turning the lights off!
+Don't you ever open the door again without asking.
+Leave the heating alone, for goodness' sake!
+[forbid | - | positive]
+It's perfect in here, don't change anything.
+I love the breeze, don't close the window.
+The light is lovely, leave it on.
+
+[praise | - | positive]
+Thank you, that's perfect.
+Great job with the lights.
+I love how warm it is in here.
+The temperature is perfect now.
+You're so helpful.
+Well done.
+That's much better, thanks.
+The lights look beautiful tonight.
+The oven works brilliantly.
+Wow, that was fast!
+This is so cosy.
+I really like the new thermostat.
+Excellent, exactly what I wanted.
+The house feels wonderful today.
+You always know what I need.
+Nice work closing the window before the rain.
+I'm very happy with this assistant.
+The kitchen looks amazing with that light.
+Thanks for opening the door.
+That breeze feels great.
+Not bad at all, I'm impressed.
+The bread came out perfectly.
+You saved my dinner, thank you!
+I couldn't be happier with the heating.
+Much more comfortable now.
+You're the best.
+The fresh air is lovely.
+I'm glad you closed the door.

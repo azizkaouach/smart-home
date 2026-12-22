@@ -4,6 +4,7 @@
 const messages = document.querySelector("#messages");
 const form = document.querySelector("#command-form");
 const input = document.querySelector("#command");
+const rulesSwitch = document.querySelector("#linguistics");
 const deviceList = document.querySelector("#devices");
 
 let state = null;
@@ -49,12 +50,31 @@ function showError(error) {
   addMessage("error", offline ? "I can't reach the house. Check that app.py is still running." : error.message);
 }
 
+// The panel over the house: what the classifier guessed and what the rules did.
+function showReasoning(reasoning) {
+  const describe = (intent, sentiment) => `${intent.replace("_", " ")}, ${sentiment}`;
+  const guess = describe(reasoning.guess, reasoning.guessed_sentiment);
+  const final = describe(reasoning.intent, reasoning.sentiment);
+  document.querySelector("#r-guess").textContent = `${guess} (${Math.round(reasoning.confidence * 100)}% sure of the intent)`;
+  document.querySelector("#r-act").textContent = reasoning.act || (reasoning.linguistics ? "no rule applies" : "not checked");
+  const reasons = reasoning.reasons.length ? reasoning.reasons : [reasoning.linguistics ? "none" : "rules are off"];
+  document.querySelector("#r-reasons").replaceChildren(...reasons.map((reason) => {
+    const item = document.createElement("li");
+    item.textContent = reason;
+    return item;
+  }));
+  const answer = document.querySelector("#r-final");
+  answer.textContent = reasoning.sure ? final : `${final} (too unsure, so I asked)`;
+  answer.classList.toggle("corrected", guess !== final);
+  document.querySelector("#reasoning").hidden = false;
+}
+
 async function say(text) {
   addMessage("user", text);
   try {
-    const data = await send("/api/command", { text });
-    const words = data.reasoning.matched.map((word) => `"${word}"`).join(" + ");
-    addMessage("bot", data.reply, words && `Matched keywords: ${words}`);
+    const data = await send("/api/command", { text, linguistics: rulesSwitch.checked });
+    addMessage("bot", data.reply, data.reasoning.linguistics ? "" : "Linguistic rules off");
+    showReasoning(data.reasoning);
     showState(data.state);
   } catch (error) {
     showError(error);

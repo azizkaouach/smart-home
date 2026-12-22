@@ -1,0 +1,147 @@
+id,text,intent,request_type,sentiment,challenge,source,checked_by
+T1,did i leave the light on in the garage,ask_state,,neutral,keyword_trap,massive,AI
+T2,Is the window open or shut?,ask_state,,neutral,keyword_trap,generated,AI
+T3,Did anyone open the door today?,ask_state,,neutral,keyword_trap,generated,AI
+T4,Was the oven turned off after dinner?,ask_state,,neutral,keyword_trap,generated,AI
+T5,How many degrees is it in the living room?,ask_state,,neutral,,generated,AI
+T6,I'd like to know if the lights are off.,ask_state,,neutral,keyword_trap,generated,AI
+T7,is teh oven stil on,ask_state,,neutral,typo,generated,AI
+T8,"I'm panicking, is the oven off?",ask_state,,negative,keyword_trap,generated,AI
+T9,"Why is it so horribly cold, what's the thermostat at?",ask_state,,negative,,generated,AI
+T10,"This temperature is heavenly, what is it set to?",ask_state,,positive,,generated,AI
+T11,Pull the front door to.,door_close,direct,neutral,,generated,AI
+T12,shut teh door please,door_close,direct,neutral,typo,generated,AI
+T13,"Can the door be closed, please?",door_close,conventional,neutral,,generated,AI
+T14,The toddler is heading for the street.,door_close,hint,neutral,indirect,generated,AI
+T15,The visitors have gone and the hallway is open to everyone.,door_close,hint,neutral,indirect,generated,AI
+T16,Who left the entrance open? That's so careless.,door_close,hint,negative,indirect,generated,AI
+T17,"Shut the door, I'm sick of that draught.",door_close,direct,negative,,generated,AI
+T18,"Lovely to see them all, now close the door please.",door_close,direct,positive,,generated,AI
+T19,get the door open please,door_open,direct,neutral,,generated,AI
+T20,Buzz him in.,door_open,direct,neutral,idiom,generated,AI
+T21,Could you possibly let me in?,door_open,conventional,neutral,,generated,AI
+T22,The doorbell just rang.,door_open,hint,neutral,indirect,generated,AI
+T23,Grandma is waiting outside.,door_open,hint,neutral,indirect,generated,AI
+T24,"I'm locked out and it's pouring, I can't believe this.",door_open,hint,negative,indirect,generated,AI
+T25,"Open this door immediately, I'm losing my temper!",door_open,direct,negative,,generated,AI
+T26,"Yay, my parcel is here, open the door!",door_open,direct,positive,,generated,AI
+T27,Please do not shut the window.,forbid,,neutral,negation,generated,AI
+T28,I'd rather you didn't open the door.,forbid,,neutral,negation,generated,AI
+T29,The oven shouldn't be turned off before six.,forbid,,neutral,negation,generated,AI
+T30,Under no circumstances open the window.,forbid,,neutral,negation,generated,AI
+T31,Leave the door open.,forbid,,neutral,keyword_trap,generated,AI
+T32,"Hands off the heating, please.",forbid,,neutral,keyword_trap,generated,AI
+T33,dont trun on the lights,forbid,,neutral,typo,generated,AI
+T34,"I hate the dark, so don't switch the light off!",forbid,,negative,negation,generated,AI
+T35,"How many times must I say it, do not open that door!",forbid,,negative,negation,generated,AI
+T36,"I'm enjoying the fresh air, so don't shut the window.",forbid,,positive,negation,generated,AI
+T37,"Everything is wonderful, no need to touch the lights.",forbid,,positive,negation,generated,AI
+T38,Bring the heat down a notch.,heat_down,direct,neutral,,generated,AI
+T39,"to hot, trun the heating donw",heat_down,direct,neutral,typo,generated,AI
+T40,Is there any chance of making it less warm?,heat_down,conventional,neutral,,generated,AI
+T41,My shirt is sticking to my back.,heat_down,hint,neutral,indirect,generated,AI
+T42,It's tropical in this living room.,heat_down,hint,neutral,indirect,generated,AI
+T43,"Great, I've always dreamed of living in a sauna.",heat_down,hint,negative,irony,generated,AI
+T44,"This heat is revolting, turn it down.",heat_down,direct,negative,,generated,AI
+T45,"Beautifully cosy, thank you, but slightly cooler please.",heat_down,direct,positive,,generated,AI
+T46,Crank up the heat.,heat_up,direct,neutral,,generated,AI
+T47,make it warmre please,heat_up,direct,neutral,typo,generated,AI
+T48,Is there any way you could heat this room?,heat_up,conventional,neutral,,generated,AI
+T49,I'm wearing two jumpers and a scarf indoors.,heat_up,hint,neutral,indirect,generated,AI
+T50,It's brass monkeys in here.,heat_up,hint,neutral,idiom,generated,AI
+T51,My fingers are numb and I'm miserable.,heat_up,hint,negative,indirect,generated,AI
+T52,"This place is a dreadful icebox, put the heating up.",heat_up,direct,negative,,generated,AI
+T53,"The place looks gorgeous, but bump the heat up a little.",heat_up,direct,positive,contrast,generated,AI
+T54,put the lights off now,lights_off,direct,neutral,,massive,AI
+T55,discontinue use of lights,lights_off,direct,neutral,,massive,AI
+T56,cease operating lights,lights_off,direct,neutral,,massive,AI
+T57,no lights in the kitchen,lights_off,direct,neutral,,massive,AI
+T58,shut the lights off,lights_off,direct,neutral,,massive,AI
+T59,turn off overhead light,lights_off,direct,neutral,,massive,AI
+T60,could you turn the light off,lights_off,conventional,neutral,,massive,AI
+T61,can you make the lights go out,lights_off,conventional,neutral,,massive,AI
+T62,i'm going to sleep now,lights_off,hint,neutral,indirect,massive,AI
+T63,This glare is giving me a horrible headache.,lights_off,hint,negative,indirect,generated,AI
+T64,"What a lovely evening, now kill the lights.",lights_off,direct,positive,,generated,AI
+T65,light up the lights in the kitchen,lights_on,direct,neutral,,massive,AI
+T66,please turn on my balcony lights,lights_on,direct,neutral,,massive,AI
+T67,more lights please,lights_on,direct,neutral,,massive,AI
+T68,give me more light,lights_on,direct,neutral,,massive,AI
+T69,i can't see turn up the lights,lights_on,direct,neutral,,massive,AI
+T70,can you make the room brighter,lights_on,conventional,neutral,,massive,AI
+T71,and the darkness has fallen,lights_on,hint,neutral,indirect,massive,AI
+T72,"It's pitch black, get some light in this kitchen, I'm losing my patience.",lights_on,direct,negative,,generated,AI
+T73,"I just stubbed my toe because it's so dark, how irritating.",lights_on,hint,negative,indirect,generated,AI
+T74,"Movie's over and it was brilliant, lights back on please!",lights_on,direct,positive,,generated,AI
+T75,"No more oven, thanks.",oven_off,direct,neutral,,generated,AI
+T76,swich of the oven,oven_off,direct,neutral,typo,generated,AI
+T77,Do you think you could shut the oven down?,oven_off,conventional,neutral,,generated,AI
+T78,The pie has been in there long enough.,oven_off,hint,neutral,indirect,generated,AI
+T79,The bread is baked.,oven_off,hint,neutral,indirect,generated,AI
+T80,"The muffins are turning black, what a disaster!",oven_off,hint,negative,indirect,generated,AI
+T81,"Get that oven off, the smoke is awful!",oven_off,direct,negative,,generated,AI
+T82,"Smoke everywhere, but the roast looks amazing! Oven off please.",oven_off,direct,positive,contrast,generated,AI
+T83,Get the oven hot for me.,oven_on,direct,neutral,,generated,AI
+T84,trun on the ovne,oven_on,direct,neutral,typo,generated,AI
+T85,Is it possible to have the oven switched on?,oven_on,conventional,neutral,,generated,AI
+T86,The potatoes are peeled and ready for roasting.,oven_on,hint,neutral,indirect,generated,AI
+T87,I'm going to make a batch of muffins.,oven_on,hint,neutral,indirect,generated,AI
+T88,"Yes! It's apple pie night, my favourite!",oven_on,hint,positive,indirect,generated,AI
+T89,"I'm late and stressed, just switch the oven on.",oven_on,direct,negative,,generated,AI
+T90,"I love Sundays. Oven on for the roast, please.",oven_on,direct,positive,,generated,AI
+T91,"Thanks a million, you're brilliant.",praise,,positive,,generated,AI
+T92,The living room looks gorgeous in this light.,praise,,positive,,generated,AI
+T93,"I can't complain, it's really comfortable.",praise,,positive,negation,generated,AI
+T94,It doesn't get better than this.,praise,,positive,negation,generated,AI
+T95,"I was sceptical at first, but this system is fantastic.",praise,,positive,contrast,generated,AI
+T96,"Good call opening the window, it feels so fresh.",praise,,positive,keyword_trap,generated,AI
+T97,I'm delighted with the new oven.,praise,,positive,keyword_trap,generated,AI
+T98,You're a lifesaver.,praise,,positive,idiom,generated,AI
+T99,The warmth in here is delightful.,praise,,positive,,generated,AI
+T100,"I said open the window and nothing happened, how frustrating.",report_problem,,negative,keyword_trap,generated,AI
+T101,The door refuses to close and I've had enough.,report_problem,,negative,keyword_trap,generated,AI
+T102,"Brilliant, the oven switched itself off halfway through my cake.",report_problem,,negative,irony,generated,AI
+T103,"Oh wonderful, the lights are flashing like a disco again.",report_problem,,negative,irony,generated,AI
+T104,"The app is nice, but the heating is hopeless.",report_problem,,negative,contrast,generated,AI
+T105,I'm not happy with how the lights work.,report_problem,,negative,negation,generated,AI
+T106,This assistant is a waste of money.,report_problem,,negative,,generated,AI
+T107,The window won't close all the way.,report_problem,,neutral,keyword_trap,generated,AI
+T108,The oven switches on without being asked.,report_problem,,neutral,keyword_trap,generated,AI
+T109,The thermostat isn't responding.,report_problem,,neutral,negation,generated,AI
+T110,what's this week's weather,unrelated,,neutral,,massive,AI
+T111,should i bring an umbrella tomorrow,unrelated,,neutral,,massive,AI
+T112,wake me up at five am this week,unrelated,,neutral,,massive,AI
+T113,please ring the wake up alarm at eight am next saturday,unrelated,,neutral,,massive,AI
+T114,play my rock playlist,unrelated,,neutral,,massive,AI
+T115,turn on my playlist and play third song in the queue,unrelated,,neutral,keyword_trap,massive,AI
+T116,mark today as the start of my diet,unrelated,,neutral,,massive,AI
+T117,set a notification for sports game,unrelated,,neutral,,massive,AI
+T118,when does the super bowl officially start,unrelated,,neutral,keyword_trap,massive,AI
+T119,what is the highest building in the world,unrelated,,neutral,,massive,AI
+T120,tell me some business news,unrelated,,neutral,,massive,AI
+T121,what are the breaking news,unrelated,,neutral,,massive,AI
+T122,how long should i boil the eggs,unrelated,,neutral,,massive,AI
+T123,how do i make a pizza,unrelated,,neutral,keyword_trap,massive,AI
+T124,when is the next train to glasgow from aberdeen,unrelated,,neutral,,massive,AI
+T125,email chelsea,unrelated,,neutral,,massive,AI
+T126,please email my team,unrelated,,neutral,,massive,AI
+T127,send a giggle my way,unrelated,,neutral,,massive,AI
+T128,can you make me some coffee,unrelated,,neutral,,massive,AI
+T129,turn on the vacuum cleaner,unrelated,,neutral,keyword_trap,massive,AI
+T130,hoover the hallway,unrelated,,neutral,,massive,AI
+T131,Pull the window shut.,window_close,direct,neutral,,generated,AI
+T132,clsoe the window plz,window_close,direct,neutral,typo,generated,AI
+T133,Do you mind shutting the window?,window_close,conventional,neutral,,generated,AI
+T134,The carpet by the sill is getting wet.,window_close,hint,neutral,indirect,generated,AI
+T135,A storm is on its way.,window_close,hint,neutral,indirect,generated,AI
+T136,Those barking dogs outside are infuriating.,window_close,hint,negative,indirect,generated,AI
+T137,"I like fresh air, but this wind is horrible, close the window.",window_close,direct,negative,contrast,generated,AI
+T138,"The room smells wonderful now, you can shut the window.",window_close,direct,positive,,generated,AI
+T139,get that window open,window_open,direct,neutral,,generated,AI
+T140,opne the windwo pls,window_open,direct,neutral,typo,generated,AI
+T141,Any chance you could open the window?,window_open,conventional,neutral,,generated,AI
+T142,The kitchen is full of smoke.,window_open,hint,neutral,indirect,generated,AI
+T143,I need to clear the air in here after frying fish.,window_open,hint,neutral,indirect,generated,AI
+T144,"Yuck, it stinks of old socks.",window_open,hint,negative,indirect,generated,AI
+T145,"For heaven's sake, open the window, I'm suffocating.",window_open,direct,negative,,generated,AI
+T146,"I adore this house, but it needs air, so open the window.",window_open,direct,positive,contrast,generated,AI
