@@ -1,0 +1,55 @@
+:root {
+  --dusk: #33475b;
+  --panel: #f5f7f6;
+  --ink: #1d2b36;
+  --muted: #586873;
+  --line: #d3dbdc;
+  --accent: #1f6f68;
+  --lamp: #ffd48a;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--panel); font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; height: 100vh; }
+
+/* 3D house */
+.stage { position: relative; overflow: hidden; background: var(--dusk); }
+#house { position: absolute; inset: 0; }
+#house canvas { display: block; touch-action: none; }
+#hint { position: absolute; left: 24px; bottom: 16px; margin: 0; color: #e6edf0; font-size: 14px; pointer-events: none; }
+#tooltip { position: absolute; padding: 4px 10px; border-radius: 4px; background: var(--ink); color: #fff; font-size: 14px; white-space: nowrap; pointer-events: none; transform: translate(-50%, -150%); }
+.failed { padding: 32px; max-width: 48ch; color: #fff; }
+
+/* Side panel */
+aside { display: flex; flex-direction: column; gap: 16px; min-height: 0; padding: 20px 24px; overflow-y: auto; }
+h1 { margin: 0; font-size: 22px; line-height: 1.2; }
+h2 { margin: 0 0 4px; font-size: 16px; }
+.chat { display: flex; flex: 1; flex-direction: column; gap: 12px; min-height: 340px; }
+#messages { flex: 1; min-height: 0; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+#messages li { width: fit-content; max-width: 90%; margin-bottom: 10px; padding: 8px 12px; border-radius: 10px; overflow-wrap: anywhere; }
+#messages .bot { background: #e2eae9; }
+#messages .user { margin-left: auto; background: var(--accent); color: #fff; }
+#messages .error { background: #f7dfd9; }
+#messages small { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; }
+
+button { min-height: 36px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: inherit; font: inherit; font-size: 14px; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+#examples { display: flex; flex-wrap: wrap; gap: 6px; }
+#command-form { display: flex; gap: 8px; }
+#command { flex: 1; min-width: 0; min-height: 44px; padding: 8px 12px; border: 1px solid #8b999f; border-radius: 6px; font: inherit; }
+#command-form button { border-color: var(--accent); background: var(--accent); color: #fff; }
+
+#devices { margin: 0; padding: 0; list-style: none; }
+#devices li { display: flex; align-items: center; gap: 8px; padding: 3px 0; border-top: 1px solid var(--line); }
+#devices .name { flex: 1; }
+#devices .value { color: var(--muted); font-variant-numeric: tabular-nums; }
+#devices .value.active { padding: 0 8px; border-radius: 4px; background: var(--lamp); color: var(--ink); }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (max-width: 860px) {
+  main { grid-template-columns: minmax(0, 1fr); grid-template-rows: 46vh auto; height: auto; }
+  aside { padding: 16px; }
+  #messages { max-height: 40vh; }
+}

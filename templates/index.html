@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Home Assistant</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  } }
+  </script>
+</head>
+<body>
+  <main>
+    <section class="stage" aria-label="3D house">
+      <div id="house"></div>
+      <p id="hint">Drag to look around. Click a device to use it.</p>
+      <div id="tooltip" hidden></div>
+    </section>
+
+    <aside>
+      <h1>Smart Home Assistant</h1>
+
+      <section class="chat" aria-label="Chat">
+        <ol id="messages" aria-live="polite">
+          <li class="bot">Tell me what you need, or just how you feel.</li>
+        </ol>
+        <div id="examples">
+          <button type="button">It's too hot, open the window</button>
+          <button type="button">It's freezing in here</button>
+          <button type="button">Turn off the kitchen light</button>
+        </div>
+        <form id="command-form">
+          <label for="command" class="visually-hidden">Your message</label>
+          <input id="command" autocomplete="off" maxlength="300" placeholder="Say it your way">
+          <button type="submit">Send</button>
+        </form>
+      </section>
+
+      <section aria-labelledby="devices-title">
+        <h2 id="devices-title">Devices</h2>
+        <ul id="devices"></ul>
+      </section>
+    </aside>
+  </main>
+  <script type="module" src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
