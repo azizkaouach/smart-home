@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Record your voice</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header><h1>Record your voice for the noise test</h1><a href="/">Back to the house</a></header>
+  <main class="record">
+    <p>Read each sentence once, in your normal voice, in a quiet room. Some sentences are odd on purpose.
+      The recordings stay on this computer, in the folder <code>recordings</code>.</p>
+    <label>Your initials <input id="speaker" maxlength="12" autocomplete="off"></label>
+    <p id="status" role="status"></p>
+    <ol>
+      {% for number, sentence in sentences %}
+      <li data-id="{{ number }}"><span>{{ sentence }}</span><button type="button">Record</button></li>
+      {% endfor %}
+    </ol>
+  </main>
+  <script type="module">
+    import { createRecorder } from "{{ url_for('static', filename='voice.js') }}";
+
+    const status = document.querySelector("#status");
+    const speaker = document.querySelector("#speaker");
+    let current = null;
+
+    const recorder = createRecorder(async (sound) => {
+      const row = current;
+      current = null;
+      const response = await fetch(`/api/recording?speaker=${encodeURIComponent(speaker.value.trim())}&id=${row.dataset.id}`,
+        { method: "POST", body: sound });
+      const data = await response.json();
+      status.textContent = response.ok ? "" : data.error;
+      if (!response.ok) return;
+      row.querySelector("audio")?.remove();
+      const player = document.createElement("audio");
+      player.controls = true;
+      player.src = URL.createObjectURL(sound);
+      row.append(player);
+      row.querySelector("button").textContent = "Record again";
+    }, (recording) => { if (recording) current.querySelector("button").textContent = "Stop"; });
+
+    for (const button of document.querySelectorAll("li button")) {
+      button.addEventListener("click", async () => {
+        const row = button.closest("li");
+        if (current && current !== row) return;
+        if (!/^[A-Za-z]{1,12}$/.test(speaker.value.trim())) {
+          status.textContent = "First write your initials, letters only.";
+          return speaker.focus();
+        }
+        current = row;
+        try {
+          await recorder.toggle();
+        } catch {
+          current = null;
+          status.textContent = "The browser gave no access to a microphone.";
+        }
+      });
+    }
+  </script>
+</body>
+</html>

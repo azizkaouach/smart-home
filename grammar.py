@@ -181,6 +181,13 @@ def is_possible(target):
 SCHOOL_NAMES = {"Device": "N", "Room": "N", "Minutes": "N", "Number": "Num", "Be": "V", "Degree": "Adj"}
 
 
+def why_impossible(tree):
+    for target in targets(tree):
+        if target["device"] and target["room"] and not target.get("any") and target["room"] != PLACES.get(target["device"], target["room"]):
+            return f"there is no {target['device']} in the {target['room']}"
+    return "impossible in this house"
+
+
 def draw(tree):
     """The tree as nested lists for the page, with the usual names: ["VP", ["V", "open"], ...]."""
     if isinstance(tree, str):

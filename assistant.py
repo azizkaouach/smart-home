@@ -172,7 +172,7 @@ def explain(trees, found, choices):
     if len(choices) > 1:
         return f"{len(choices)} readings with different results, so I ask"
     if len(trees) > 1:
-        return f"{len(trees)} syntax trees, but only one result is possible in this house"
+        return f"{len(trees)} trees, but only one possible result"
     return "Command read by the grammar, one reading"
 
 

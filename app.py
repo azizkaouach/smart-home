@@ -3,6 +3,7 @@ import csv
 import io
 import re
 from pathlib import Path
+from threading import Thread
 
 from flask import Flask, jsonify, render_template, request
 
@@ -10,7 +11,7 @@ from assistant import phrase, remembered, reply_for, understand
 from context import Memory
 from feedback import Feedback
 from house import House
-from speech import transcribe
+from speech import model as load_speech_model, transcribe
 
 FOLDER = Path(__file__).parent
 FEEDBACK_FILE = FOLDER / "feedback.jsonl"
@@ -119,4 +120,5 @@ def create_app():
 
 
 if __name__ == "__main__":
+    Thread(target=load_speech_model, daemon=True).start()  # so the first spoken sentence is not slow
     create_app().run(host="127.0.0.1", port=5000)

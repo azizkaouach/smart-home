@@ -8,7 +8,7 @@ from app import create_app
     ("Turn up the seat.", "Turn up the heat."),
     ("Is the right on?", "Is the light on?"),
     ("It's gold in here.", "It's cold in here."),
-    ("Shot the window.", "shut the window."),
+    ("Shot the window.", "Shut the window."),
     ("Turn of the lights.", "Turn off the lights."),
 ])
 def test_a_word_that_makes_no_sense_is_repaired(heard, meant):

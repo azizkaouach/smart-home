@@ -45,6 +45,7 @@ def repair(text):
     for match in re.finditer(r"[A-Za-z]+", text):
         neighbour = ONE_SOUND_AWAY.get(match[0].lower())
         if neighbour:
+            neighbour = neighbour.capitalize() if match[0][0].isupper() else neighbour
             changed = text[:match.start()] + neighbour + text[match.end():]
             if makes_sense(changed):
                 return changed

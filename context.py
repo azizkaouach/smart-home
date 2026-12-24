@@ -6,7 +6,7 @@ recent single device that fits the action: a door can be closed, an oven cannot.
 import re
 from itertools import product
 
-from grammar import is_possible, parse, targets
+from grammar import is_possible, parse, targets, why_impossible
 from house import ACTIONS, ROOMS
 from keyword_baseline import DEVICE_WORDS
 from rules import clauses, request_in
@@ -119,7 +119,7 @@ def readings(text, memory):
                 own = to_actions(tree, groups)
                 options += own
                 unknown = any("pronoun" in target for target in targets(tree))
-                trees.append((tree, own, None if own else "refers to nothing we know" if unknown else "impossible in this house"))
+                trees.append((tree, own, None if own else "refers to nothing we know" if unknown else why_impossible(tree)))
             # "Turn it on, then turn it off in 20 minutes" cannot mean both in 20 minutes.
             sensible = [actions for actions in options if not contradicts(actions)]
             if sensible and len(sensible) < len(options):
