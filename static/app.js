@@ -35,7 +35,7 @@ async function send(url, body, method = "POST") {
     headers: isSound ? {} : { "Content-Type": "application/json" },
     body: isSound ? body : JSON.stringify(body),
   }).catch(() => { throw new Error("I can't reach the house. Check that app.py is still running."); });
-  const data = await response.json();
+  const data = await response.json().catch(() => ({})); // an error page is not JSON
   if (!response.ok) throw new Error(data.error || "The request failed.");
   return data;
 }
@@ -84,9 +84,9 @@ async function say(text, { spoken = false, heard = "" } = {}) {
     const select = () => showAnalysis(data, turn);
     turn.addEventListener("click", (event) => { if (!event.target.closest("button")) select(); });
     turn.addEventListener("keydown", (event) => { if (event.key === "Enter" && event.target === turn) select(); });
-    select();
-    showState(data.state);
+    showState(data.state); // first, because the house has already acted
     if ($("#speak").checked) speak(data.reply);
+    select();
   } catch (error) {
     showError(error, turn);
   }

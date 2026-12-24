@@ -1,7 +1,21 @@
 # Step 4 design: "it" and ambiguous commands
 
-Approved by Louay on 24 December 2026. **Nothing is built yet.** Aziz and the others:
-read it, and say what you would change before the code is written.
+Approved by Louay on 24 December 2026, and built on the same day. Aziz and the others: read it, and
+say what you would change.
+
+**What changed while building:**
+- We were revising for exams, so a separate AI agent wrote the 40 test dialogues, and another one
+  checked them. The AI that wrote the rules did not see them. Our own dialogues go into
+  `data/dialogues_group.csv`.
+- The grammar only accepts commands, so it runs on every sentence. A command next to a complaint
+  is carried out: "The oven is still on. Turn it off."
+- The memory also keeps what the house just did: "It's stuffy in here", then "Close it".
+- An answer can also name the device: "the door" instead of "2".
+- A reading that contradicts itself is dropped: "Turn it on, then turn it off in 20 minutes".
+- If a part of a command cannot be read ("at six", "in the bedroom"), the house says so and does
+  nothing. The plan was to act anyway.
+- A waiting action can be cancelled: "Cancel that", "Don't turn off the oven".
+- "Them" can also be devices from different sentences.
 
 ## Why
 
@@ -84,16 +98,16 @@ turning off" - "What would you like me to do about the lights?" - "Turn **them**
 
 ## Part 3: how we measure it
 
-`data/dialogues.csv` has 40 empty rows, ten for each of us: D1-D10, D11-D20, D21-D30 and
+`data/dialogues_group.csv` has 40 empty rows, ten for each of us: D1-D10, D11-D20, D21-D30 and
 D31-D40. Each ten has the same mix of types. Agree on who takes which.
 
 **Order of work, so that the test is fair:**
-1. Each member writes ten dialogues in a copy of the file, **before** the rules exist.
+1. Each member writes ten dialogues, without looking at `data/dialogues.csv`.
 2. Another member checks each one without looking at the expected answer first. If you
    disagree, discuss it and note it: disagreement about meaning is a result for the report.
-3. Keep the filled file **outside the repo** until the rules are finished. Whoever writes
-   the rules, human or AI, must not read it.
-4. Add the file, run the evaluation once, and report what it prints.
+3. Do not change a rule because of a dialogue.
+4. Run `.venv\Scripts\python evaluate_dialogues.py data/dialogues_group.csv` once, and report what
+   it prints.
 
 Do not reuse the sentences of this document: the rules are built with them.
 
@@ -120,7 +134,7 @@ thermostat at 20.
 
 Write states like this, separated by semicolons: `oven=off; kitchen light=on; lights=off;
 window=open; door=closed; thermostat=22`. `lights` means both lights. For a waiting action
-add the time: `lights=off in 10`. Everything you do not list must stay as it was.
+add the time: `lights=off in 10`. If the sentence cancels what was waiting, write `cancel`. Everything you do not list must stay as it was.
 
 Two examples:
 
@@ -149,7 +163,7 @@ with semicolons between the columns, which our scripts cannot read.
 
 - "The window is never to be opened" stays unfixed: it is the exercise in `TEAM_GUIDE.md`.
 - Sentences outside the grammar are not improved. For example, "Turn off the oven at six"
-  would still act now. This is a limitation to discuss in the report.
+  is not understood. This is a limitation to discuss in the report.
 - "It" for something clicked in the 3D house, and "the other one", are not handled.
 - With about 40 dialogues, one more or less changes a group of 4 by 25 points. Report the
   number of sentences, not only percentages.

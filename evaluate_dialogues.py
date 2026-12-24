@@ -12,6 +12,7 @@ import csv
 import re
 import sys
 from collections import Counter
+from copy import deepcopy
 from pathlib import Path
 
 from assistant import interpret, understand
@@ -32,37 +33,43 @@ def parse_states(text):
     return found
 
 
-def put(state, thing, value):
-    """A copy of a state with one thing changed."""
-    if thing.endswith(" light"):
-        return {**state, "lights": {**state["lights"], thing.removesuffix(" light"): value}}
-    return {**state, thing: int(value) if thing == "thermostat" else value}
+def put(house, thing, value):
+    """Set one thing of a house directly."""
+    if thing == "thermostat":
+        house.thermostat = int(value)
+    elif thing.endswith(" light"):
+        house.lights[thing.removesuffix(" light")] = value
+    else:
+        house.devices[thing] = value
 
 
-def timeline(state, changes):
-    """The list of (minute, state) that `changes` lead to, like House.preview()."""
-    steps = [(0, state)]
-    for minute in sorted({minutes for _, _, minutes in changes} | {0}):
+def timeline(house, changes):
+    """The list of (minute, state) that `changes` lead to, like House.preview(). What was
+    already waiting in the house still happens."""
+    copy, now, steps = deepcopy(house), 0, []
+    for minute in sorted({0} | {minutes for _, _, minutes in changes} | {later["minutes"] for later in house.waiting}):
+        copy.wait(minute - now)
+        now = minute
         for thing, value, minutes in changes:
             if minutes == minute:
-                state = put(state, thing, value)
-        if minute == 0:
-            steps = [(0, state)]
-        elif state != steps[-1][1]:
-            steps.append((minute, state))
+                put(copy, thing, value)
+        if not steps or copy.state() != steps[-1][1]:
+            steps.append((minute, copy.state()))
     return steps
 
 
 def start_house(text):
     house = House()
     for thing, value, _ in parse_states(text):
-        if thing == "thermostat":
-            house.thermostat = int(value)
-        elif thing.endswith(" light"):
-            house.lights[thing.removesuffix(" light")] = value
-        else:
-            house.devices[thing] = value
+        put(house, thing, value)
     return house
+
+
+def carry_out(result, house):
+    for unwanted in result["cancelled"]:
+        house.cancel(**unwanted)
+    for action in result["actions"]:
+        house.apply(**action)
 
 
 # ---------- the systems we compare ----------
@@ -95,20 +102,23 @@ def run(system, row):
     """Returns (what happened, was it correct): done, asked or nothing."""
     house, memory = start_house(row["start"]), Memory()
     for sentence in filter(None, (part.strip() for part in row["said_before"].split("|"))):
-        for action in system(sentence, house, memory)["actions"]:
-            house.apply(**action)
-    before = house.state()
+        carry_out(system(sentence, house, memory), house)
+    before = deepcopy(house)
     result = system(row["sentence"], house, memory)
-    preview = house.preview(result["actions"])
-    asked = bool(result["options"] or result["missing"] or (not result["actions"] and not result["sure"]))
-    happened = "ask" if asked else "nothing" if preview == [(0, before)] else "act"
+    carry_out(result, house)
+    after = house.preview([])
+    asked = bool(result["options"] or result["missing"] or result["trouble"] or (not result["actions"] and not result["sure"]))
+    happened = "ask" if asked else "nothing" if after == timeline(before, []) else "act"
 
     expected = row["expected"].strip().lower()
     if expected == "ask":
         return happened, asked
-    changes = [] if expected == "nothing" else parse_states(expected)
-    # The expected answer describes the house, so it is applied to the correct earlier state.
-    return happened, not asked and preview == timeline(before, changes)
+    if expected == "cancel":
+        before.waiting = []
+    changes = [] if expected in ("nothing", "cancel") else parse_states(expected)
+    # Only the tested sentence counts: the expected changes are applied to the house as this
+    # system left it after the earlier sentences, even if it made a mistake there.
+    return happened, not asked and after == timeline(before, changes)
 
 
 def agreement(rows, other):
@@ -118,12 +128,11 @@ def agreement(rows, other):
     for row in rows:
         house, memory = start_house(row["start"]), Memory()
         for sentence in filter(None, (part.strip() for part in row["said_before"].split("|"))):
-            for action in understand(sentence, house, memory)["actions"]:
-                house.apply(**action)
+            carry_out(understand(sentence, house, memory), house)
         a, b = row["expected"].strip().lower(), second[row["id"]]
         same = a == b if "ask" in (a, b) else (
-            timeline(house.state(), [] if a == "nothing" else parse_states(a))
-            == timeline(house.state(), [] if b == "nothing" else parse_states(b)))
+            timeline(house, [] if a == "nothing" else parse_states(a))
+            == timeline(house, [] if b == "nothing" else parse_states(b)))
         if not same:
             differ.append(row["id"])
     return differ

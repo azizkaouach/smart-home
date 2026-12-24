@@ -4,7 +4,9 @@
 
 The folder holds one folder per speaker, with a recording of each sentence of
 data/minimal_pairs.csv: P1a, P1b, P2a... The page /record makes them.
-Each recording is tested clean, with white noise, and with other people talking.
+Each recording is tested clean, with white noise, and with other people talking. The
+people in the background never say the tested word, its partner, "on" or "off":
+otherwise Whisper could hear the right word, or the opposite, from the noise.
 """
 import csv
 import re
@@ -27,17 +29,25 @@ def add_noise(speech, noise, ratio):
     return (mixed / max(1, np.abs(mixed).max())).astype(np.float32)
 
 
+def background(pairs, tested):
+    """The ids of the sentences that may be spoken in the background while `tested` is tested."""
+    avoid = {tested["word_a"], tested["word_b"], "on", "off"}
+    return {pair["id"] + side for pair in pairs for side in "ab"
+            if not avoid & set(re.findall(r"[a-z]+", pair[f"sentence_{side}"].lower()))}
+
+
 def hear_speaker(folder, all_folders):
     """Every sentence of one speaker, in every condition."""
     from faster_whisper.audio import decode_audio
     from speech import transcribe
     random = np.random.default_rng(42)  # the same noise each time
-    others = [decode_audio(str(file)) for other in all_folders for file in sorted(Path(other).iterdir())[:8] if other != folder]
-    others = others or [decode_audio(str(file)) for file in sorted(Path(folder).iterdir())[:8]]
+    talkers = [other for other in all_folders if other != folder] or [folder]
+    voices = [(file.stem, decode_audio(str(file))) for other in talkers for file in sorted(Path(other).iterdir())]
     results = []
     with (FOLDER / "data" / "minimal_pairs.csv").open(encoding="utf-8", newline="") as file:
         pairs = list(csv.DictReader(file))
     for pair in pairs:
+        others = [voice for number, voice in voices if number in background(pairs, pair)]
         for side, other in ("ab", "ba"):
             files = list(Path(folder).glob(f"{pair['id']}{side}.*"))
             if not files:

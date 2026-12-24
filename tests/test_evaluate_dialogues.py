@@ -32,3 +32,17 @@ def test_the_simple_systems_make_the_mistakes_we_expect():
 def test_two_readers_agree_when_the_house_ends_up_the_same():
     first = [row("Close the window", "window=closed"), {**row("Open it", "ask"), "id": "Y"}]
     assert agreement(first, [{"id": "X", "expected": "nothing"}, {"id": "Y", "expected": "door=open"}]) == ["Y"]
+
+
+def test_what_was_already_waiting_belongs_to_the_house():
+    before = "Turn off the lights in ten minutes"
+    assert run(understand, row("Turn on the oven", "oven=on", before=before)) == ("act", True)
+    assert run(understand, row("Is the oven on?", "nothing", before=before)) == ("nothing", True)
+
+
+def test_refusing_cancelling_and_heating_are_scored():
+    assert run(understand, row("Open the window or the door", "ask")) == ("ask", True)
+    before = "Turn off the lights in ten minutes"
+    assert run(understand, row("Turn on the oven", "oven=on", before=before + " | Cancel that")) == ("act", True)
+    assert run(understand, row("Cancel that", "cancel", before=before)) == ("act", True)
+    assert run(understand, row("Turn up the heating", "thermostat=22", before="Turn up the heating in ten minutes")) == ("act", True)

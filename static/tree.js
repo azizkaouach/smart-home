@@ -3,6 +3,7 @@
 
 const SVG = "http://www.w3.org/2000/svg";
 const ROW = 33, GAP = 14, LETTER = 8.6;
+const MOVABLE = ["PP", "AdvP"]; // "in ten minutes", "now"
 
 function make(name, attributes, text) {
   const element = document.createElementNS(SVG, name);
@@ -19,7 +20,7 @@ export function drawTree(tree) {
   function place(node, level, inPhrase) {
     depth = Math.max(depth, level + 1);
     const [label, ...children] = node;
-    const isPhrase = inPhrase || label === "PP"; // the phrase whose attachment matters
+    const isPhrase = inPhrase || MOVABLE.includes(label); // the phrase whose attachment matters
     const kind = isPhrase ? "pp" : "";
     let x;
     if (typeof children[0] === "string") {
@@ -32,7 +33,7 @@ export function drawTree(tree) {
       const below = children.map((child) => [child, place(child, level + 1, isPhrase)]);
       x = (below[0][1] + below.at(-1)[1]) / 2;
       for (const [child, childX] of below) {
-        const attached = child[0] === "PP" && !inPhrase;
+        const attached = MOVABLE.includes(child[0]) && !inPhrase;
         svg.append(make("line", { x1: x, y1: level * ROW + 20, x2: childX, y2: (level + 1) * ROW + 4,
           class: attached ? "pp attachment" : kind }));
       }

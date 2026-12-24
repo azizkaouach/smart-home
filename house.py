@@ -51,6 +51,16 @@ class House:
         else:
             self.devices[device] = result
 
+    def cancel(self, device, action, room=None):
+        """Take an action off the waiting list. If only one of two lights is meant, the other stays."""
+        left = []
+        for later in self.waiting:
+            if (later["device"], later["action"]) != (device, action) or room and later["room"] not in (None, room):
+                left.append(later)
+            elif room and later["room"] is None:
+                left.append({**later, "room": next(other for other in ROOMS if other != room)})
+        self.waiting = left
+
     def wait(self, minutes):
         """Move the clock forward and carry out every action whose time has come."""
         for later in self.waiting:

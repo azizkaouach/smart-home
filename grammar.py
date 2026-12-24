@@ -17,6 +17,8 @@ from house import ACTIONS, PLACES, ROOMS
 from keyword_baseline import DEVICE_WORDS
 from rules import base, without_openers
 
+LONGEST_WAIT = 720  # minutes
+
 # A name such as NP_and is still a noun phrase. The part after "_" only says which
 # kind, so that a phrase can only be attached where it makes a real difference.
 GRAMMAR = nltk.CFG.fromstring("""
@@ -34,10 +36,12 @@ NP_and  -> NP_time Conj NP_one | NP_one Conj NP_time | NP_time Conj NP_time
 NP_time -> NP_one PP_time
 NP_one  -> Pron | N | Det N | N PP_place | Det N PP_place
 NP_one  -> N_all | N PP_except | Det N PP_except | N_all PP_except | N_all PP_place
+NP_one  -> N PP_place PP_except | Det N PP_place PP_except
 N       -> Device | Room Device | Room Conj Room Device
 
 PP_place  -> P_in NP_room | P_in NP_room Conj NP_room
-PP_except -> P_except NP_out | P_except NP_out Conj NP_out
+PP_except -> P_except NP_out | P_except NP_out Conj NP_out | P_except PP_out
+PP_out    -> P_in NP_room
 PP_time   -> 'now' | P_in Number Minutes
 NP_room   -> Room | Det Room | Det 'house' | 'both' 'rooms'
 NP_out    -> NP_room | N | Det N | Det N PP_place
@@ -59,7 +63,7 @@ Room    -> 'kitchen' | 'living' 'room'
 P_in    -> 'in' | 'after'
 P_except -> 'except' | 'except' 'for' | 'but' | 'but' 'not' | 'apart' 'from'
 Minutes -> 'minutes' | 'minute'
-""" + "Number -> " + " | ".join(f"'{number}'" for number in range(1, 121)))
+""" + "Number -> " + " | ".join(f"'{number}'" for number in range(1, LONGEST_WAIT + 1)))
 
 PARSER = nltk.ChartParser(GRAMMAR)
 VOCABULARY = {word for rule in GRAMMAR.productions() for word in rule.rhs() if isinstance(word, str)}
@@ -78,17 +82,22 @@ NUMBERS = {word: value for value, word in enumerate(ONES, 1)} | TENS | {
     f"{ten} {one}": value + unit for ten, value in TENS.items() for unit, one in enumerate(ONES[:9], 1)}
 
 # Words that can be left out without changing what the house should do.
-FILLERS = (r"\b(?:please|just|again|too|also|as well|for me|for us|thanks|thank you|right away|immediately|quickly|"
+FILLERS = (r"\b(?:and thanks|and thank you|while you['’]?re at it|please|just|again|too|also|as well|for me|for us|thanks|thank you|right away|immediately|quickly|"
            r"back|a bit|a little|completely|front|in here|only|then\W*$|if possible|if you (?:can|could|dont mind)|"
            r"when(?:ever)? you (?:can|(?:get|have) a (?:chance|minute|moment))|(?:will|would|can|could) you\W*$)(?!\w)")
-MORE_OPENERS = r"^(?:(?:actually|yes|yeah|alright|right|oh|possibly|kindly|(?:make|be) sure to) |i(?:d| would)? (?=want|need|like)|(?:would )?like you to |go ahead and |remember to |(?:can|could) we )"
+MORE_OPENERS = r"^(?:(?:(?:actually|yes|yeah|alright|right|oh|possibly|kindly|(?:make|be) sure to) |i(?:d| would)? (?=want|need|like)|(?:would )?like you to |go ahead and |remember to |(?:can|could) we ))+"
 
 
 # ---------- words ----------
 def tokens(text):
     """"Could you turn the ovens off, please?" -> ["turn", "the", "oven", "off"]"""
-    text = re.sub(r"['’]", "", text.lower()).replace("-", " ")
-    text = re.sub(r"\ban hour\b", "60 minutes", re.sub(r"\bhalf an hour\b", "30 minutes", text))
+    text = re.sub(r"['’]", "", text.lower())
+    text = re.sub(r"(?<!\w)-(?=\d)", "minus ", text).replace("-", " ")
+    for hours, minutes in (("half an hour", 30), ("an hour and a half", 90), ("an hour", 60)):
+        text = re.sub(rf"\b{hours}\b", f"{minutes} minutes", text)
+    for name, number in list(zip(ONES, range(1, 20))) + [(str(n), n) for n in range(1, 13)]:
+        text = re.sub(rf"\b{name} hours?\b", f"{number * 60} minutes", text)
+    text = re.sub(r"\bin a minute\b", "in 1 minutes", text)
     text = re.sub(r"\bright now\b", "now", re.sub(r"\bmins?\b", "minutes", text))
     for name in sorted(NUMBERS, key=len, reverse=True):
         text = re.sub(rf"\b{name}(?= minutes?\b)", str(NUMBERS[name]), text)
@@ -151,7 +160,7 @@ def targets(tree):
     for child in subtrees(tree):
         if child.label() in ("Part", "V", "Degree"):
             action = MEANS[child[0]]
-        elif not child.label().startswith("PP"):
+        elif not child.label().startswith("PP") or child.label() == "PP_out":
             found += targets(child)
     for child in subtrees(tree):
         if child.label() == "PP_place":
@@ -163,7 +172,10 @@ def targets(tree):
             exceptions = targets(child)
             every = split_lights(found)
             found = [target for target in every if not any(left_out(target, out) for out in exceptions)]
-            if len(found) == len(every):  # "the oven, except the kitchen light" makes no sense
+            # Nothing was left out. "The kitchen light but not the living room light" still makes
+            # sense. "The oven except the kitchen light" does not.
+            contrast = "not" in child[0] and {t["device"] for t in found} == {out["device"] for out in exceptions}
+            if len(found) == len(every) and not contrast:
                 found = [{**target, "senseless": True} for target in found]
     if action:
         found = [{**target, "action": action} for target in found]
@@ -178,7 +190,9 @@ def is_possible(target):
     return here is None or target["room"] in (None, here)
 
 
-SCHOOL_NAMES = {"Device": "N", "Room": "N", "Minutes": "N", "Number": "Num", "Be": "V", "Degree": "Adj"}
+SCHOOL_NAMES = {"Device": "N", "Room": "N", "Minutes": "N", "Number": "Num", "Be": "V", "Degree": "Adj",
+                "N_all": "Pron"}
+SCHOOL_WORDS = {",": "Punct", "then": "Adv", "now": "Adv", "and": "Conj", "house": "N"}
 
 
 def why_impossible(tree):
@@ -190,12 +204,19 @@ def why_impossible(tree):
 
 def draw(tree):
     """The tree as nested lists for the page, with the usual names: ["VP", ["V", "open"], ...]."""
-    if isinstance(tree, str):
-        return tree
+    if tree.leaves() == ["now"]:
+        return ["AdvP", ["Adv", "now"]]
     label = SCHOOL_NAMES.get(tree.label(), tree.label().split("_")[0])
-    children = [draw(child) for child in tree]
+    if label != "Conj" and not subtrees(tree):
+        return [label, " ".join(tree)]
+    children = []
+    for child in tree:
+        if isinstance(child, str):  # a word directly below a phrase, such as a comma
+            children.append([SCHOOL_WORDS[child], child])
+        elif child.label() == "Conj":  # ", and then" is three words of three kinds
+            children += [[SCHOOL_WORDS[word], word] for word in child]
+        else:
+            children.append(draw(child))
     if len(children) == 1 and children[0][0] == label:
         return children[0]  # NP above NP above NP says nothing new
-    if all(isinstance(child, str) for child in children):
-        return [label, " ".join(children)]
     return [label, *children]

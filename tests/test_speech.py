@@ -17,7 +17,7 @@ def test_a_word_that_makes_no_sense_is_repaired(heard, meant):
 
 @pytest.mark.parametrize("heard", [
     "Turn on the oven.", "It's not cold in here.", "Turn off the light on the right.", "I like old mouse stories.",
-    "Good night.", "",
+    "Good night.", "", "We have an old kitchen", "I am not here", "It's not here",
 ])
 def test_other_sentences_stay_as_they_are(heard):
     assert speech.repair(heard) == heard
@@ -42,6 +42,15 @@ def test_an_unsure_on_or_off_is_checked(monkeypatch):
     unsure = FakeModel((" Turn", .9), (" off", .4), (" the", .9), (" oven.", .9))
     monkeypatch.setattr(speech, "model", lambda: unsure)
     assert speech.transcribe(b"") == {"heard": "Turn off the oven.", "text": "Turn off the oven.", "check": "Turn on the oven."}
+
+
+def test_the_least_sure_word_is_checked(monkeypatch):
+    def check(*words):
+        monkeypatch.setattr(speech, "model", lambda: FakeModel(*words))
+        return speech.transcribe(b"")["check"]
+    assert check((" Turn", .9), (" of", .3), (" the", .9), (" oven.", .9)) == "Turn on the oven."
+    assert check((" Turn", .9), (" on", .9), (" the", .9), (" oven", .9), (" and", .9), (" turn", .9), (" on", .3),
+                 (" the", .9), (" lights.", .9)) == "Turn on the oven and turn off the lights."
 
 
 def test_the_page_can_send_sound(monkeypatch):

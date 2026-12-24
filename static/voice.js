@@ -3,10 +3,25 @@
 const LONGEST = 10000; // milliseconds
 
 export function createRecorder(onSound, onChange) {
-  let recorder = null, timer = null;
+  let recorder = null, timer = null, asking = false;
 
   async function start() {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    if (asking) return; // a second click while the browser still asks for permission
+    asking = true;
+    let stream = null;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      record(stream);
+    } catch (error) {
+      stream?.getTracks().forEach((track) => track.stop());
+      recorder = null;
+      throw error;
+    } finally {
+      asking = false;
+    }
+  }
+
+  function record(stream) {
     const pieces = [];
     recorder = new MediaRecorder(stream);
     recorder.ondataavailable = (event) => pieces.push(event.data);

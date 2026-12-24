@@ -14,7 +14,7 @@ from keyword_baseline import DEVICE_WORDS
 
 # ---------- morphology: word forms -> base form ----------
 FORMS = {
-    "open": "opens opened opening unlock", "close": "closes closed closing shut shuts shutting",
+    "open": "opens opened opening unlock", "close": "closes closed closing shut shuts shutting lock locked locking",
     "turn": "turns turned turning", "switch": "switches switched switching", "put": "puts putting",
     "raise": "raises raised raising increase increased increasing",
     "lower": "lowers lowered lowering decrease decreased decreasing reduce reduced reducing",
@@ -44,10 +44,21 @@ NEGATORS = set("not dont cant cannot isnt arent wasnt never no wont doesnt didnt
 LIKE_AS_VERB = re.compile(r"\b((?:i|we)(?: (?!would|feel|look|smell)\w+){0,2}) like\b")
 
 
+# "And" joins two clauses if a verb follows: "Close the door and don't open the window".
+# Otherwise it joins two things: "the oven and the lights".
+NEW_CLAUSE = (r"\band (?=(?:please |then )?(?:don['’]?t|do not|never|leave|keep|open|close|shut|turn|switch|put|raise|lower|"
+              r"start|stop|make)\b)")
+
+
+def tidy(text):
+    """Other ways to type an apostrophe or "do not"."""
+    return re.sub(r"\b(do)(?=not\b)", r"\1 ", re.sub("[‘´ʼ`]", "'", text), flags=re.IGNORECASE)
+
+
 def clauses(text):
-    """Split at punctuation and "but". Returns lists of simple lower-case words."""
-    text = re.sub(r"['’]", "", text.lower())
-    parts = re.split(r"[,.!?;:]+|\bbut\b", text)
+    """Split at punctuation, "but" and "and" before a verb. Returns lists of simple lower-case words."""
+    parts = re.split(rf"[,.!?;:]+|\bbut\b|{NEW_CLAUSE}", text.lower())
+    parts = [re.sub(r"['’]", "", part) for part in parts]
     return [words for words in (re.findall(r"[a-z]+", part) for part in parts) if words]
 
 
@@ -57,7 +68,7 @@ def base(word):
 
 # ---------- syntax: commands ----------
 OPENERS = re.compile(r"^(?:please|just|now|so|then|hey|ok|okay|and|well|also|lets|you can|"
-                     r"i (?:want|need) you to|(?:would|do) you mind|(?:can|could|will|would) you|do(?! not)|"
+                     r"(?:i (?:want|need)|id like|i would like) you to|(?:would|do) you mind|(?:can|could|will|would) you|do(?! not)|"
                      r"why (?:dont|not) (?:you|we)|why not|(?:dont|do not|never) (?:forget|hesitate) to) ")
 
 
@@ -98,6 +109,9 @@ def command_in(words):
     return None
 
 
+OPPOSITE = {"on": "off", "off": "on", "open": "close", "close": "open"}
+
+
 def request_in(words):
     """An imperative has no subject: once polite openers are gone, a verb comes first."""
     rest = without_openers(words)
@@ -108,6 +122,9 @@ def request_in(words):
         return command_in(rest)
     wants = re.match(r"i (?:want|need|would like) (?:the|it|my|this|that)\b", " ".join(rest))
     make_sure = rest[:2] == ["make", "sure"]
+    if make_sure and NEGATORS & set(rest) and (found := command_in(rest)):
+        device, action = found.split("_")  # "make sure the door is not open" -> close it
+        return f"{device}_{OPPOSITE[action]}" if action in OPPOSITE else None
     if base(rest[0]) in CONTROL | {"make", "warm", "cool"} or wants or make_sure:
         return command_in(rest)
     return None
@@ -118,7 +135,7 @@ def is_question(text):
     if re.search(r"\b(?:outside|weather|mind)\b", text):
         return False
     about_house = re.search(DEVICE, text)
-    if about_house and re.match(r"(?:is|are|was|were|did|has|have|does|do(?! not)|which|what|whats|how|why (?:on earth )?(?:is|are))\b", text):
+    if about_house and re.match(r"(?:is|are|was|were|did|has|have|does|do(?! not)|which|what|whats|how|who|why (?:on earth )?(?:is|are))\b", text):
         return True
     if about_house and re.search(r"\b(?:know|wonder|remember|tell me|check|see|sure) (?:if|whether)\b", text):
         return True
@@ -136,7 +153,8 @@ def is_prohibition(words):
     text = " ".join(words)
     if re.match(r"why (?:dont|not)\b", text) or is_reminder(text):
         return False
-    if re.search(r"\b(?:no need (?:to|for)|under no circumstances|on no account|at no time)\b", text):
+    if re.search(r"\b(?:no need (?:to|for)|under no circumstances|on no account|at no time|"
+                 r"no reason to|neednt|(?:nobody|no one) (?:should|must|may|can|is allowed)|forbidden to|not allowed to|avoid \w+ing)\b", text):
         return True
     if text.startswith("not the ") or re.search(r"\brather you didnt\b", text):
         return True
@@ -171,6 +189,20 @@ def is_event(words):
     opened by itself". It is not a command, so the house must not repeat the action."""
     return bool(re.match(rf"(?:oh |and |so )*(?:the|my|this|that|your) (?:kitchen |living room |front )?{DEVICE} "
                          r"(?:just |suddenly |also |has |have )*(?:\w+ed|made|went|came|got|shut)\b", " ".join(words)))
+
+
+def is_statement(words):
+    """Somebody did it ("My brother opened the door"), somebody always does it, or that is how
+    it is ("The kitchen light is off"). It informs the house, and does not ask for anything."""
+    text = re.sub(r"^(?:yesterday|today|earlier|and|but|so) ", "", " ".join(words))
+    if not re.search(DEVICE, text):
+        return False
+    # The subject is one word, or two with "my": "Mum", "somebody", "my brother".
+    did = re.match(r"(?:my )?(\w+) (?:just |already |also |has |have |had )*(opened|closed|turned|switched|put|started|stopped|left) ", text)
+    if did and not re.fullmatch(DEVICE, did[1]) and base(did[1]) not in CONTROL | {"leave", "keep", "make", "get", "want", "have", "please"}:
+        return True
+    return bool(re.match(r"(?:i|we|he|she|they) (?:always|usually|often|sometimes|never) ", text)
+                or re.fullmatch(rf"(?:the|my|this|that) (?:kitchen |living room |front )?{DEVICE} (?:is|are) {STATE}", text))
 
 
 def comfort_need(words):
@@ -283,6 +315,8 @@ def analyse(text):
         decide("problem", "report_problem", "A device is the subject of a past event, so this is not a command")
     elif problem:
         decide("problem", "report_problem", "A device is the subject of something going wrong")
+    elif any(map(is_statement, parts)):
+        decide("other", "unrelated", "A statement about the house, not a command")
     elif sentiment:
         if sentiment == "negative" and device_mentioned:
             decide("feedback", "report_problem", "Negative opinion about a device")

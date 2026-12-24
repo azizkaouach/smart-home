@@ -18,8 +18,8 @@ Grade: 70% linguistics, 30% NLP.
 ## The plan
 
 ```
-voice -> Whisper -> text --+
-typed text ----------------+-> classifier -> linguistic rules -> action -> house
+voice -> Whisper -> repair --+
+typed text ------------------+-> classifier -> rules -> grammar -> memory -> action or question
 ```
 
 The classifier guesses first, then our rules check and correct it. The ON/OFF
@@ -270,3 +270,183 @@ More likely exam questions:
 - Why did we not fix the errors we found in the test set?
 - Which sentences did the rules make worse, and why?
 - What can the classifier do that the rules cannot?
+
+## Step 4: ambiguous commands and "it"
+
+Design and reasons: `docs/step4-design.md`. This part is what makes our assistant
+*context-aware*, so everyone should be able to explain it.
+
+### The grammar (`grammar.py`)
+
+A context-free grammar lists which phrases can be built from which parts, for example
+`VP -> V_part Part NP` ("turn" + "off" + "the oven"). NLTK's chart parser finds **every**
+tree that fits. A sentence with two trees is syntactically ambiguous.
+
+| Sentence | Trees | House |
+|---|---|---|
+| Turn off the oven and the lights in ten minutes | 2 | Asks, if the oven is on |
+| Turn **the oven and the lights off** in ten minutes | 1 | Both wait |
+| Turn off the oven and the lights, in ten minutes | 1 | Both wait: the comma separates the time |
+| Turn off the oven and the lights in the living room | 2 | Acts: there is no oven in the living room |
+| Turn off all the lights except the kitchen | 1 | Living room light off |
+
+**The one idea to remember:** a phrase changes everything below the point where it is
+attached. The function `targets()` does exactly that. If "in ten minutes" hangs on the
+whole command, both devices wait. If it hangs on "the lights", only the lights wait.
+
+*Two simplifications to mention in the report:*
+- We attach the time phrase to the noun phrase "the lights". A time really belongs to an event,
+  so many linguists would say that a second "turn off" is left out (ellipsis).
+- The tree shows base forms: "Make sure the window is closed" contains *close*.
+
+**The fix for ambiguity** (requirement Morphology & Syntax 4) has three steps:
+1. *World knowledge:* drop readings that are impossible in this house.
+2. *The state of the house:* try each reading on a copy (`House.preview`). Same result?
+   Then the difference does not matter, so act.
+3. *Dialogue:* otherwise ask, and remember the question.
+
+### The memory (`context.py`)
+
+"It" is the most recent device that fits the action and is singular. "Them" needs a
+plural. Both can be explained with terms from semantics:
+
+| Term | In our code |
+|---|---|
+| Antecedent: what a pronoun refers back to | The device found by `refer()` |
+| Recency: the last thing mentioned is preferred | We search the newest message first |
+| Number agreement: *it* / *them* | First pass of `refer()` |
+| Selectional restriction: you cannot close an oven | `action in ACTIONS[device]` |
+| Expletive (dummy) *it*: "It's cold" | Not a command, so the memory is not used |
+
+*Check these terms in your course notes before using them in the report.*
+
+### The result
+
+`data/dialogues.csv` has 40 dialogues. One AI agent wrote them before the rules existed, and
+a second one answered them without seeing the first answers (both agreed on all 40). The AI
+that wrote the rules did not see them until the rules were finished (commit `90d488b`).
+
+| Correct, of 40 | Rules off | Step 3 | Always the last device | Step 4 |
+|---|---|---|---|---|
+| All | 11 | 7 | 8 | **32** |
+| "it" and "them" (12) | 4 | 3 | 4 | **10** |
+| Ambiguous place or time (16) | 3 | 0 | 0 | **13** |
+
+Step 3 alone does *worse* than no rules here. Look at `results/dialogues_answers.csv` and find
+out why: it is a good exam question.
+
+**The 8 errors stay unfixed.** They are material for the report:
+- *Unknown words and phrasings:* "Off with it", "cooker", "make sure it goes off again".
+- *"Leave the kitchen one on":* an exception without the word "except".
+- *"both of them in 40 minutes"* after the list: an apposition, which our grammar lacks.
+
+**What was changed after the test.** A reviewer (another AI agent) then tried about 190 new
+sentences and found wrong actions: "Don't open the door" opened the door while the house was
+waiting for an answer, and "Turn on the oven at six" turned it on at once. They were fixed with the
+reviewer's sentences (`tests/test_safety.py`), not with the 40 dialogues. The reviewer then wrote 82
+new sentences of the same difficult kinds: 45 were right before the fixes and 71 after them. The rest led
+to a second round of fixes, which has not been measured on new sentences. The score on the 40
+dialogues is still 32, but one of the 8 errors is now a wrong action instead of a question
+(first result: `results/dialogues_summary_first_run.txt`). The important new idea is in `not_understood()`: **if a part of a
+command cannot be read, the house says so instead of doing half of it.**
+
+**How far can we trust it?** The dialogues are AI-written, by the same family of models as the
+rules. **Our own dialogues are still needed:** write them in `data/dialogues_group.csv` and run
+`evaluate_dialogues.py data/dialogues_group.csv`. If the score is lower, report that.
+
+### The dialogue-act tagger, measured directly
+
+`evaluate_acts.py` compares the tagger with acts that a separate AI agent gave to the 146
+test sentences (`data/test_acts.csv`, to be checked by us).
+
+| | Always "request" | Classifier | + rules |
+|---|---|---|---|
+| Correct | 39% | 63% | 64% |
+| Macro-F1 | 0.08 | 0.52 | **0.67** |
+
+- The rules find questions (10 of 10), prohibitions (10 of 11) and feedback (8 of 10).
+- They are weak on requests without a normal command form, such as short notes: only 33 of 57.
+- **This is the second run.** In the first run the rules got 58%, because every wish without a
+  command form was called a hint. We then used the definition of the labelling guide (a hint
+  names no action), checked it on the training sentences, and ran the test again. Say so in
+  the report. The first result is in `results/acts_summary_first_run.txt`.
+
+More likely exam questions:
+- Draw the two trees of "Turn off the lights and the oven in the kitchen".
+- Why is one sentence ambiguous in one house and not in another?
+- Why does the position of "off" remove the ambiguity?
+- What is the difference between a syntactic ambiguity and an unclear "it"?
+- Why did we keep a question instead of always choosing the most likely tree?
+
+## Step 5: voice and noise (`speech.py`)
+
+```
+microphone -> browser -> Whisper on this computer -> repair -> the same path as typed text
+```
+
+**Minimal pairs** differ in one sound and in meaning: *on / off*, *heat / seat*. (Our repair list also has
+words where a sound is missing, such as *old / cold*. Those are not minimal pairs in the strict
+sense.) There are two cases:
+
+| Case | Example | What the house does |
+|---|---|---|
+| Only one word makes sense in a house | Turn up the *seat* | Repairs it: *heat* |
+| Both words make sense | Turn *on* / *off* the oven | Asks, if Whisper gave the word less than 60% |
+
+**Something we tried and rejected:** Whisper accepts an example text that tells it which words
+to expect. With it, Whisper *invented* commands: "It's hot in here" became "It's hot in here.
+Turn off the oven." Without it, 56 of 60 clean recordings were right and nothing was invented.
+
+**First results, with three synthetic Windows voices only** (`results/noise_synthetic.txt`):
+
+| On / off, 12 recordings each | Right | Opposite | Something else |
+|---|---|---|---|
+| Clean | 12 | 0 | 0 |
+| White noise, 0 dB | 9 | 2 | 1 |
+| People talking, 0 dB | 4 | 1 | 7 |
+
+0 dB means that the noise is as strong as the voice.
+- The repair hardly helped: 91 of 120 right instead of 90.
+- The check caught 2 of the 4 opposite commands. In the other two, Whisper was sure and wrong.
+- Most errors were not the partner word. When people talk, Whisper often writes down what the
+  *other* person says.
+- **This is the second version of the test.** In the first one, the people in the background also
+  said "turn on" and "turn off", so an error could come from them and not from the similar sounds.
+  The old result is in `results/noise_synthetic_first_run.txt`. It is a good example of a
+  confounding variable.
+
+Synthetic voices are clearer than ours and have native accents. **We need our own recordings:**
+1. Start the app and open http://localhost:5000/record. Each of us reads 20 sentences.
+2. Run `.venv\Scripts\python measure_noise.py recordings` (one to three minutes).
+
+More likely exam questions:
+- Which distinctive feature separates /k/ from /g/ in *cold / gold*?
+- Why can the house repair *seat* but not *off*?
+- Why is babble harder than white noise at the same strength?
+
+## Step 6: the feedback dashboard (`feedback.py`)
+
+Every message with a positive or negative sentiment is saved in `feedback.jsonl` and shown under
+**Feedback**, grouped by sentiment and by device. Neutral messages are not kept. The file stays
+on the computer and is not in git.
+
+A plain command such as "Close it again" counts as neutral, even if the classifier hears a
+feeling in it: nothing in the sentence expresses one.
+
+## The demo
+
+Choose an example next to **Demo** and press the button for each sentence (Enter works too).
+Each example starts from a fresh house. Turn **Linguistic rules** off and play it again to
+show the difference.
+
+| Example | Point to make | Without the rules |
+|---|---|---|
+| Negation | "Never" reverses the command | **Turns the oven on** |
+| One time phrase, two trees | Attachment ambiguity, and asking | Turns off both lights now |
+| What is "it"? | Reference resolution | Turns on the lights instead of the oven |
+| Word order removes the ambiguity | Syntax decides | |
+| The house removes the ambiguity | World knowledge decides | |
+
+Before the presentation: start the app once with internet (`speech.py` downloads the model),
+try the microphone in the real room, and press **Reset house** between examples. After that
+no internet is needed.

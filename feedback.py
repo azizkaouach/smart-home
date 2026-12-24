@@ -18,7 +18,7 @@ class Feedback:
         entry = {"time": datetime.now().isoformat(timespec="seconds"), "text": text,
                  "sentiment": sentiment, "device": device, "spoken": spoken}
         with self.path.open("a", encoding="utf-8") as file:
-            file.write(json.dumps(entry, ensure_ascii=False) + "\n")
+            file.write(json.dumps(entry) + "\n")
 
     def grouped(self):
         """{"negative": [...], "positive": [...]}, newest first."""

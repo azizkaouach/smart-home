@@ -47,9 +47,14 @@ def create_app():
         if not isinstance(text, str) or not text.strip():
             return jsonify(error="Type something first."), 400
         result = understand(text, house, memory, linguistics=body.get("linguistics") is not False)
+        for unwanted in result["cancelled"]:
+            house.cancel(**unwanted)
         for action in result["actions"]:
             house.apply(**action)
-        feedback.add(text, result["sentiment"], result["mentioned"], body.get("spoken") is True)
+        try:
+            feedback.add(text, result["sentiment"], result["mentioned"], body.get("spoken") is True)
+        except OSError as error:  # the house has already acted, so the page needs its answer
+            app.logger.error("Feedback was not saved: %s", error)
         return jsonify(reply=reply_for(result, house.state()), reasoning=result, state=situation(),
                        memory=remembered(memory))
 

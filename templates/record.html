@@ -30,11 +30,11 @@
     const recorder = createRecorder(async (sound) => {
       const row = current;
       current = null;
+      row.querySelector("button").textContent = "Record";
       const response = await fetch(`/api/recording?speaker=${encodeURIComponent(speaker.value.trim())}&id=${row.dataset.id}`,
-        { method: "POST", body: sound });
-      const data = await response.json();
-      status.textContent = response.ok ? "" : data.error;
-      if (!response.ok) return;
+        { method: "POST", body: sound }).catch(() => null);
+      status.textContent = response?.ok ? "" : "This recording was not saved. Is app.py running?";
+      if (!response?.ok) return;
       row.querySelector("audio")?.remove();
       const player = document.createElement("audio");
       player.controls = true;

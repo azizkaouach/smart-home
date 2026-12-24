@@ -44,7 +44,8 @@ def repair(text):
         return text
     for match in re.finditer(r"[A-Za-z]+", text):
         neighbour = ONE_SOUND_AWAY.get(match[0].lower())
-        if neighbour:
+        # "We have an old kitchen" is a normal sentence. Only "in here" speaks of the temperature.
+        if neighbour and (neighbour not in ("hot", "cold") or "in here" in text.lower()):
             neighbour = neighbour.capitalize() if match[0][0].isupper() else neighbour
             changed = text[:match.start()] + neighbour + text[match.end():]
             if makes_sense(changed):
@@ -57,16 +58,20 @@ def transcribe(audio):
 
     heard   the words Whisper wrote down
     text    the same after repair
-    check   the sentence with on/off exchanged, if Whisper was unsure of that word
+    check   the sentence with on/off exchanged, if Whisper was unsure of that word.
+            With two such words, only the least sure one is checked.
     """
     segments, _ = model().transcribe(audio, language="en", beam_size=5, word_timestamps=True, vad_filter=True)
     words = [word for segment in segments for word in segment.words]
     heard = "".join(word.word for word in words).strip()
     text, check = repair(heard), None
-    for word in words:
-        key = re.sub(r"\W", "", word.word.lower())
-        if key in OPPOSITES and word.probability < SURE:
-            check = re.sub(rf"\b{key}\b", OPPOSITES[key], text, count=1, flags=re.IGNORECASE)
+    # The repair may turn "of" into "off", so the two lists have the same length.
+    sure = [word.probability for word in words if re.sub(r"\W", "", word.word.lower()) in ("on", "off", "of")]
+    places = list(re.finditer(r"\b(?:on|off|of)\b", text, re.IGNORECASE))
+    unsure = [(p, place) for p, place in zip(sure, places) if p < SURE and place[0].lower() in OPPOSITES]
+    if unsure:
+        place = min(unsure, key=lambda pair: pair[0])[1]
+        check = text[:place.start()] + OPPOSITES[place[0].lower()] + text[place.end():]
     return {"heard": heard, "text": text, "check": check}
 
 

@@ -6,7 +6,10 @@
 |---|---|
 | `training.csv` | 523 sentences. Teaches the classifiers. |
 | `test.csv` | 146 different sentences. Only for measuring the final results. |
-| `dialogues.csv` | 40 empty rows for our own test dialogues (step 4). How to fill them in: `docs/step4-design.md` |
+| `dialogues.csv` | 40 test dialogues for step 4, written by one AI agent and checked by another. |
+| `dialogues_group.csv` | 40 empty rows for our own dialogues. How to fill them in: `docs/step4-design.md` |
+| `test_acts.csv` | The dialogue act of each sentence in `test.csv`, labelled by an AI agent. |
+| `minimal_pairs.csv` | The sentences for the noise test. |
 | `generated_original.txt` | The first AI-written training sentences, before corrections. Do not edit. |
 | `build_training.py` | Shows how the first version of `training.csv` was made. Already run. |
 

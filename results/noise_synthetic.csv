@@ -2,300 +2,300 @@ speaker,condition,id,said,heard,after repair,asked,whisper,repaired
 David,clean,P1a,on,Turn on the oven.,Turn on the oven.,False,right,right
 David,white noise 10 dB,P1a,on,Turn on the oven.,Turn on the oven.,False,right,right
 David,white noise 0 dB,P1a,on,Turn on the other.,Turn on the other.,False,right,right
-David,people talking 10 dB,P1a,on,Turn on the oven.,Turn on the oven.,False,right,right
-David,people talking 0 dB,P1a,on,Turn on the light of the tunnel.,Turn on the light of the tunnel.,True,right,right
+David,people talking 10 dB,P1a,on,turn on the oven.,turn on the oven.,False,right,right
+David,people talking 0 dB,P1a,on,"It is going to go in the morning, it's cold.","It is going to go in the morning, it's cold.",False,other,other
 David,clean,P1b,off,Turn off the oven.,Turn off the oven.,False,right,right
 David,white noise 10 dB,P1b,off,Turn off the oven.,Turn off the oven.,False,right,right
 David,white noise 0 dB,P1b,off,very off the level.,very off the level.,True,right,right
 David,people talking 10 dB,P1b,off,Turn off the oven.,Turn off the oven.,False,right,right
-David,people talking 0 dB,P1b,off,"Shut our lives off, shut the window.","Shut our lives off, shut the window.",False,right,right
+David,people talking 0 dB,P1b,off,turn off the equation to end up.,turn off the equation to end up.,False,right,right
 David,clean,P2a,on,Turn the lights on.,Turn the lights on.,False,right,right
 David,white noise 10 dB,P2a,on,Turn the lights on.,Turn the lights on.,False,right,right
 David,white noise 0 dB,P2a,on,Turn your lights off.,Turn your lights off.,False,partner,partner
-David,people talking 10 dB,P2a,on,Turn the lights on. Turn the lights on.,Turn the lights on. Turn the lights on.,False,right,right
-David,people talking 0 dB,P2a,on,The eternal lights are on turn off the...,The eternal lights are on turn off the...,True,right,right
+David,people talking 10 dB,P2a,on,Turn the lights on.,Turn the lights on.,False,right,right
+David,people talking 0 dB,P2a,on,Turn the lights on. It's golden here.,Turn the lights on. It's golden here.,True,right,right
 David,clean,P2b,off,Turn the lights off.,Turn the lights off.,False,right,right
 David,white noise 10 dB,P2b,off,Turn the lights off.,Turn the lights off.,False,right,right
 David,white noise 0 dB,P2b,off,Turn the mic off.,Turn the mic off.,False,right,right
 David,people talking 10 dB,P2b,off,Turn the lights off.,Turn the lights off.,False,right,right
-David,people talking 0 dB,P2b,off,and turn the lights on.,and turn the lights on.,False,partner,partner
+David,people talking 0 dB,P2b,off,Turn the lights on.,Turn the lights on.,True,partner,partner
 David,clean,P3a,hot,It's hot in here.,It's hot in here.,False,right,right
 David,white noise 10 dB,P3a,hot,It's hot in here.,It's hot in here.,False,right,right
 David,white noise 0 dB,P3a,hot,It's not in here.,It's hot in here.,False,partner,right
-David,people talking 10 dB,P3a,hot,It's hot in gear.,It's hot in gear.,False,right,right
-David,people talking 0 dB,P3a,hot,It's hot in here.,It's hot in here.,False,right,right
+David,people talking 10 dB,P3a,hot,It's hot in here.,It's hot in here.,False,right,right
+David,people talking 0 dB,P3a,hot,It's hot in here,It's hot in here,False,right,right
 David,clean,P3b,not,It's not in here.,It's hot in here.,False,right,partner
 David,white noise 10 dB,P3b,not,It's not in here.,It's hot in here.,False,right,partner
 David,white noise 0 dB,P3b,not,It's not in here.,It's hot in here.,False,right,partner
 David,people talking 10 dB,P3b,not,It's not in here.,It's hot in here.,False,right,partner
-David,people talking 0 dB,P3b,not,He's not in here,He's hot in here,False,right,partner
+David,people talking 0 dB,P3b,not,It is not in here. Sure enough.,It is hot in here. Sure enough.,False,right,partner
 David,clean,P4a,cold,It's cold in here.,It's cold in here.,False,right,right
 David,white noise 10 dB,P4a,cold,It's cold in here.,It's cold in here.,False,right,right
 David,white noise 0 dB,P4a,cold,It's cold in here.,It's cold in here.,False,right,right
 David,people talking 10 dB,P4a,cold,It's cold in here.,It's cold in here.,False,right,right
-David,people talking 0 dB,P4a,cold,"It's cold in here, but it's not in here.","It's cold in here, but it's not in here.",False,right,right
+David,people talking 0 dB,P4a,cold,He is called in here,He is called in here,False,other,other
 David,clean,P4b,gold,It's gold in here.,It's cold in here.,False,right,partner
 David,white noise 10 dB,P4b,gold,It's gold in here.,It's cold in here.,False,right,partner
 David,white noise 0 dB,P4b,gold,It's over here.,It's over here.,False,other,other
 David,people talking 10 dB,P4b,gold,It's gold in here.,It's cold in here.,False,right,partner
-David,people talking 0 dB,P4b,gold,"It's gold in here, don't know how to...","It's cold in here, don't know how to...",False,right,partner
+David,people talking 0 dB,P4b,gold,It's gold in here.,It's cold in here.,False,right,partner
 David,clean,P5a,heat,Turn up the heat.,Turn up the heat.,False,right,right
 David,white noise 10 dB,P5a,heat,Turn up the heat.,Turn up the heat.,False,right,right
 David,white noise 0 dB,P5a,heat,Turn up the heat.,Turn up the heat.,False,right,right
 David,people talking 10 dB,P5a,heat,Turn up the heat.,Turn up the heat.,False,right,right
-David,people talking 0 dB,P5a,heat,Turn up and don't tell me.,Turn up and don't tell me.,False,other,other
+David,people talking 0 dB,P5a,heat,Turn up and... Turn up and...,Turn up and... Turn up and...,False,other,other
 David,clean,P5b,seat,Turn up the seat.,Turn up the heat.,False,right,partner
 David,white noise 10 dB,P5b,seat,Turn up the seat.,Turn up the heat.,False,right,partner
 David,white noise 0 dB,P5b,seat,Turn up the seat.,Turn up the heat.,False,right,partner
-David,people talking 10 dB,P5b,seat,Turn up the siege.,Turn up the siege.,False,other,other
-David,people talking 0 dB,P5b,seat,Turn up to see where we go.,Turn up to see where we go.,False,other,other
+David,people talking 10 dB,P5b,seat,Turn up the seat.,Turn up the heat.,False,right,partner
+David,people talking 0 dB,P5b,seat,Turn off the wheeler.,Turn off the wheeler.,True,other,other
 David,clean,P6a,light,Is the light on?,Is the light on?,False,right,right
 David,white noise 10 dB,P6a,light,Is the light on?,Is the light on?,False,right,right
 David,white noise 0 dB,P6a,light,Please don't like this.,Please don't like this.,False,other,other
-David,people talking 10 dB,P6a,light,is the light on.,is the light on.,True,right,right
-David,people talking 0 dB,P6a,light,"Don't tell the lights, don't tell the lights.","Don't tell the lights, don't tell the lights.",False,other,other
-David,clean,P6b,right,Is the right on?,Is the light on?,False,right,partner
+David,people talking 10 dB,P6a,light,is the light on.,is the light on.,False,right,right
+David,people talking 0 dB,P6a,light,She's the light on. It's the chamber.,She's the light on. It's the chamber.,True,right,right
+David,clean,P6b,right,Is the right on?,Is the light on?,True,right,partner
 David,white noise 10 dB,P6b,right,Is the right arm?,Is the light arm?,False,right,partner
 David,white noise 0 dB,P6b,right,is the right part.,is the light part.,False,right,partner
-David,people talking 10 dB,P6b,right,Is it right on?,Is it light on?,False,right,partner
-David,people talking 0 dB,P6b,right,He's the right dog. It's hot and...,He's the right dog. It's hot and...,False,right,right
+David,people talking 10 dB,P6b,right,is the right on.,is the light on.,True,right,partner
+David,people talking 0 dB,P6b,right,"He's the right dog. No, swarm them out.","He's the right dog. No, swarm them out.",False,right,right
 David,clean,P7a,warm,It's too warm.,It's too warm.,False,right,right
 David,white noise 10 dB,P7a,warm,It's too warm.,It's too warm.,False,right,right
 David,white noise 0 dB,P7a,warm,6-2-1.,6-2-1.,False,other,other
 David,people talking 10 dB,P7a,warm,It's too warm.,It's too warm.,False,right,right
-David,people talking 0 dB,P7a,warm,It's to the last night here.,It's to the last night here.,False,other,other
+David,people talking 0 dB,P7a,warm,Turn on the heat.,Turn on the heat.,True,other,other
 David,clean,P7b,worn,It's too worn.,It's too warm.,False,right,partner
 David,white noise 10 dB,P7b,worn,It's too worn.,It's too warm.,False,right,partner
 David,white noise 0 dB,P7b,worn,It's two boards.,It's two boards.,False,other,other
-David,people talking 10 dB,P7b,worn,It's too warm.,It's too warm.,False,partner,partner
-David,people talking 0 dB,P7b,worn,It's time for the film to turn down.,It's time for the film to turn down.,False,other,other
+David,people talking 10 dB,P7b,worn,It's too worn.,It's too warm.,False,right,partner
+David,people talking 0 dB,P7b,worn,Hold in here as a hold out the window.,Hold in here as a hold out the window.,False,other,other
 David,clean,P8a,house,Warm the house.,Warm the house.,False,right,right
-David,white noise 10 dB,P8a,house,Form the house.,Form the house.,False,right,right
+David,white noise 10 dB,P8a,house,form the house.,form the house.,False,right,right
 David,white noise 0 dB,P8a,house,You're in the house.,You're in the house.,False,right,right
 David,people talking 10 dB,P8a,house,warm the house,warm the house,False,right,right
-David,people talking 0 dB,P8a,house,more in the house,more in the house,False,right,right
+David,people talking 0 dB,P8a,house,more in the house.,more in the house.,False,right,right
 David,clean,P8b,mouse,Warm the mouse.,Warm the house.,False,right,partner
 David,white noise 10 dB,P8b,mouse,Warm the mouse.,Warm the house.,False,right,partner
 David,white noise 0 dB,P8b,mouse,Warm the mess.,Warm the mess.,False,other,other
 David,people talking 10 dB,P8b,mouse,Warm the mouse.,Warm the house.,False,right,partner
-David,people talking 0 dB,P8b,mouse,War of the Mouse.,War of the Mouse.,False,right,right
+David,people talking 0 dB,P8b,mouse,warm the mess.,warm the mess.,False,other,other
 David,clean,P9a,raise,Raise the temperature.,Raise the temperature.,False,right,right
 David,white noise 10 dB,P9a,raise,raise the temperature,raise the temperature,False,right,right
 David,white noise 0 dB,P9a,raise,Raise the temperature.,Raise the temperature.,False,right,right
 David,people talking 10 dB,P9a,raise,raise the temperature,raise the temperature,False,right,right
-David,people talking 0 dB,P9a,raise,raise the temperature,raise the temperature,False,right,right
-David,clean,P9b,race,Race the temperature.,raise the temperature.,False,right,partner
-David,white noise 10 dB,P9b,race,Race the temperature.,raise the temperature.,False,right,partner
-David,white noise 0 dB,P9b,race,Race the temperature.,raise the temperature.,False,right,partner
-David,people talking 10 dB,P9b,race,Race the temperature.,raise the temperature.,False,right,partner
-David,people talking 0 dB,P9b,race,of race and temperature.,of race and temperature.,False,right,right
+David,people talking 0 dB,P9a,raise,raise the temperature.,raise the temperature.,False,right,right
+David,clean,P9b,race,Race the temperature.,Raise the temperature.,False,right,partner
+David,white noise 10 dB,P9b,race,Race the temperature.,Raise the temperature.,False,right,partner
+David,white noise 0 dB,P9b,race,Race the temperature.,Raise the temperature.,False,right,partner
+David,people talking 10 dB,P9b,race,Race the temperature.,Raise the temperature.,False,right,partner
+David,people talking 0 dB,P9b,race,It's hot in your face.,It's hot in your face.,False,other,other
 David,clean,P10a,shut,Shut the window.,Shut the window.,False,right,right
 David,white noise 10 dB,P10a,shut,Shut the window.,Shut the window.,False,right,right
 David,white noise 0 dB,P10a,shut,Shut the window.,Shut the window.,False,right,right
-David,people talking 10 dB,P10a,shut,Shut the window,Shut the window,False,right,right
-David,people talking 0 dB,P10a,shut,to shut the window.,to shut the window.,False,right,right
-David,clean,P10b,shot,Shot the window.,shut the window.,False,right,partner
-David,white noise 10 dB,P10b,shot,shot the window,shut the window,False,right,partner
-David,white noise 0 dB,P10b,shot,Got the window,Got the window,False,other,other
+David,people talking 10 dB,P10a,shut,Shut the window.,Shut the window.,False,right,right
+David,people talking 0 dB,P10a,shut,Shut the window.,Shut the window.,False,right,right
+David,clean,P10b,shot,Shot the window.,Shut the window.,False,right,partner
+David,white noise 10 dB,P10b,shot,Shut the window.,Shut the window.,False,partner,partner
+David,white noise 0 dB,P10b,shot,shot the window,shut the window,False,right,partner
 David,people talking 10 dB,P10b,shot,Shut the window,Shut the window,False,partner,partner
-David,people talking 0 dB,P10b,shot,"We will return the light, so shut up.","We will return the light, so shut up.",False,partner,partner
+David,people talking 0 dB,P10b,shot,"It's not the way that you want, it's cold.","It's not the way that you want, it's cold.",False,other,other
 Hazel,clean,P1a,on,Turn on the oven.,Turn on the oven.,False,right,right
 Hazel,white noise 10 dB,P1a,on,Turn on the oven,Turn on the oven,False,right,right
 Hazel,white noise 0 dB,P1a,on,Turn on the oven.,Turn on the oven.,False,right,right
 Hazel,people talking 10 dB,P1a,on,Turn on the oven.,Turn on the oven.,False,right,right
-Hazel,people talking 0 dB,P1a,on,Bye bye.,Bye bye.,False,other,other
+Hazel,people talking 0 dB,P1a,on,"If you want, raise the temperature.","If you want, raise the temperature.",False,other,other
 Hazel,clean,P1b,off,Turn off the oven.,Turn off the oven.,False,right,right
-Hazel,white noise 10 dB,P1b,off,Turn off the oven,Turn off the oven,False,right,right
-Hazel,white noise 0 dB,P1b,off,Hurry up the other.,Hurry up the other.,False,other,other
-Hazel,people talking 10 dB,P1b,off,Turn off the ovens.,Turn off the ovens.,False,right,right
-Hazel,people talking 0 dB,P1b,off,Your turn on your enemies means nothing.,Your turn on your enemies means nothing.,False,partner,partner
+Hazel,white noise 10 dB,P1b,off,Turn off the oven.,Turn off the oven.,False,right,right
+Hazel,white noise 0 dB,P1b,off,I don't know if the other...,I don't know if the other...,False,other,other
+Hazel,people talking 10 dB,P1b,off,Turn off the others,Turn off the others,False,right,right
+Hazel,people talking 0 dB,P1b,off,It's not here to raise the temple.,It's not here to raise the temple.,False,other,other
 Hazel,clean,P2a,on,Turn the lights on.,Turn the lights on.,False,right,right
 Hazel,white noise 10 dB,P2a,on,Turn the lights on,Turn the lights on,False,right,right
 Hazel,white noise 0 dB,P2a,on,Turn the lights off,Turn the lights off,False,partner,partner
 Hazel,people talking 10 dB,P2a,on,Turn the lights on,Turn the lights on,False,right,right
-Hazel,people talking 0 dB,P2a,on,Turn on the eyes of the window.,Turn on the eyes of the window.,True,right,right
+Hazel,people talking 0 dB,P2a,on,It's not in here,It's hot in here,False,other,other
 Hazel,clean,P2b,off,Turn the lights off.,Turn the lights off.,False,right,right
 Hazel,white noise 10 dB,P2b,off,Turn the lights off,Turn the lights off,False,right,right
 Hazel,white noise 0 dB,P2b,off,Turn the lights off,Turn the lights off,False,right,right
-Hazel,people talking 10 dB,P2b,off,Turn the lights on.,Turn the lights on.,False,partner,partner
-Hazel,people talking 0 dB,P2b,off,"on the television, I turn on turn on turn on turn on.","on the television, I turn on turn on turn on turn on.",True,partner,partner
+Hazel,people talking 10 dB,P2b,off,Turn the lights on here.,Turn the lights on here.,True,partner,partner
+Hazel,people talking 0 dB,P2b,off,"It's cold in here, I know, it's not in here.","It's cold in here, I know, it's not in here.",False,other,other
 Hazel,clean,P3a,hot,It's hot in here.,It's hot in here.,False,right,right
 Hazel,white noise 10 dB,P3a,hot,It's hot in here.,It's hot in here.,False,right,right
 Hazel,white noise 0 dB,P3a,hot,It's talking to you.,It's talking to you.,False,other,other
 Hazel,people talking 10 dB,P3a,hot,It's hot in here.,It's hot in here.,False,right,right
-Hazel,people talking 0 dB,P3a,hot,It's golden in the heart of the window.,It's golden in the heart of the window.,False,other,other
+Hazel,people talking 0 dB,P3a,hot,gold and raise the temperature here.,gold and raise the temperature here.,False,other,other
 Hazel,clean,P3b,not,It's not in here.,It's hot in here.,False,right,partner
 Hazel,white noise 10 dB,P3b,not,It's not in here.,It's hot in here.,False,right,partner
 Hazel,white noise 0 dB,P3b,not,It's nothing worth it.,It's nothing worth it.,False,other,other
-Hazel,people talking 10 dB,P3b,not,It's not in here,It's hot in here,False,right,partner
-Hazel,people talking 0 dB,P3b,not,He's no light yawn. Shut.,He's no light yawn. Shut.,False,other,other
+Hazel,people talking 10 dB,P3b,not,It's not in his cold in here.,It's not in his cold in here.,False,right,right
+Hazel,people talking 0 dB,P3b,not,Call us again! We will hear you in the next video! SHUT!,Call us again! We will hear you in the next video! SHUT!,False,other,other
 Hazel,clean,P4a,cold,It's cold in here.,It's cold in here.,False,right,right
 Hazel,white noise 10 dB,P4a,cold,It's cold in here.,It's cold in here.,False,right,right
 Hazel,white noise 0 dB,P4a,cold,It's cold in here.,It's cold in here.,False,right,right
-Hazel,people talking 10 dB,P4a,cold,It's cold in here and the lights on.,It's cold in here and the lights on.,False,right,right
-Hazel,people talking 0 dB,P4a,cold,in his heart of the winter.,in his heart of the winter.,False,other,other
+Hazel,people talking 10 dB,P4a,cold,It's cold in here.,It's cold in here.,False,right,right
+Hazel,people talking 0 dB,P4a,cold,and old in the air to warm them out the windows.,and old in the air to warm them out the windows.,False,other,other
 Hazel,clean,P4b,gold,It's golden here.,It's golden here.,False,other,other
 Hazel,white noise 10 dB,P4b,gold,It's golden here.,It's golden here.,False,other,other
-Hazel,white noise 0 dB,P4b,gold,It's so easy.,It's so easy.,False,other,other
-Hazel,people talking 10 dB,P4b,gold,It's golden here.,It's golden here.,False,other,other
-Hazel,people talking 0 dB,P4b,gold,"turn their lights on, turn their lights on, turn their lights on.","turn their lights on, turn their lights on, turn their lights on.",False,other,other
-Hazel,clean,P5a,heat,turn up the heat,turn up the heat,False,right,right
+Hazel,white noise 0 dB,P4b,gold,It's so dangerous.,It's so dangerous.,False,other,other
+Hazel,people talking 10 dB,P4b,gold,It's golden warmth.,It's golden warmth.,False,other,other
+Hazel,people talking 0 dB,P4b,gold,It's warm the house warm the house,It's warm the house warm the house,False,other,other
+Hazel,clean,P5a,heat,Turn up the heat,Turn up the heat,False,right,right
 Hazel,white noise 10 dB,P5a,heat,Turn up the heat.,Turn up the heat.,False,right,right
-Hazel,white noise 0 dB,P5a,heat,Turn back the heat.,Turn back the heat.,False,right,right
-Hazel,people talking 10 dB,P5a,heat,Turn up the heat.,Turn up the heat.,False,right,right
-Hazel,people talking 0 dB,P5a,heat,"I'm hearing the lights off, the wind turned.","I'm hearing the lights off, the wind turned.",True,other,other
+Hazel,white noise 0 dB,P5a,heat,Turn back the heat,Turn back the heat,False,right,right
+Hazel,people talking 10 dB,P5a,heat,It's turned up the here.,It's turned up the here.,False,other,other
+Hazel,people talking 0 dB,P5a,heat,It's not easy to show or shut the window.,It's not easy to show or shut the window.,False,other,other
 Hazel,clean,P5b,seat,Turn up the seat.,Turn up the heat.,False,right,partner
 Hazel,white noise 10 dB,P5b,seat,Turn up the seat.,Turn up the heat.,False,right,partner
-Hazel,white noise 0 dB,P5b,seat,Hurry up to peace,Hurry up to peace,False,other,other
-Hazel,people talking 10 dB,P5b,seat,Turn up the seat,Turn up the heat,False,right,partner
-Hazel,people talking 0 dB,P5b,seat,and I'll feed all the hot dogs hard into your turture.,and I'll feed all the hot dogs hard into your turture.,False,other,other
+Hazel,white noise 0 dB,P5b,seat,turn up the key,turn up the key,False,other,other
+Hazel,people talking 10 dB,P5b,seat,Turn up the seat.,Turn up the heat.,False,right,partner
+Hazel,people talking 0 dB,P5b,seat,hold the war in the mess.,hold the war in the mess.,False,other,other
 Hazel,clean,P6a,light,is the light on.,is the light on.,False,right,right
 Hazel,white noise 10 dB,P6a,light,is the light off.,is the light off.,True,right,right
 Hazel,white noise 0 dB,P6a,light,It's delightful.,It's delightful.,False,other,other
-Hazel,people talking 10 dB,P6a,light,is the light on.,is the light on.,False,right,right
-Hazel,people talking 0 dB,P6a,light,Is the learning to show you a window?,Is the learning to show you a window?,False,other,other
+Hazel,people talking 10 dB,P6a,light,is the light on which is worn.,is the light on which is worn.,False,right,right
+Hazel,people talking 0 dB,P6a,light,is raised around the window.,is raised around the window.,False,other,other
 Hazel,clean,P6b,right,Is the right on?,Is the light on?,False,right,partner
-Hazel,white noise 10 dB,P6b,right,if the light falls.,if the light falls.,False,partner,partner
-Hazel,white noise 0 dB,P6b,right,This is my fault.,This is my fault.,False,other,other
-Hazel,people talking 10 dB,P6b,right,is the right hon.,is the light hon.,False,right,partner
+Hazel,white noise 10 dB,P6b,right,It was right on.,It was right on.,True,right,right
+Hazel,white noise 0 dB,P6b,right,This is rifle.,This is rifle.,False,other,other
+Hazel,people talking 10 dB,P6b,right,is the right on.,is the light on.,True,right,partner
 Hazel,people talking 0 dB,P6b,right,is the right order.,is the light order.,False,right,partner
 Hazel,clean,P7a,warm,It's too warm.,It's too warm.,False,right,right
 Hazel,white noise 10 dB,P7a,warm,It's too warm.,It's too warm.,False,right,right
-Hazel,white noise 0 dB,P7a,warm,It's evil.,It's evil.,False,other,other
-Hazel,people talking 10 dB,P7a,warm,It's too low.,It's too low.,False,other,other
-Hazel,people talking 0 dB,P7a,warm,"It's too old, it's too old, it's too old, it's too light on.","It's too cold, it's too old, it's too old, it's too light on.",True,other,other
+Hazel,white noise 0 dB,P7a,warm,It's evil,It's evil,False,other,other
+Hazel,people talking 10 dB,P7a,warm,It's two more years.,It's two more years.,False,other,other
+Hazel,people talking 0 dB,P7a,warm,It's not in raised gold temperature.,It's not in raised gold temperature.,False,other,other
 Hazel,clean,P7b,worn,It's too warm.,It's too warm.,False,partner,partner
 Hazel,white noise 10 dB,P7b,worn,It's too warm.,It's too warm.,False,partner,partner
 Hazel,white noise 0 dB,P7b,worn,It's evil.,It's evil.,False,other,other
-Hazel,people talking 10 dB,P7b,worn,is 2-1.,is 2-1.,False,other,other
-Hazel,people talking 0 dB,P7b,worn,turn off the other,turn off the other,False,other,other
-Hazel,clean,P8a,house,warm the house,warm the house,False,right,right
+Hazel,people talking 10 dB,P7b,worn,It's too warm.,It's too warm.,False,partner,partner
+Hazel,people talking 0 dB,P7b,worn,It's not in here.,It's hot in here.,False,other,other
+Hazel,clean,P8a,house,Wall the house.,Wall the house.,False,right,right
 Hazel,white noise 10 dB,P8a,house,Move the house.,Move the house.,False,right,right
-Hazel,white noise 0 dB,P8a,house,We'll be back.,We'll be back.,False,other,other
-Hazel,people talking 10 dB,P8a,house,Hello the house,Hello the house,False,right,right
-Hazel,people talking 0 dB,P8a,house,It's not in your turn to life.,It's not in your turn to life.,False,other,other
+Hazel,white noise 0 dB,P8a,house,Who in the house?,Who in the house?,False,right,right
+Hazel,people talking 10 dB,P8a,house,"We'll bring you the house, Chicago.","We'll bring you the house, Chicago.",False,right,right
+Hazel,people talking 0 dB,P8a,house,it's too worn and out of it.,it's too warm and out of it.,False,other,other
 Hazel,clean,P8b,mouse,warm the mouse,warm the house,False,right,partner
-Hazel,white noise 10 dB,P8b,mouse,Move the mouse.,Move the mouse.,False,right,right
-Hazel,white noise 0 dB,P8b,mouse,"Oh, yeah.","Oh, yeah.",False,other,other
-Hazel,people talking 10 dB,P8b,mouse,"The moon, the moon, and the moon on the other.","The moon, the moon, and the moon on the other.",True,other,other
-Hazel,people talking 0 dB,P8b,mouse,Turn off the immersion of the amendment.,Turn off the immersion of the amendment.,True,other,other
+Hazel,white noise 10 dB,P8b,mouse,Pull the mouse.,Pull the mouse.,False,right,right
+Hazel,white noise 0 dB,P8b,mouse,"Oh, man.","Oh, man.",False,other,other
+Hazel,people talking 10 dB,P8b,mouse,All of them are not in here.,All of them are hot in here.,False,other,other
+Hazel,people talking 0 dB,P8b,mouse,"It's cold in here, it's cold in here.","It's cold in here, it's cold in here.",False,other,other
 Hazel,clean,P9a,raise,Raise the temperature.,Raise the temperature.,False,right,right
 Hazel,white noise 10 dB,P9a,raise,Raise the temperature.,Raise the temperature.,False,right,right
 Hazel,white noise 0 dB,P9a,raise,Where is the temperature?,Where is the temperature?,False,other,other
-Hazel,people talking 10 dB,P9a,raise,raise the temperature,raise the temperature,False,right,right
-Hazel,people talking 0 dB,P9a,raise,It's not,It's not,False,other,other
+Hazel,people talking 10 dB,P9a,raise,Raise the temperature.,Raise the temperature.,False,right,right
+Hazel,people talking 0 dB,P9a,raise,"We stand here to warm, warm the man.","We stand here to warm, warm the man.",False,other,other
 Hazel,clean,P9b,race,Raise the temperature.,Raise the temperature.,False,partner,partner
 Hazel,white noise 10 dB,P9b,race,Raise the temperature.,Raise the temperature.,False,partner,partner
-Hazel,white noise 0 dB,P9b,race,raise the temperature,raise the temperature,False,partner,partner
+Hazel,white noise 0 dB,P9b,race,Raise the temperature.,Raise the temperature.,False,partner,partner
 Hazel,people talking 10 dB,P9b,race,Raise the temperature.,Raise the temperature.,False,partner,partner
-Hazel,people talking 0 dB,P9b,race,"When it's the time not in your hands, it's hard not in your hands, it's hard not in your hands.","When it's the time not in your hands, it's hard not in your hands, it's hard not in your hands.",False,other,other
+Hazel,people talking 0 dB,P9b,race,Use the temperature for more.,Use the temperature for more.,False,other,other
 Hazel,clean,P10a,shut,Shut the window.,Shut the window.,False,right,right
-Hazel,white noise 10 dB,P10a,shut,Shut the window,Shut the window,False,right,right
+Hazel,white noise 10 dB,P10a,shut,Shut the window.,Shut the window.,False,right,right
 Hazel,white noise 0 dB,P10a,shut,Start the window.,Start the window.,False,other,other
 Hazel,people talking 10 dB,P10a,shut,Shut the window.,Shut the window.,False,right,right
-Hazel,people talking 0 dB,P10a,shut,"and turn on the oven, shows a window.","and turn on the oven, shows a window.",False,other,other
-Hazel,clean,P10b,shot,Short the window,shut the window,False,other,partner
-Hazel,white noise 10 dB,P10b,shot,Short the window.,shut the window.,False,other,partner
-Hazel,white noise 0 dB,P10b,shot,What's the window?,What's the window?,False,other,other
-Hazel,people talking 10 dB,P10b,shot,Show the window.,Show the window.,False,other,other
-Hazel,people talking 0 dB,P10b,shot,"Oh, the weak are in the light of hell.","Oh, the weak are in the light of hell.",False,other,other
+Hazel,people talking 0 dB,P10a,shut,Turn up the wind and it's hot to me,Turn up the wind and it's hot to me,False,other,other
+Hazel,clean,P10b,shot,Short the window,Shut the window,False,other,partner
+Hazel,white noise 10 dB,P10b,shot,Short the window.,Shut the window.,False,other,partner
+Hazel,white noise 0 dB,P10b,shot,Go to the window,Go to the window,False,other,other
+Hazel,people talking 10 dB,P10b,shot,He showed the wind air.,He showed the wind air.,False,other,other
+Hazel,people talking 0 dB,P10b,shot,She's the wind and holding her.,She's the wind and holding her.,False,other,other
 Zira,clean,P1a,on,Turn on the oven.,Turn on the oven.,False,right,right
 Zira,white noise 10 dB,P1a,on,Turn on the oven.,Turn on the oven.,False,right,right
 Zira,white noise 0 dB,P1a,on,Turn on the oven.,Turn on the oven.,False,right,right
-Zira,people talking 10 dB,P1a,on,"Turn on the oven, turn on the oven.","Turn on the oven, turn on the oven.",False,right,right
-Zira,people talking 0 dB,P1a,on,She turned on the oven. She turned on the oven.,She turned on the oven. She turned on the oven.,False,right,right
+Zira,people talking 10 dB,P1a,on,Turn on the oven.,Turn on the oven.,False,right,right
+Zira,people talking 0 dB,P1a,on,It's not as golden.,It's not as golden.,False,other,other
 Zira,clean,P1b,off,Turn off the oven.,Turn off the oven.,False,right,right
 Zira,white noise 10 dB,P1b,off,Turn off the oven.,Turn off the oven.,False,right,right
 Zira,white noise 0 dB,P1b,off,Turn off the oven.,Turn off the oven.,False,right,right
 Zira,people talking 10 dB,P1b,off,Turn off the oven.,Turn off the oven.,False,right,right
-Zira,people talking 0 dB,P1b,off,"And by the time he's coming here, shut the wheel.","And by the time he's coming here, shut the wheel.",False,other,other
+Zira,people talking 0 dB,P1b,off,"Turn off your mouth, or the mouse, or the mouse, or the mouse.","Turn off your mouth, or the mouse, or the mouse, or the mouse.",False,right,right
 Zira,clean,P2a,on,Turn the lights on.,Turn the lights on.,False,right,right
 Zira,white noise 10 dB,P2a,on,Turn the lights on.,Turn the lights on.,False,right,right
 Zira,white noise 0 dB,P2a,on,Turn the lights on.,Turn the lights on.,False,right,right
-Zira,people talking 10 dB,P2a,on,turn the lights on,turn the lights on,False,right,right
-Zira,people talking 0 dB,P2a,on,Check my salt in here.,Check my salt in here.,False,other,other
+Zira,people talking 10 dB,P2a,on,Turn the lights on.,Turn the lights on.,False,right,right
+Zira,people talking 0 dB,P2a,on,Just who I am is the temperature,Just who I am is the temperature,False,other,other
 Zira,clean,P2b,off,Turn the lights off.,Turn the lights off.,False,right,right
 Zira,white noise 10 dB,P2b,off,Turn the lights off.,Turn the lights off.,False,right,right
 Zira,white noise 0 dB,P2b,off,Turn the light off.,Turn the light off.,False,right,right
-Zira,people talking 10 dB,P2b,off,Turn the lights off.,Turn the lights off.,False,right,right
-Zira,people talking 0 dB,P2b,off,I wish her my time off the oven,I wish her my time off the oven,True,right,right
+Zira,people talking 10 dB,P2b,off,"Turn the lights off, raise the...","Turn the lights off, raise the...",False,right,right
+Zira,people talking 0 dB,P2b,off,"Turn the lights off in here, shut it away.","Turn the lights off in here, shut it away.",True,right,right
 Zira,clean,P3a,hot,It's hot in here.,It's hot in here.,False,right,right
 Zira,white noise 10 dB,P3a,hot,It's hot in here.,It's hot in here.,False,right,right
 Zira,white noise 0 dB,P3a,hot,It's hot in here.,It's hot in here.,False,right,right
-Zira,people talking 10 dB,P3a,hot,It's hot in here.,It's hot in here.,False,right,right
-Zira,people talking 0 dB,P3a,hot,The winner is not in a yacht.,The winner is not in a yacht.,False,partner,partner
+Zira,people talking 10 dB,P3a,hot,It's hot and weird.,It's hot and weird.,False,right,right
+Zira,people talking 0 dB,P3a,hot,It's common to you. Race the temperature.,It's common to you. Raise the temperature.,False,other,other
 Zira,clean,P3b,not,It's not in here.,It's hot in here.,False,right,partner
 Zira,white noise 10 dB,P3b,not,It's not in here.,It's hot in here.,False,right,partner
 Zira,white noise 0 dB,P3b,not,It's not in here.,It's hot in here.,False,right,partner
 Zira,people talking 10 dB,P3b,not,It's not in here.,It's hot in here.,False,right,partner
-Zira,people talking 0 dB,P3b,not,It's not in his turn of life.,It's not in his turn of life.,False,right,right
+Zira,people talking 0 dB,P3b,not,It's not in here,It's hot in here,False,right,partner
 Zira,clean,P4a,cold,It's cold in here.,It's cold in here.,False,right,right
 Zira,white noise 10 dB,P4a,cold,It's holding here.,It's holding here.,False,other,other
 Zira,white noise 0 dB,P4a,cold,It's holding here.,It's holding here.,False,other,other
-Zira,people talking 10 dB,P4a,cold,It's cold in here.,It's cold in here.,False,right,right
-Zira,people talking 0 dB,P4a,cold,Is your turn on the other?,Is your turn on the other?,False,other,other
+Zira,people talking 10 dB,P4a,cold,It's cold in here,It's cold in here,False,right,right
+Zira,people talking 0 dB,P4a,cold,Did you hold him here? She's not in warm-,Did you hold him here? She's not in warm-,False,other,other
 Zira,clean,P4b,gold,It's gold in here.,It's cold in here.,False,right,partner
 Zira,white noise 10 dB,P4b,gold,It's cold in here.,It's cold in here.,False,partner,partner
 Zira,white noise 0 dB,P4b,gold,It's over here.,It's over here.,False,other,other
-Zira,people talking 10 dB,P4b,gold,"It's golden here, it's...","It's golden here, it's...",False,other,other
-Zira,people talking 0 dB,P4b,gold,"See you in the light and ear, not to your toe.","See you in the light and ear, not to your toe.",False,other,other
+Zira,people talking 10 dB,P4b,gold,It's golden here.,It's golden here.,False,other,other
+Zira,people talking 0 dB,P4b,gold,Is he often hears the term?,Is he often hears the term?,False,other,other
 Zira,clean,P5a,heat,Turn up the heat.,Turn up the heat.,False,right,right
 Zira,white noise 10 dB,P5a,heat,Turn up the heat.,Turn up the heat.,False,right,right
 Zira,white noise 0 dB,P5a,heat,Turn up the heat.,Turn up the heat.,False,right,right
-Zira,people talking 10 dB,P5a,heat,Turn up the heat.,Turn up the heat.,False,right,right
-Zira,people talking 0 dB,P5a,heat,Turn up the heat to show the light.,Turn up the heat to show the light.,False,right,right
+Zira,people talking 10 dB,P5a,heat,and turn up the heat.,and turn up the heat.,False,right,right
+Zira,people talking 0 dB,P5a,heat,Turn up the heat.,Turn up the heat.,False,right,right
 Zira,clean,P5b,seat,Turn up the seat.,Turn up the heat.,False,right,partner
 Zira,white noise 10 dB,P5b,seat,Turn up the seat.,Turn up the heat.,False,right,partner
 Zira,white noise 0 dB,P5b,seat,Turn left to peace.,Turn left to peace.,False,other,other
-Zira,people talking 10 dB,P5b,seat,It turned up the season.,It turned up the season.,False,other,other
-Zira,people talking 0 dB,P5b,seat,"Turn up, it's not in here.","Turn up, it's hot in here.",False,other,other
+Zira,people talking 10 dB,P5b,seat,Turn up the seat.,Turn up the heat.,False,right,partner
+Zira,people talking 0 dB,P5b,seat,return of us not to waste the temp.,return of us not to waste the temp.,False,other,other
 Zira,clean,P6a,light,Is the light on?,Is the light on?,False,right,right
-Zira,white noise 10 dB,P6a,light,Is the light on?,Is the light on?,True,right,right
-Zira,white noise 0 dB,P6a,light,Is the light gone?,Is the light gone?,False,right,right
-Zira,people talking 10 dB,P6a,light,Is the light on?,Is the light on?,False,right,right
-Zira,people talking 0 dB,P6a,light,and we'll light up.,and we'll light up.,False,right,right
+Zira,white noise 10 dB,P6a,light,Is the light gone?,Is the light gone?,False,right,right
+Zira,white noise 0 dB,P6a,light,Keep your life on.,Keep your life on.,False,other,other
+Zira,people talking 10 dB,P6a,light,Is the light on you?,Is the light on you?,False,right,right
+Zira,people talking 0 dB,P6a,light,You have a light on.,You have a light on.,False,right,right
 Zira,clean,P6b,right,Is the right on?,Is the light on?,False,right,partner
 Zira,white noise 10 dB,P6b,right,Is it right on?,Is it light on?,False,right,partner
 Zira,white noise 0 dB,P6b,right,This is right on.,This is right on.,True,right,right
-Zira,people talking 10 dB,P6b,right,is the right on,is the light on,False,right,partner
-Zira,people talking 0 dB,P6b,right,and we rise off the window.,and we rise off the window.,True,other,other
+Zira,people talking 10 dB,P6b,right,is the right on.,is the light on.,True,right,partner
+Zira,people talking 0 dB,P6b,right,I think we're going to be right in the whole team here.,I think we're going to be right in the whole team here.,False,right,right
 Zira,clean,P7a,warm,It's too warm.,It's too warm.,False,right,right
 Zira,white noise 10 dB,P7a,warm,It's too warm.,It's too warm.,False,right,right
 Zira,white noise 0 dB,P7a,warm,It's 2-1,It's 2-1,False,other,other
-Zira,people talking 10 dB,P7a,warm,"It's too warm, it's not turned off.","It's too warm, it's not turned off.",True,right,right
-Zira,people talking 0 dB,P7a,warm,It's too warm. Turn around the lights.,It's too warm. Turn around the lights.,False,right,right
+Zira,people talking 10 dB,P7a,warm,It's too warm to...,It's too warm to...,False,right,right
+Zira,people talking 0 dB,P7a,warm,It's not old yet.,It's not old yet.,False,other,other
 Zira,clean,P7b,worn,It's too worn.,It's too warm.,False,right,partner
 Zira,white noise 10 dB,P7b,worn,It's 2-1.,It's 2-1.,False,other,other
 Zira,white noise 0 dB,P7b,worn,It's 2-1,It's 2-1,False,other,other
-Zira,people talking 10 dB,P7b,worn,It's too white out the window.,It's too white out the window.,False,other,other
-Zira,people talking 0 dB,P7b,worn,It's in the nine lights off.,It's in the nine lights off.,False,other,other
+Zira,people talking 10 dB,P7b,worn,It's too warm to hear about the sea.,It's too warm to hear about the sea.,False,partner,partner
+Zira,people talking 0 dB,P7b,worn,If you don't want a seat,If you don't want a heat,False,other,other
 Zira,clean,P8a,house,Warm the house.,Warm the house.,False,right,right
-Zira,white noise 10 dB,P8a,house,Warm the house.,Warm the house.,False,right,right
+Zira,white noise 10 dB,P8a,house,Worn the house.,Warm the house.,False,right,right
 Zira,white noise 0 dB,P8a,house,You're on the house.,You're on the house.,False,right,right
-Zira,people talking 10 dB,P8a,house,warm the house.,warm the house.,False,right,right
-Zira,people talking 0 dB,P8a,house,Shalom to our God to win the light.,Shalom to our God to win the light.,False,other,other
+Zira,people talking 10 dB,P8a,house,Warm the house and decorate it.,Warm the house and decorate it.,False,right,right
+Zira,people talking 0 dB,P8a,house,The more we have in our thing.,The more we have in our thing.,False,other,other
 Zira,clean,P8b,mouse,Warm the mouse.,Warm the house.,False,right,partner
 Zira,white noise 10 dB,P8b,mouse,Warm the mouth.,Warm the mouth.,False,other,other
 Zira,white noise 0 dB,P8b,mouse,One to now.,One to now.,False,other,other
-Zira,people talking 10 dB,P8b,mouse,to warn them out if we did.,to warn them out if we did.,False,other,other
-Zira,people talking 0 dB,P8b,mouse,"Shown the mountain, the wind.","Shown the mountain, the wind.",False,other,other
+Zira,people talking 10 dB,P8b,mouse,to warm the mouth so we can do it.,to warm the mouth so we can do it.,False,other,other
+Zira,people talking 0 dB,P8b,mouse,"Shorn the Mountain, who will raise...","Shorn the Mountain, who will raise...",False,other,other
 Zira,clean,P9a,raise,Raise the temperature.,Raise the temperature.,False,right,right
 Zira,white noise 10 dB,P9a,raise,Raise the temperature.,Raise the temperature.,False,right,right
 Zira,white noise 0 dB,P9a,raise,and raise the temperature.,and raise the temperature.,False,right,right
-Zira,people talking 10 dB,P9a,raise,Raise the temperature high of the window.,Raise the temperature high of the window.,False,right,right
-Zira,people talking 0 dB,P9a,raise,"I'll turn the lights on, turn the lights on.","I'll turn the lights on, turn the lights on.",False,other,other
-Zira,clean,P9b,race,Race the temperature.,raise the temperature.,False,right,partner
-Zira,white noise 10 dB,P9b,race,Race the temperature.,raise the temperature.,False,right,partner
+Zira,people talking 10 dB,P9a,raise,raise the temperature,raise the temperature,False,right,right
+Zira,people talking 0 dB,P9a,raise,raise the gun home to see it turn up,raise the gun home to see it turn up,False,right,right
+Zira,clean,P9b,race,Race the temperature.,Raise the temperature.,False,right,partner
+Zira,white noise 10 dB,P9b,race,Race the temperature.,Raise the temperature.,False,right,partner
 Zira,white noise 0 dB,P9b,race,Place the temperature.,Place the temperature.,False,other,other
-Zira,people talking 10 dB,P9b,race,Race the temperature.,raise the temperature.,False,right,partner
-Zira,people talking 0 dB,P9b,race,Raise your temperature.,Raise your temperature.,False,partner,partner
+Zira,people talking 10 dB,P9b,race,and raise the temperature.,and raise the temperature.,False,partner,partner
+Zira,people talking 0 dB,P9b,race,It's not in here.,It's hot in here.,False,other,other
 Zira,clean,P10a,shut,Shut the window.,Shut the window.,False,right,right
-Zira,white noise 10 dB,P10a,shut,Shut the window,Shut the window,False,right,right
-Zira,white noise 0 dB,P10a,shut,Shut the window.,Shut the window.,False,right,right
+Zira,white noise 10 dB,P10a,shut,Shut the window.,Shut the window.,False,right,right
+Zira,white noise 0 dB,P10a,shut,Shut the window,Shut the window,False,right,right
 Zira,people talking 10 dB,P10a,shut,Shut the window,Shut the window,False,right,right
-Zira,people talking 0 dB,P10a,shut,Shutting up the weir.,Shutting up the weir.,False,other,other
+Zira,people talking 0 dB,P10a,shut,turn up to raise your temperature.,turn up to raise your temperature.,False,other,other
 Zira,clean,P10b,shot,shot the window,shut the window,False,right,partner
 Zira,white noise 10 dB,P10b,shot,Shop the window,Shop the window,False,other,other
 Zira,white noise 0 dB,P10b,shot,Shop your window,Shop your window,False,other,other
 Zira,people talking 10 dB,P10b,shot,shot the window,shut the window,False,right,partner
-Zira,people talking 0 dB,P10b,shot,We shot the window,We shot the window,False,right,right
+Zira,people talking 0 dB,P10b,shot,He raised the temporary trot in here.,He raised the temporary trot in here.,False,other,other
