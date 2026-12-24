@@ -31,9 +31,9 @@ component **and** a measurement:
 | Requirement | Built | Measured |
 |---|---|---|
 | Phonetics & Phonology 7: minimal pairs in noise | No | No |
-| Morphology & Syntax 3: syntactic ambiguity | No | No |
-| Morphology & Syntax 4: a fix for the ambiguity | No | No |
-| Semantics & Pragmatics 4: reference resolution | No | No |
+| Morphology & Syntax 3: syntactic ambiguity | Designed, not built | No |
+| Morphology & Syntax 4: a fix for the ambiguity | Designed, not built | No |
+| Semantics & Pragmatics 4: reference resolution | Designed, not built | No |
 | Semantics & Pragmatics 8: dialogue-act tagger | Yes, `rules.py` | Only indirectly, through intent. `test.csv` has no dialogue-act labels |
 
 ## Checked on 24 December 2026
@@ -68,7 +68,9 @@ Causes:
 Any order is possible except where noted.
 
 1. **Reference resolution and syntactic ambiguity** (step 4). Covers three of the five
-   linguistic requirements and most of the bugs above. Needs its own test sentences.
+   linguistic requirements and most of the bugs above. The design is in
+   `docs/step4-design.md`. **The group writes the 40 test dialogues first**, then the
+   code is written.
 2. **Feedback dashboard** (part of step 6). Mandatory, small, independent.
 3. **Voice input** (step 5). Mandatory. The plan is Whisper.
 4. **Minimal pairs in noise** (step 5). Needs 3, and recordings of our own voices.
@@ -78,6 +80,8 @@ Any order is possible except where noted.
 
 ### Only the group can do this
 
+- Write ten test dialogues each in a copy of `data/dialogues.csv`, before the step 4 rules
+  exist. Keep the filled copy outside the repo until the rules are finished.
 - Verify the sentences: all 146 test and 523 training rows are still `checked_by = AI`.
   Start with `data/test.csv`. Every result depends on it.
 - Check the linguistic rules, and change or add at least one.
@@ -93,6 +97,8 @@ is no 3D house. Storing a copy of Three.js in the repo would remove the risk.
 
 - **Never write or change a rule because of `data/test.csv`.** Use the training
   sentences and `develop_rules.py`. The errors listed in `TEAM_GUIDE.md` stay unfixed.
+- **Whoever writes the step 4 rules must not read the filled dialogues.** AI agents: do
+  not write dialogues, and do not open the filled file before the rules are finished.
 - Never invent results, data or references. Only report what a script printed.
 - Only a person may replace `AI` in `checked_by`.
 - Keep the code simple enough for all four members to explain. Explain new parts in
@@ -109,3 +115,4 @@ is no 3D house. Storing a copy of Three.js in the repo would remove the risk.
 |---|---|---|
 | 22 Dec 2026 | Aziz | 3D house and page, dataset, classifiers, linguistic rules, first results |
 | 24 Dec 2026 | Louay | Checked the repo against the guidelines, listed the bugs, created this file |
+| 24 Dec 2026 | Louay | Approved the design of step 4, added the design document and the empty dialogue file |

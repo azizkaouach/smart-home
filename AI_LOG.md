@@ -17,6 +17,7 @@ ourselves, honestly. The instructor may ask to see our prompts, so keep the chat
 | 2026-12-22 | We tested the site and found that "the oven made the room so hott!!!" turned the oven on | Found the cause and added two rules (event, comfort) with tests | Tried the sentence on the site | We found this error in the AI's first rules and had it corrected |
 | 2026-12-22 | "It's not cold in here" raised the heating. We decided that it should lower it | Wrote our decision as a rule, with tests, and added the "not too cold" case | _to fill in_ | The meaning of the rule was our decision |
 | 2026-12-24 | Compare the repo with the guidelines and write down the state of the project | Ran the tests and `evaluate.py` again, tried new sentences, listed the bugs found, wrote `PROGRESS.md` | _to fill in_ | _to fill in_ |
+| 2026-12-24 | A design for reference resolution and syntactic ambiguity, before any code. We asked for code simple enough for all of us to explain | Three approaches with a recommendation (a small NLTK grammar), a trial of the grammar, `docs/step4-design.md`, and `data/dialogues.csv` with empty rows for our own dialogues | _to fill in_ | _to fill in_ |
 
 ## Still needed
 

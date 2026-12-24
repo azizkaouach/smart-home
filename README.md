@@ -14,7 +14,7 @@ classifier?
 | 2a | 523 training and 146 test sentences | Built and reviewed by AI, **not yet verified by the group** |
 | 2b | Intent and sentiment classifiers | Done, first results below |
 | 3 | Linguistic rules, ON/OFF switch, reasoning panel | First version done, **the group must check the rules** |
-| 4 | Reference resolution and syntactic ambiguity | Not started |
+| 4 | Reference resolution and syntactic ambiguity | Designed (`docs/step4-design.md`), not built |
 | 5 | Voice input and the noise test | Not started |
 | 6 | Feedback dashboard, LLM comparison, final evaluation | Not started |
 
@@ -75,6 +75,7 @@ internet. Without it, the chat and the device buttons still work.
 | `data/` | Training sentences, test sentences and labelling guide |
 | `tests/` | Automatic checks for the house and the data |
 | `PROGRESS.md` | What is done, known bugs, what is left. Read first |
+| `docs/step4-design.md` | The design of step 4, and how to write its test dialogues |
 | `TEAM_GUIDE.md` | Explanations for group members |
 | `AI_LOG.md` | Notes for the AI-use declaration |
 
