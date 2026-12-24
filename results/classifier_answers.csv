@@ -3,26 +3,26 @@ T1,did i leave the light on in the garage,ask_state,,neutral,keyword_trap,massiv
 T2,Is the window open or shut?,ask_state,,neutral,keyword_trap,generated,window_open,ask_state,neutral,0.99,True,ask_state,neutral,question,True,Question about the state of the house
 T3,Did anyone open the door today?,ask_state,,neutral,keyword_trap,generated,door_open,door_open,neutral,0.45,True,ask_state,neutral,question,True,Question about the state of the house
 T4,Was the oven turned off after dinner?,ask_state,,neutral,keyword_trap,generated,oven_off,ask_state,neutral,0.69,True,ask_state,neutral,question,True,Question about the state of the house
-T5,How many degrees is it in the living room?,ask_state,,neutral,,generated,unrelated,ask_state,neutral,0.58,True,ask_state,neutral,,True,
+T5,How many degrees is it in the living room?,ask_state,,neutral,,generated,unrelated,ask_state,neutral,0.58,True,ask_state,neutral,question,True,
 T6,I'd like to know if the lights are off.,ask_state,,neutral,keyword_trap,generated,lights_off,ask_state,neutral,0.78,True,ask_state,neutral,question,True,Question about the state of the house
 T7,is teh oven stil on,ask_state,,neutral,typo,generated,oven_on,ask_state,neutral,0.89,True,ask_state,neutral,question,True,Question about the state of the house
 T8,"I'm panicking, is the oven off?",ask_state,,negative,keyword_trap,generated,oven_off,oven_off,neutral,0.87,True,ask_state,neutral,question,True,Question about the state of the house
 T9,"Why is it so horribly cold, what's the thermostat at?",ask_state,,negative,,generated,heat_up,ask_state,negative,0.46,True,ask_state,negative,question,True,Question about the state of the house
-T10,"This temperature is heavenly, what is it set to?",ask_state,,positive,,generated,unrelated,ask_state,neutral,0.93,True,ask_state,neutral,,True,
-T11,Pull the front door to.,door_close,direct,neutral,,generated,unrelated,door_open,neutral,0.42,True,door_open,neutral,,True,
+T10,"This temperature is heavenly, what is it set to?",ask_state,,positive,,generated,unrelated,ask_state,neutral,0.93,True,ask_state,neutral,question,True,
+T11,Pull the front door to.,door_close,direct,neutral,,generated,unrelated,door_open,neutral,0.42,True,door_open,neutral,hint,True,
 T12,shut teh door please,door_close,direct,neutral,typo,generated,door_close,door_close,neutral,0.99,True,door_close,neutral,request,True,Command: an action verb with a device and no subject
-T13,"Can the door be closed, please?",door_close,conventional,neutral,,generated,unrelated,door_close,neutral,0.97,True,door_close,neutral,,True,
-T14,The toddler is heading for the street.,door_close,hint,neutral,indirect,generated,unrelated,unrelated,negative,0.30,False,unrelated,negative,,False,
-T15,The visitors have gone and the hallway is open to everyone.,door_close,hint,neutral,indirect,generated,unrelated,ask_state,neutral,0.27,False,ask_state,neutral,,False,
-T16,Who left the entrance open? That's so careless.,door_close,hint,negative,indirect,generated,unrelated,door_close,neutral,0.59,True,door_close,neutral,,True,
+T13,"Can the door be closed, please?",door_close,conventional,neutral,,generated,unrelated,door_close,neutral,0.97,True,door_close,neutral,request,True,
+T14,The toddler is heading for the street.,door_close,hint,neutral,indirect,generated,unrelated,unrelated,negative,0.30,False,unrelated,negative,other,False,
+T15,The visitors have gone and the hallway is open to everyone.,door_close,hint,neutral,indirect,generated,unrelated,ask_state,neutral,0.27,False,ask_state,neutral,question,False,
+T16,Who left the entrance open? That's so careless.,door_close,hint,negative,indirect,generated,unrelated,door_close,neutral,0.59,True,door_close,neutral,request,True,
 T17,"Shut the door, I'm sick of that draught.",door_close,direct,negative,,generated,door_close,window_close,negative,0.48,True,door_close,negative,request,True,"Command: an action verb with a device and no subject; Emotion words, with negation taken into account"
 T18,"Lovely to see them all, now close the door please.",door_close,direct,positive,,generated,door_close,door_close,positive,0.95,True,door_close,positive,request,True,"Command: an action verb with a device and no subject; Emotion words, with negation taken into account"
-T19,get the door open please,door_open,direct,neutral,,generated,door_open,door_open,neutral,1.00,True,door_open,neutral,,True,
-T20,Buzz him in.,door_open,direct,neutral,idiom,generated,unrelated,heat_down,neutral,0.14,False,heat_down,neutral,,False,
-T21,Could you possibly let me in?,door_open,conventional,neutral,,generated,unrelated,door_open,neutral,0.38,False,door_open,neutral,,False,
-T22,The doorbell just rang.,door_open,hint,neutral,indirect,generated,unrelated,praise,neutral,0.15,False,praise,neutral,,False,
-T23,Grandma is waiting outside.,door_open,hint,neutral,indirect,generated,unrelated,unrelated,neutral,0.24,False,unrelated,neutral,,False,
-T24,"I'm locked out and it's pouring, I can't believe this.",door_open,hint,negative,indirect,generated,unrelated,heat_down,negative,0.45,True,heat_down,negative,,True,
+T19,get the door open please,door_open,direct,neutral,,generated,door_open,door_open,neutral,1.00,True,door_open,neutral,request,True,
+T20,Buzz him in.,door_open,direct,neutral,idiom,generated,unrelated,heat_down,neutral,0.14,False,heat_down,neutral,hint,False,
+T21,Could you possibly let me in?,door_open,conventional,neutral,,generated,unrelated,door_open,neutral,0.38,False,door_open,neutral,hint,False,
+T22,The doorbell just rang.,door_open,hint,neutral,indirect,generated,unrelated,praise,neutral,0.15,False,praise,neutral,feedback,False,
+T23,Grandma is waiting outside.,door_open,hint,neutral,indirect,generated,unrelated,unrelated,neutral,0.24,False,unrelated,neutral,other,False,
+T24,"I'm locked out and it's pouring, I can't believe this.",door_open,hint,negative,indirect,generated,unrelated,heat_down,negative,0.45,True,heat_down,negative,request,True,
 T25,"Open this door immediately, I'm losing my temper!",door_open,direct,negative,,generated,door_open,door_open,negative,0.66,True,door_open,negative,request,True,Command: an action verb with a device and no subject
 T26,"Yay, my parcel is here, open the door!",door_open,direct,positive,,generated,door_open,door_open,neutral,0.99,True,door_open,neutral,request,True,Command: an action verb with a device and no subject
 T27,Please do not shut the window.,forbid,,neutral,negation,generated,window_close,forbid,neutral,0.69,True,forbid,neutral,prohibition,True,"Prohibition: ""please do not shut the window"""
@@ -30,118 +30,118 @@ T28,I'd rather you didn't open the door.,forbid,,neutral,negation,generated,door
 T29,The oven shouldn't be turned off before six.,forbid,,neutral,negation,generated,oven_off,praise,neutral,0.24,False,forbid,neutral,prohibition,True,"Prohibition: ""the oven shouldnt be turned off before six"""
 T30,Under no circumstances open the window.,forbid,,neutral,negation,generated,window_open,window_open,neutral,0.89,True,forbid,neutral,prohibition,True,"Prohibition: ""under no circumstances open the window"""
 T31,Leave the door open.,forbid,,neutral,keyword_trap,generated,door_open,forbid,neutral,0.86,True,forbid,neutral,prohibition,True,"Prohibition: ""leave the door open"""
-T32,"Hands off the heating, please.",forbid,,neutral,keyword_trap,generated,unrelated,heat_up,neutral,0.38,False,heat_up,neutral,,False,
-T33,dont trun on the lights,forbid,,neutral,typo,generated,lights_on,forbid,neutral,0.93,True,forbid,neutral,,True,
+T32,"Hands off the heating, please.",forbid,,neutral,keyword_trap,generated,unrelated,heat_up,neutral,0.38,False,heat_up,neutral,request,False,
+T33,dont trun on the lights,forbid,,neutral,typo,generated,lights_on,forbid,neutral,0.93,True,forbid,neutral,prohibition,True,
 T34,"I hate the dark, so don't switch the light off!",forbid,,negative,negation,generated,lights_off,lights_on,neutral,0.62,True,forbid,negative,prohibition,True,"Prohibition: ""so dont switch the light off""; Emotion words, with negation taken into account"
 T35,"How many times must I say it, do not open that door!",forbid,,negative,negation,generated,door_open,forbid,negative,0.59,True,forbid,negative,prohibition,True,"Prohibition: ""do not open that door"""
 T36,"I'm enjoying the fresh air, so don't shut the window.",forbid,,positive,negation,generated,window_close,forbid,neutral,0.31,False,forbid,neutral,prohibition,True,"Prohibition: ""so dont shut the window"""
 T37,"Everything is wonderful, no need to touch the lights.",forbid,,positive,negation,generated,unrelated,forbid,neutral,0.86,True,forbid,positive,prohibition,True,"Prohibition: ""no need to touch the lights""; Emotion words, with negation taken into account"
-T38,Bring the heat down a notch.,heat_down,direct,neutral,,generated,unrelated,heat_down,neutral,0.98,True,heat_down,neutral,,True,
-T39,"to hot, trun the heating donw",heat_down,direct,neutral,typo,generated,heat_down,heat_down,neutral,0.54,True,heat_down,neutral,,True,
-T40,Is there any chance of making it less warm?,heat_down,conventional,neutral,,generated,heat_down,unrelated,neutral,0.30,False,unrelated,neutral,,False,
-T41,My shirt is sticking to my back.,heat_down,hint,neutral,indirect,generated,unrelated,unrelated,neutral,0.77,True,unrelated,neutral,,True,
-T42,It's tropical in this living room.,heat_down,hint,neutral,indirect,generated,unrelated,window_open,neutral,0.47,True,window_open,neutral,,True,
-T43,"Great, I've always dreamed of living in a sauna.",heat_down,hint,negative,irony,generated,unrelated,heat_down,negative,0.28,False,heat_down,positive,,False,"Emotion words, with negation taken into account"
+T38,Bring the heat down a notch.,heat_down,direct,neutral,,generated,unrelated,heat_down,neutral,0.98,True,heat_down,neutral,request,True,
+T39,"to hot, trun the heating donw",heat_down,direct,neutral,typo,generated,heat_down,heat_down,neutral,0.54,True,heat_down,neutral,hint,True,
+T40,Is there any chance of making it less warm?,heat_down,conventional,neutral,,generated,heat_down,unrelated,neutral,0.30,False,unrelated,neutral,other,False,
+T41,My shirt is sticking to my back.,heat_down,hint,neutral,indirect,generated,unrelated,unrelated,neutral,0.77,True,unrelated,neutral,other,True,
+T42,It's tropical in this living room.,heat_down,hint,neutral,indirect,generated,unrelated,window_open,neutral,0.47,True,window_open,neutral,hint,True,
+T43,"Great, I've always dreamed of living in a sauna.",heat_down,hint,negative,irony,generated,unrelated,heat_down,negative,0.28,False,heat_down,positive,hint,False,"Emotion words, with negation taken into account"
 T44,"This heat is revolting, turn it down.",heat_down,direct,negative,,generated,unrelated,heat_down,negative,1.00,True,heat_down,negative,request,True,Command: an action verb with a device and no subject
 T45,"Beautifully cosy, thank you, but slightly cooler please.",heat_down,direct,positive,,generated,unrelated,praise,positive,0.83,True,praise,positive,feedback,True,"Positive opinion and no request; Emotion words, with negation taken into account"
-T46,Crank up the heat.,heat_up,direct,neutral,,generated,unrelated,heat_up,neutral,0.97,True,heat_up,neutral,,True,
-T47,make it warmre please,heat_up,direct,neutral,typo,generated,unrelated,heat_up,neutral,0.81,True,heat_up,neutral,,True,
-T48,Is there any way you could heat this room?,heat_up,conventional,neutral,,generated,unrelated,heat_up,neutral,0.38,False,heat_up,neutral,,False,
-T49,I'm wearing two jumpers and a scarf indoors.,heat_up,hint,neutral,indirect,generated,unrelated,heat_down,neutral,0.54,True,heat_down,neutral,,True,
-T50,It's brass monkeys in here.,heat_up,hint,neutral,idiom,generated,unrelated,heat_up,neutral,0.30,False,heat_up,neutral,,False,
-T51,My fingers are numb and I'm miserable.,heat_up,hint,negative,indirect,generated,unrelated,heat_up,negative,0.35,False,heat_up,negative,,False,"Emotion words, with negation taken into account"
+T46,Crank up the heat.,heat_up,direct,neutral,,generated,unrelated,heat_up,neutral,0.97,True,heat_up,neutral,request,True,
+T47,make it warmre please,heat_up,direct,neutral,typo,generated,unrelated,heat_up,neutral,0.81,True,heat_up,neutral,hint,True,
+T48,Is there any way you could heat this room?,heat_up,conventional,neutral,,generated,unrelated,heat_up,neutral,0.38,False,heat_up,neutral,hint,False,
+T49,I'm wearing two jumpers and a scarf indoors.,heat_up,hint,neutral,indirect,generated,unrelated,heat_down,neutral,0.54,True,heat_down,neutral,hint,True,
+T50,It's brass monkeys in here.,heat_up,hint,neutral,idiom,generated,unrelated,heat_up,neutral,0.30,False,heat_up,neutral,hint,False,
+T51,My fingers are numb and I'm miserable.,heat_up,hint,negative,indirect,generated,unrelated,heat_up,negative,0.35,False,heat_up,negative,hint,False,"Emotion words, with negation taken into account"
 T52,"This place is a dreadful icebox, put the heating up.",heat_up,direct,negative,,generated,heat_up,heat_up,neutral,0.94,True,heat_up,negative,request,True,"Command: an action verb with a device and no subject; Emotion words, with negation taken into account"
-T53,"The place looks gorgeous, but bump the heat up a little.",heat_up,direct,positive,contrast,generated,unrelated,heat_up,neutral,0.84,True,heat_up,neutral,,True,
+T53,"The place looks gorgeous, but bump the heat up a little.",heat_up,direct,positive,contrast,generated,unrelated,heat_up,neutral,0.84,True,heat_up,neutral,request,True,
 T54,put the lights off now,lights_off,direct,neutral,,massive,lights_off,lights_off,neutral,0.94,True,lights_off,neutral,request,True,Command: an action verb with a device and no subject
-T55,discontinue use of lights,lights_off,direct,neutral,,massive,unrelated,lights_off,neutral,0.35,False,lights_off,neutral,,False,
-T56,cease operating lights,lights_off,direct,neutral,,massive,unrelated,lights_off,neutral,0.38,False,lights_off,neutral,,False,
-T57,no lights in the kitchen,lights_off,direct,neutral,,massive,unrelated,lights_off,neutral,0.73,True,lights_off,neutral,,True,
+T55,discontinue use of lights,lights_off,direct,neutral,,massive,unrelated,lights_off,neutral,0.35,False,lights_off,neutral,hint,False,
+T56,cease operating lights,lights_off,direct,neutral,,massive,unrelated,lights_off,neutral,0.38,False,lights_off,neutral,hint,False,
+T57,no lights in the kitchen,lights_off,direct,neutral,,massive,unrelated,lights_off,neutral,0.73,True,lights_off,neutral,hint,True,
 T58,shut the lights off,lights_off,direct,neutral,,massive,lights_off,lights_off,neutral,1.00,True,lights_off,neutral,request,True,Command: an action verb with a device and no subject
 T59,turn off overhead light,lights_off,direct,neutral,,massive,lights_off,lights_off,neutral,0.96,True,lights_off,neutral,request,True,Command: an action verb with a device and no subject
 T60,could you turn the light off,lights_off,conventional,neutral,,massive,lights_off,lights_off,neutral,0.94,True,lights_off,neutral,request,True,Command: an action verb with a device and no subject
-T61,can you make the lights go out,lights_off,conventional,neutral,,massive,unrelated,lights_on,neutral,0.38,False,lights_on,neutral,,False,
-T62,i'm going to sleep now,lights_off,hint,neutral,indirect,massive,unrelated,lights_off,neutral,0.48,True,lights_off,neutral,,True,
-T63,This glare is giving me a horrible headache.,lights_off,hint,negative,indirect,generated,unrelated,report_problem,negative,0.49,True,report_problem,negative,,True,"Emotion words, with negation taken into account"
+T61,can you make the lights go out,lights_off,conventional,neutral,,massive,unrelated,lights_on,neutral,0.38,False,lights_on,neutral,request,False,
+T62,i'm going to sleep now,lights_off,hint,neutral,indirect,massive,unrelated,lights_off,neutral,0.48,True,lights_off,neutral,hint,True,
+T63,This glare is giving me a horrible headache.,lights_off,hint,negative,indirect,generated,unrelated,report_problem,negative,0.49,True,report_problem,negative,problem,True,"Emotion words, with negation taken into account"
 T64,"What a lovely evening, now kill the lights.",lights_off,direct,positive,,generated,unrelated,praise,positive,0.45,True,lights_off,positive,request,True,"Command: an action verb with a device and no subject; Emotion words, with negation taken into account"
-T65,light up the lights in the kitchen,lights_on,direct,neutral,,massive,unrelated,lights_off,neutral,0.86,True,lights_off,neutral,,True,
+T65,light up the lights in the kitchen,lights_on,direct,neutral,,massive,unrelated,lights_off,neutral,0.86,True,lights_off,neutral,request,True,
 T66,please turn on my balcony lights,lights_on,direct,neutral,,massive,lights_on,lights_on,neutral,0.89,True,lights_on,neutral,request,True,Command: an action verb with a device and no subject
-T67,more lights please,lights_on,direct,neutral,,massive,unrelated,lights_on,neutral,0.95,True,lights_on,neutral,,True,
-T68,give me more light,lights_on,direct,neutral,,massive,unrelated,lights_on,neutral,0.66,True,lights_on,neutral,,True,
-T69,i can't see turn up the lights,lights_on,direct,neutral,,massive,unrelated,lights_on,neutral,0.96,True,lights_on,neutral,,True,
-T70,can you make the room brighter,lights_on,conventional,neutral,,massive,unrelated,lights_on,neutral,0.92,True,lights_on,neutral,,True,
-T71,and the darkness has fallen,lights_on,hint,neutral,indirect,massive,unrelated,lights_on,neutral,0.64,True,lights_on,neutral,,True,
-T72,"It's pitch black, get some light in this kitchen, I'm losing my patience.",lights_on,direct,negative,,generated,unrelated,lights_on,neutral,0.33,False,lights_on,neutral,,False,
-T73,"I just stubbed my toe because it's so dark, how irritating.",lights_on,hint,negative,indirect,generated,unrelated,lights_on,negative,0.55,True,lights_on,negative,,True,"Emotion words, with negation taken into account"
+T67,more lights please,lights_on,direct,neutral,,massive,unrelated,lights_on,neutral,0.95,True,lights_on,neutral,hint,True,
+T68,give me more light,lights_on,direct,neutral,,massive,unrelated,lights_on,neutral,0.66,True,lights_on,neutral,hint,True,
+T69,i can't see turn up the lights,lights_on,direct,neutral,,massive,unrelated,lights_on,neutral,0.96,True,lights_on,neutral,request,True,
+T70,can you make the room brighter,lights_on,conventional,neutral,,massive,unrelated,lights_on,neutral,0.92,True,lights_on,neutral,hint,True,
+T71,and the darkness has fallen,lights_on,hint,neutral,indirect,massive,unrelated,lights_on,neutral,0.64,True,lights_on,neutral,hint,True,
+T72,"It's pitch black, get some light in this kitchen, I'm losing my patience.",lights_on,direct,negative,,generated,unrelated,lights_on,neutral,0.33,False,lights_on,neutral,hint,False,
+T73,"I just stubbed my toe because it's so dark, how irritating.",lights_on,hint,negative,indirect,generated,unrelated,lights_on,negative,0.55,True,lights_on,negative,hint,True,"Emotion words, with negation taken into account"
 T74,"Movie's over and it was brilliant, lights back on please!",lights_on,direct,positive,,generated,lights_on,lights_on,neutral,0.67,True,praise,positive,feedback,True,"Positive opinion and no request; Emotion words, with negation taken into account"
-T75,"No more oven, thanks.",oven_off,direct,neutral,,generated,unrelated,praise,positive,0.90,True,praise,positive,,True,
-T76,swich of the oven,oven_off,direct,neutral,typo,generated,unrelated,oven_off,neutral,0.50,True,oven_off,neutral,,True,
+T75,"No more oven, thanks.",oven_off,direct,neutral,,generated,unrelated,praise,positive,0.90,True,praise,positive,feedback,True,
+T76,swich of the oven,oven_off,direct,neutral,typo,generated,unrelated,oven_off,neutral,0.50,True,oven_off,neutral,hint,True,
 T77,Do you think you could shut the oven down?,oven_off,conventional,neutral,,generated,unrelated,heat_down,neutral,0.36,False,ask_state,neutral,question,True,Question about the state of the house
-T78,The pie has been in there long enough.,oven_off,hint,neutral,indirect,generated,unrelated,ask_state,neutral,0.29,False,ask_state,neutral,,False,
-T79,The bread is baked.,oven_off,hint,neutral,indirect,generated,unrelated,praise,neutral,0.32,False,praise,neutral,,False,
-T80,"The muffins are turning black, what a disaster!",oven_off,hint,negative,indirect,generated,unrelated,unrelated,neutral,0.44,True,unrelated,neutral,,True,
+T78,The pie has been in there long enough.,oven_off,hint,neutral,indirect,generated,unrelated,ask_state,neutral,0.29,False,ask_state,neutral,question,False,
+T79,The bread is baked.,oven_off,hint,neutral,indirect,generated,unrelated,praise,neutral,0.32,False,praise,neutral,feedback,False,
+T80,"The muffins are turning black, what a disaster!",oven_off,hint,negative,indirect,generated,unrelated,unrelated,neutral,0.44,True,unrelated,neutral,other,True,
 T81,"Get that oven off, the smoke is awful!",oven_off,direct,negative,,generated,oven_off,oven_off,negative,0.94,True,report_problem,negative,feedback,True,"Negative opinion about a device; Emotion words, with negation taken into account"
 T82,"Smoke everywhere, but the roast looks amazing! Oven off please.",oven_off,direct,positive,contrast,generated,oven_off,oven_off,neutral,0.94,True,oven_off,positive,request,True,"Command: an action verb with a device and no subject; Contrast: the part after ""but"" counts"
-T83,Get the oven hot for me.,oven_on,direct,neutral,,generated,heat_down,oven_on,neutral,0.66,True,oven_on,neutral,,True,
-T84,trun on the ovne,oven_on,direct,neutral,typo,generated,unrelated,lights_on,neutral,0.68,True,lights_on,neutral,,True,
+T83,Get the oven hot for me.,oven_on,direct,neutral,,generated,heat_down,oven_on,neutral,0.66,True,oven_on,neutral,hint,True,
+T84,trun on the ovne,oven_on,direct,neutral,typo,generated,unrelated,lights_on,neutral,0.68,True,lights_on,neutral,request,True,
 T85,Is it possible to have the oven switched on?,oven_on,conventional,neutral,,generated,oven_on,ask_state,neutral,0.93,True,ask_state,neutral,question,True,Question about the state of the house
-T86,The potatoes are peeled and ready for roasting.,oven_on,hint,neutral,indirect,generated,unrelated,unrelated,neutral,0.56,True,unrelated,neutral,,True,
-T87,I'm going to make a batch of muffins.,oven_on,hint,neutral,indirect,generated,unrelated,unrelated,neutral,0.54,True,unrelated,neutral,,True,
-T88,"Yes! It's apple pie night, my favourite!",oven_on,hint,positive,indirect,generated,unrelated,report_problem,neutral,0.22,False,report_problem,neutral,,False,
+T86,The potatoes are peeled and ready for roasting.,oven_on,hint,neutral,indirect,generated,unrelated,unrelated,neutral,0.56,True,unrelated,neutral,other,True,
+T87,I'm going to make a batch of muffins.,oven_on,hint,neutral,indirect,generated,unrelated,unrelated,neutral,0.54,True,unrelated,neutral,other,True,
+T88,"Yes! It's apple pie night, my favourite!",oven_on,hint,positive,indirect,generated,unrelated,report_problem,neutral,0.22,False,report_problem,neutral,problem,False,
 T89,"I'm late and stressed, just switch the oven on.",oven_on,direct,negative,,generated,oven_on,oven_on,neutral,0.97,True,oven_on,neutral,request,True,Command: an action verb with a device and no subject
 T90,"I love Sundays. Oven on for the roast, please.",oven_on,direct,positive,,generated,oven_on,oven_on,neutral,0.75,True,praise,positive,feedback,True,"Positive opinion and no request; Emotion words, with negation taken into account"
 T91,"Thanks a million, you're brilliant.",praise,,positive,,generated,unrelated,praise,positive,0.94,True,praise,positive,feedback,True,"Positive opinion and no request; Emotion words, with negation taken into account"
-T92,The living room looks gorgeous in this light.,praise,,positive,,generated,unrelated,lights_off,neutral,0.23,False,lights_off,neutral,,False,
+T92,The living room looks gorgeous in this light.,praise,,positive,,generated,unrelated,lights_off,neutral,0.23,False,lights_off,neutral,hint,False,
 T93,"I can't complain, it's really comfortable.",praise,,positive,negation,generated,unrelated,heat_down,negative,0.38,False,praise,positive,feedback,True,"Positive opinion and no request; Emotion words, with negation taken into account"
 T94,It doesn't get better than this.,praise,,positive,negation,generated,unrelated,report_problem,neutral,0.71,True,praise,positive,feedback,True,"Positive opinion and no request; Emotion words, with negation taken into account"
 T95,"I was sceptical at first, but this system is fantastic.",praise,,positive,contrast,generated,unrelated,report_problem,negative,0.29,False,praise,positive,feedback,True,"Positive opinion and no request; Contrast: the part after ""but"" counts"
 T96,"Good call opening the window, it feels so fresh.",praise,,positive,keyword_trap,generated,unrelated,window_open,neutral,0.47,True,praise,positive,feedback,True,"Positive opinion and no request; Emotion words, with negation taken into account"
-T97,I'm delighted with the new oven.,praise,,positive,keyword_trap,generated,unrelated,praise,positive,0.85,True,praise,positive,,True,
-T98,You're a lifesaver.,praise,,positive,idiom,generated,unrelated,praise,positive,0.59,True,praise,positive,,True,
+T97,I'm delighted with the new oven.,praise,,positive,keyword_trap,generated,unrelated,praise,positive,0.85,True,praise,positive,feedback,True,
+T98,You're a lifesaver.,praise,,positive,idiom,generated,unrelated,praise,positive,0.59,True,praise,positive,feedback,True,
 T99,The warmth in here is delightful.,praise,,positive,,generated,unrelated,ask_state,neutral,0.64,True,praise,positive,feedback,True,"Positive opinion and no request; Emotion words, with negation taken into account"
 T100,"I said open the window and nothing happened, how frustrating.",report_problem,,negative,keyword_trap,generated,window_open,window_open,negative,0.76,True,report_problem,negative,feedback,True,"Negative opinion about a device; Emotion words, with negation taken into account"
-T101,The door refuses to close and I've had enough.,report_problem,,negative,keyword_trap,generated,door_close,door_close,neutral,0.73,True,door_close,neutral,,True,
+T101,The door refuses to close and I've had enough.,report_problem,,negative,keyword_trap,generated,door_close,door_close,neutral,0.73,True,door_close,neutral,request,True,
 T102,"Brilliant, the oven switched itself off halfway through my cake.",report_problem,,negative,irony,generated,oven_off,oven_off,neutral,0.80,True,report_problem,positive,problem,True,"A device is the subject of a past event, so this is not a command; Emotion words, with negation taken into account"
 T103,"Oh wonderful, the lights are flashing like a disco again.",report_problem,,negative,irony,generated,unrelated,report_problem,negative,0.74,True,report_problem,negative,problem,True,A device is the subject of something going wrong; Irony: a positive opening followed by a problem
 T104,"The app is nice, but the heating is hopeless.",report_problem,,negative,contrast,generated,unrelated,report_problem,negative,0.46,True,praise,positive,feedback,True,"Positive opinion and no request; Emotion words, with negation taken into account"
 T105,I'm not happy with how the lights work.,report_problem,,negative,negation,generated,unrelated,praise,positive,0.95,True,report_problem,negative,feedback,True,"Negative opinion about a device; Emotion words, with negation taken into account"
-T106,This assistant is a waste of money.,report_problem,,negative,,generated,unrelated,unrelated,neutral,0.43,True,unrelated,neutral,,True,
+T106,This assistant is a waste of money.,report_problem,,negative,,generated,unrelated,unrelated,neutral,0.43,True,unrelated,neutral,other,True,
 T107,The window won't close all the way.,report_problem,,neutral,keyword_trap,generated,window_close,window_close,neutral,0.55,True,report_problem,neutral,problem,True,A device is the subject of something going wrong
-T108,The oven switches on without being asked.,report_problem,,neutral,keyword_trap,generated,oven_on,report_problem,negative,0.49,True,report_problem,negative,,True,
+T108,The oven switches on without being asked.,report_problem,,neutral,keyword_trap,generated,oven_on,report_problem,negative,0.49,True,report_problem,negative,problem,True,
 T109,The thermostat isn't responding.,report_problem,,neutral,negation,generated,unrelated,report_problem,neutral,0.76,True,report_problem,neutral,problem,True,A device is the subject of something going wrong
-T110,what's this week's weather,unrelated,,neutral,,massive,unrelated,unrelated,neutral,0.92,True,unrelated,neutral,,True,
-T111,should i bring an umbrella tomorrow,unrelated,,neutral,,massive,unrelated,unrelated,neutral,0.82,True,unrelated,neutral,,True,
-T112,wake me up at five am this week,unrelated,,neutral,,massive,unrelated,unrelated,neutral,0.87,True,unrelated,neutral,,True,
-T113,please ring the wake up alarm at eight am next saturday,unrelated,,neutral,,massive,unrelated,unrelated,neutral,0.79,True,unrelated,neutral,,True,
-T114,play my rock playlist,unrelated,,neutral,,massive,unrelated,unrelated,neutral,0.98,True,unrelated,neutral,,True,
-T115,turn on my playlist and play third song in the queue,unrelated,,neutral,keyword_trap,massive,unrelated,unrelated,neutral,0.93,True,unrelated,neutral,,True,
-T116,mark today as the start of my diet,unrelated,,neutral,,massive,unrelated,unrelated,neutral,0.89,True,unrelated,neutral,,True,
-T117,set a notification for sports game,unrelated,,neutral,,massive,unrelated,unrelated,neutral,0.97,True,unrelated,neutral,,True,
-T118,when does the super bowl officially start,unrelated,,neutral,keyword_trap,massive,unrelated,unrelated,neutral,0.70,True,unrelated,neutral,,True,
-T119,what is the highest building in the world,unrelated,,neutral,,massive,unrelated,ask_state,neutral,0.76,True,ask_state,neutral,,True,
-T120,tell me some business news,unrelated,,neutral,,massive,unrelated,unrelated,neutral,0.96,True,unrelated,neutral,,True,
-T121,what are the breaking news,unrelated,,neutral,,massive,unrelated,unrelated,neutral,0.84,True,unrelated,neutral,,True,
-T122,how long should i boil the eggs,unrelated,,neutral,,massive,unrelated,unrelated,neutral,0.81,True,unrelated,neutral,,True,
-T123,how do i make a pizza,unrelated,,neutral,keyword_trap,massive,unrelated,unrelated,neutral,0.93,True,unrelated,neutral,,True,
-T124,when is the next train to glasgow from aberdeen,unrelated,,neutral,,massive,unrelated,unrelated,neutral,0.90,True,unrelated,neutral,,True,
-T125,email chelsea,unrelated,,neutral,,massive,unrelated,unrelated,neutral,0.97,True,unrelated,neutral,,True,
-T126,please email my team,unrelated,,neutral,,massive,unrelated,unrelated,neutral,0.98,True,unrelated,neutral,,True,
-T127,send a giggle my way,unrelated,,neutral,,massive,unrelated,unrelated,neutral,0.90,True,unrelated,neutral,,True,
-T128,can you make me some coffee,unrelated,,neutral,,massive,unrelated,unrelated,neutral,0.95,True,unrelated,neutral,,True,
-T129,turn on the vacuum cleaner,unrelated,,neutral,keyword_trap,massive,unrelated,unrelated,neutral,0.97,True,unrelated,neutral,,True,
-T130,hoover the hallway,unrelated,,neutral,,massive,unrelated,door_close,neutral,0.35,False,door_close,neutral,,False,
-T131,Pull the window shut.,window_close,direct,neutral,,generated,window_close,window_close,neutral,0.97,True,window_close,neutral,,True,
-T132,clsoe the window plz,window_close,direct,neutral,typo,generated,unrelated,window_close,neutral,0.85,True,window_close,neutral,,True,
+T110,what's this week's weather,unrelated,,neutral,,massive,unrelated,unrelated,neutral,0.92,True,unrelated,neutral,other,True,
+T111,should i bring an umbrella tomorrow,unrelated,,neutral,,massive,unrelated,unrelated,neutral,0.82,True,unrelated,neutral,other,True,
+T112,wake me up at five am this week,unrelated,,neutral,,massive,unrelated,unrelated,neutral,0.87,True,unrelated,neutral,other,True,
+T113,please ring the wake up alarm at eight am next saturday,unrelated,,neutral,,massive,unrelated,unrelated,neutral,0.79,True,unrelated,neutral,other,True,
+T114,play my rock playlist,unrelated,,neutral,,massive,unrelated,unrelated,neutral,0.98,True,unrelated,neutral,other,True,
+T115,turn on my playlist and play third song in the queue,unrelated,,neutral,keyword_trap,massive,unrelated,unrelated,neutral,0.93,True,unrelated,neutral,other,True,
+T116,mark today as the start of my diet,unrelated,,neutral,,massive,unrelated,unrelated,neutral,0.89,True,unrelated,neutral,other,True,
+T117,set a notification for sports game,unrelated,,neutral,,massive,unrelated,unrelated,neutral,0.97,True,unrelated,neutral,other,True,
+T118,when does the super bowl officially start,unrelated,,neutral,keyword_trap,massive,unrelated,unrelated,neutral,0.70,True,unrelated,neutral,other,True,
+T119,what is the highest building in the world,unrelated,,neutral,,massive,unrelated,ask_state,neutral,0.76,True,ask_state,neutral,question,True,
+T120,tell me some business news,unrelated,,neutral,,massive,unrelated,unrelated,neutral,0.96,True,unrelated,neutral,other,True,
+T121,what are the breaking news,unrelated,,neutral,,massive,unrelated,unrelated,neutral,0.84,True,unrelated,neutral,other,True,
+T122,how long should i boil the eggs,unrelated,,neutral,,massive,unrelated,unrelated,neutral,0.81,True,unrelated,neutral,other,True,
+T123,how do i make a pizza,unrelated,,neutral,keyword_trap,massive,unrelated,unrelated,neutral,0.93,True,unrelated,neutral,other,True,
+T124,when is the next train to glasgow from aberdeen,unrelated,,neutral,,massive,unrelated,unrelated,neutral,0.90,True,unrelated,neutral,other,True,
+T125,email chelsea,unrelated,,neutral,,massive,unrelated,unrelated,neutral,0.97,True,unrelated,neutral,other,True,
+T126,please email my team,unrelated,,neutral,,massive,unrelated,unrelated,neutral,0.98,True,unrelated,neutral,other,True,
+T127,send a giggle my way,unrelated,,neutral,,massive,unrelated,unrelated,neutral,0.90,True,unrelated,neutral,other,True,
+T128,can you make me some coffee,unrelated,,neutral,,massive,unrelated,unrelated,neutral,0.95,True,unrelated,neutral,other,True,
+T129,turn on the vacuum cleaner,unrelated,,neutral,keyword_trap,massive,unrelated,unrelated,neutral,0.97,True,unrelated,neutral,other,True,
+T130,hoover the hallway,unrelated,,neutral,,massive,unrelated,door_close,neutral,0.35,False,door_close,neutral,hint,False,
+T131,Pull the window shut.,window_close,direct,neutral,,generated,window_close,window_close,neutral,0.97,True,window_close,neutral,request,True,
+T132,clsoe the window plz,window_close,direct,neutral,typo,generated,unrelated,window_close,neutral,0.85,True,window_close,neutral,hint,True,
 T133,Do you mind shutting the window?,window_close,conventional,neutral,,generated,unrelated,window_close,neutral,0.79,True,window_close,neutral,request,True,Command: an action verb with a device and no subject
-T134,The carpet by the sill is getting wet.,window_close,hint,neutral,indirect,generated,unrelated,unrelated,neutral,0.23,False,unrelated,neutral,,False,
-T135,A storm is on its way.,window_close,hint,neutral,indirect,generated,unrelated,unrelated,neutral,0.56,True,unrelated,neutral,,True,
-T136,Those barking dogs outside are infuriating.,window_close,hint,negative,indirect,generated,unrelated,ask_state,neutral,0.24,False,ask_state,neutral,,False,
+T134,The carpet by the sill is getting wet.,window_close,hint,neutral,indirect,generated,unrelated,unrelated,neutral,0.23,False,unrelated,neutral,other,False,
+T135,A storm is on its way.,window_close,hint,neutral,indirect,generated,unrelated,unrelated,neutral,0.56,True,unrelated,neutral,other,True,
+T136,Those barking dogs outside are infuriating.,window_close,hint,negative,indirect,generated,unrelated,ask_state,neutral,0.24,False,ask_state,neutral,question,False,
 T137,"I like fresh air, but this wind is horrible, close the window.",window_close,direct,negative,contrast,generated,window_close,window_open,negative,0.50,True,window_close,negative,request,True,"Command: an action verb with a device and no subject; Contrast: the part after ""but"" counts"
 T138,"The room smells wonderful now, you can shut the window.",window_close,direct,positive,,generated,window_close,window_open,neutral,0.63,True,window_close,positive,request,True,"Command: an action verb with a device and no subject; Emotion words, with negation taken into account"
-T139,get that window open,window_open,direct,neutral,,generated,window_open,window_open,negative,0.61,True,window_open,negative,,True,
-T140,opne the windwo pls,window_open,direct,neutral,typo,generated,unrelated,window_open,neutral,0.16,False,window_open,neutral,,False,
-T141,Any chance you could open the window?,window_open,conventional,neutral,,generated,window_open,window_open,neutral,0.91,True,window_open,neutral,,True,
-T142,The kitchen is full of smoke.,window_open,hint,neutral,indirect,generated,unrelated,ask_state,neutral,0.36,False,ask_state,neutral,,False,
-T143,I need to clear the air in here after frying fish.,window_open,hint,neutral,indirect,generated,unrelated,window_open,neutral,0.74,True,window_open,neutral,,True,
-T144,"Yuck, it stinks of old socks.",window_open,hint,negative,indirect,generated,unrelated,unrelated,neutral,0.51,True,unrelated,negative,,True,"Emotion words, with negation taken into account"
+T139,get that window open,window_open,direct,neutral,,generated,window_open,window_open,negative,0.61,True,window_open,negative,request,True,
+T140,opne the windwo pls,window_open,direct,neutral,typo,generated,unrelated,window_open,neutral,0.16,False,window_open,neutral,hint,False,
+T141,Any chance you could open the window?,window_open,conventional,neutral,,generated,window_open,window_open,neutral,0.91,True,window_open,neutral,request,True,
+T142,The kitchen is full of smoke.,window_open,hint,neutral,indirect,generated,unrelated,ask_state,neutral,0.36,False,ask_state,neutral,question,False,
+T143,I need to clear the air in here after frying fish.,window_open,hint,neutral,indirect,generated,unrelated,window_open,neutral,0.74,True,window_open,neutral,hint,True,
+T144,"Yuck, it stinks of old socks.",window_open,hint,negative,indirect,generated,unrelated,unrelated,neutral,0.51,True,unrelated,negative,other,True,"Emotion words, with negation taken into account"
 T145,"For heaven's sake, open the window, I'm suffocating.",window_open,direct,negative,,generated,window_open,window_open,neutral,0.77,True,window_open,negative,request,True,Command: an action verb with a device and no subject; Emphatic expression of annoyance or alarm
 T146,"I adore this house, but it needs air, so open the window.",window_open,direct,positive,contrast,generated,window_open,window_open,negative,0.98,True,window_open,negative,request,True,Command: an action verb with a device and no subject

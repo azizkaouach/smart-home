@@ -12,10 +12,10 @@ from itertools import groupby
 
 from classifier import CHOSEN_ALPHA, CHOSEN_FEATURES, build, load
 from context import mentions, readings, refer, split
-from grammar import draw, parse, targets
+from grammar import MEANS, draw, parse, targets
 from house import ROOMS
 from keyword_baseline import DEVICE_WORDS
-from rules import analyse
+from rules import analyse, base
 
 # Below this confidence the house asks instead of acting (see compare_models.py).
 MINIMUM_CONFIDENCE = 0.40
@@ -46,6 +46,25 @@ def classify(text):
             str(models()["sentiment"].predict([text])[0]))
 
 
+ACT_OF_INTENT = {"ask_state": "question", "forbid": "prohibition", "report_problem": "problem",
+                 "praise": "feedback", "unrelated": "other"}
+
+
+def names_an_action(text):
+    """Does the sentence say what to do ("lights off", "make it warmer")?"""
+    words = [base(word) for word in re.findall(r"[a-z]+", text.lower())]
+    return any(word in MEANS or word in ("turn", "switch", "change") for word in words)
+
+
+def dialogue_act(rule_act, intent, text):
+    """The rules decide first, by the form of the sentence. Otherwise the intent decides.
+    A wish for an action is a request if the action is named, and a hint if it is not
+    (the definition in data/LABELLING_GUIDE.md)."""
+    if rule_act or intent in ACT_OF_INTENT:
+        return rule_act or ACT_OF_INTENT[intent]
+    return "request" if names_an_action(text) else "hint"
+
+
 def interpret(text, linguistics=True):
     guess, confidence, guessed_sentiment = classify(text)
     rules = analyse(text) if linguistics else {"act": None, "intent": None, "sentiment": None, "reasons": []}
@@ -60,7 +79,7 @@ def interpret(text, linguistics=True):
     return {
         "linguistics": linguistics,
         "guess": guess, "confidence": confidence, "guessed_sentiment": guessed_sentiment,
-        "act": rules["act"], "reasons": rules["reasons"],
+        "act": dialogue_act(rules["act"], intent, text) if linguistics else None, "reasons": rules["reasons"],
         "intent": intent, "sure": sure, "sentiment": sentiment,
         "device": device, "action": action, "mentioned": mentioned, "about": mentions(text),
         "asks_warmth": bool(re.search(r"\b(?:warm|hot|cold|cool)", lowered)),

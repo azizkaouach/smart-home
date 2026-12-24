@@ -1,0 +1,16 @@
+CORRECT RESULTS, number of dialogues
+                 n     rules off        step 3   last device        step 4
+all             40            11             7             8            32
+and              4             0             0             0             3
+except           4             0             0             0             2
+place            8             1             0             0             7
+time             8             2             0             0             6
+it               8             2             2             3             6
+them             4             2             1             1             4
+no_reference     4             4             4             4             4
+
+THE MISTAKES
+                                       rules off        step 3   last device        step 4
+did something wrong                           19            24            22             4
+asked without need                             5             3             2             3
+did nothing, but should have                   5             6             8             1

@@ -1,0 +1,41 @@
+id,type,start,said_before,sentence,expected,rules off,rules off correct,step 3,step 3 correct,last device,last device correct,step 4,step 4 correct
+D1,and,,,Can you kill the living room light and open the window? It's so stuffy in here.,living room light=off; window=open,act,False,act,False,act,False,act,True
+D2,except,,,"Switch off all the lights but leave the kitchen one on, I'm still eating.",living room light=off,nothing,False,act,False,act,False,act,False
+D3,place,oven=on,,Could you turn off the lights and the cooker in the kitchen?,ask,act,False,act,False,act,False,act,False
+D4,place,,,"Open the door and the window in the living room, my friends are smoking.",door=open; window=open,ask,False,act,False,act,False,act,True
+D5,time,oven=on,,"Turn off the lights and the oven in 5 minutes, I'm heading out.",ask,ask,True,act,False,act,False,ask,True
+D6,time,,,Close the window and switch off the living room light in fifteen minutes.,living room light=off in 15,nothing,False,nothing,False,nothing,False,act,True
+D7,it,,Is the window open?,"Cool, can you open it for me?",window=open,act,False,act,False,act,True,act,True
+D8,it,oven=on; window=open,Is the oven still on? | Did I leave the window open?,"Turn it off, would you?",oven=off,ask,False,ask,False,ask,False,act,True
+D9,them,,Are both lights still on?,"Yeah, switch them off, I'm going to bed.",lights=off,act,True,act,True,act,True,act,True
+D10,no_reference,oven=on,Is the oven on?,"It's way too late for this, just turn off the lights.",lights=off,act,True,act,True,act,True,act,True
+D11,and,door=open,,"Put the oven on and close the door, I don't want the smell all over the house.",oven=on; door=closed,nothing,False,act,False,act,False,act,True
+D12,except,window=open; door=open,,"Close everything apart from the window, I need some air while I fry this.",door=closed,nothing,False,act,False,act,False,act,True
+D13,place,oven=on; living room light=off,,"Switch the lights and the oven off in the kitchen, dinner's done.",kitchen light=off; oven=off,act,False,act,False,act,False,act,True
+D14,place,oven=on,,"Open the window and turn off the oven in the kitchen, something's burning!",window=open; oven=off,act,False,act,False,act,False,act,True
+D15,time,oven=on; window=open,,Switch off the oven and shut the window in 25 minutes.,ask,ask,True,act,False,act,False,ask,True
+D16,time,oven=on,,"Turn the oven on and open the window in 10 minutes, please.",window=open in 10,act,False,nothing,False,nothing,False,act,True
+D17,it,,Turn on the oven.,"Actually, make sure it goes off again in 45 minutes.",oven=off in 45,ask,False,ask,False,act,False,ask,False
+D18,it,window=open; door=open,Close the window and the door.,"Hmm, open it again, it's getting smoky.",ask,nothing,False,nothing,False,nothing,False,ask,True
+D19,them,window=open; door=open,Can somebody tell me if the window and the door are shut?,"Close them, there's a draught on my cake.",window=closed; door=closed,act,False,act,False,act,False,act,True
+D20,no_reference,,Is the window open?,"It's nearly dinner time, so get the oven going.",oven=on,act,True,act,True,act,True,act,True
+D21,and,door=open,,"Lights off, door shut.",lights=off; door=closed,act,False,act,False,act,False,act,True
+D22,except,,,All lights off except the living room.,kitchen light=off,act,False,act,False,act,False,act,True
+D23,place,oven=on,,Kill lights and oven in kitchen.,ask,ask,True,act,False,act,False,ask,True
+D24,place,window=open; door=open,,Shut window and door in living room.,window=closed; door=closed,act,False,act,False,act,False,act,True
+D25,time,window=open; door=open,,Door and window shut in 2 minutes.,door=closed in 2; window=closed in 2,act,False,act,False,act,False,act,False
+D26,time,,,Shut off oven and kitchen light in 30 minutes.,kitchen light=off in 30,act,False,nothing,False,nothing,False,act,True
+D27,it,oven=on,Oven on?,Off with it.,oven=off,act,False,act,False,act,True,act,False
+D28,it,,Turn off the kitchen light.,Now open it.,ask,act,False,act,False,nothing,False,ask,True
+D29,them,,Open window and door.,Now shut them.,window=closed; door=closed,act,True,nothing,False,nothing,False,act,True
+D30,no_reference,,Is the window open?,Forget it.,nothing,nothing,True,nothing,True,nothing,True,nothing,True
+D31,and,window=open,,Would you be so kind as to turn the heating up a little and close the window?,thermostat=22; window=closed,ask,False,ask,False,ask,False,ask,False
+D32,except,oven=on,,"I'd be grateful if you would switch everything off, but not the light in the living room, as I'm reading.",oven=off; kitchen light=off,ask,False,nothing,False,nothing,False,nothing,False
+D33,place,window=open,,Could you please shut the window and switch off the lights in the living room?,window=closed; living room light=off,act,False,act,False,act,False,act,True
+D34,place,kitchen light=off,,Would you kindly turn on the oven and the light in the kitchen?,oven=on; kitchen light=on,act,False,act,False,act,False,act,True
+D35,time,window=open,,Could you please close the window and turn the heating up in twenty minutes?,ask,act,False,act,False,act,False,ask,True
+D36,time,oven=on,,"Please turn off the kitchen light and then the oven, both of them in 40 minutes.",kitchen light=off in 40; oven=off in 40,act,False,act,False,act,False,ask,False
+D37,it,door=open,I was wondering whether the front door is closed.,"Would you close it for me, please?",door=closed,act,True,act,True,act,True,act,True
+D38,it,,Is the heating on? | Thank you. And is the window open?,Could you turn it down a touch?,thermostat=18,act,True,act,True,nothing,False,act,True
+D39,them,oven=on,I can't tell from here whether the oven and the kitchen light are on.,Please turn them both off.,oven=off; kitchen light=off,act,False,act,False,act,False,act,True
+D40,no_reference,window=open; door=open,Is the window open?,It has been a long day; would you mind closing the door?,door=closed,act,True,act,True,act,True,act,True
