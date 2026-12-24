@@ -1,0 +1,128 @@
+"""Pragmatics: what "it" and "them" refer to, and every reading of a message.
+
+The memory holds the devices named in the last three messages. "It" is the most
+recent single device that fits the action: a door can be closed, an oven cannot.
+"""
+import re
+from itertools import product
+
+from grammar import is_possible, parse, targets
+from house import ACTIONS, ROOMS
+from keyword_baseline import DEVICE_WORDS
+from rules import clauses, request_in
+
+REMEMBERED_MESSAGES = 3
+NAMES = {**DEVICE_WORDS, "windows": "window", "doors": "door"}
+MENTION = re.compile(rf"(?:\b({'|'.join(ROOMS)}) )?\b({'|'.join(sorted(NAMES, key=len, reverse=True))})\b"
+                     rf"(?: (?:is )?in the ({'|'.join(ROOMS)}))?")
+
+
+def mentions(text):
+    """The devices named in a piece of text, with their room and number."""
+    found = []
+    for before, word, after in MENTION.findall(text.lower()):
+        device = NAMES[word]
+        room = (before or after or None) if device == "lights" else None
+        found.append({"device": device, "room": room, "plural": word.endswith("s")})
+    return found
+
+
+class Memory:
+    def __init__(self):
+        self.messages = []   # one list of groups per message; a group was named together
+        self.question = []   # the readings we asked about, while we wait for an answer
+
+    def groups(self):
+        return [group for message in self.messages for group in message]
+
+    def remember(self, text, actions):
+        """Store what the message named. If it named nothing, store what was changed."""
+        groups = [group for part in split(text) if (group := mentions(part))]
+        if not groups and actions:
+            groups = [[{"device": a["device"], "room": a["room"], "plural": a["device"] == "lights" and not a["room"]}
+                       for a in actions]]
+        self.messages = (self.messages + [groups])[-REMEMBERED_MESSAGES:]
+
+
+def refer(pronoun, action, groups):
+    """The possible referents, as a list of choices. Each choice is a list of devices.
+
+    Two passes: first the number must agree ("it" is one, "them" is several). If
+    nothing agrees, "The lights are on. Turn it off" is still understood.
+    """
+    for number_agrees in (True, False):
+        for group in reversed(groups):
+            fitting = []
+            for thing in group:
+                if action in ACTIONS[thing["device"]] and thing not in fitting:
+                    fitting.append(thing)
+            if pronoun == "them" and (len(fitting) > 1 or fitting and (fitting[0]["plural"] or not number_agrees)):
+                return [fitting]
+            if pronoun == "it" and (single := [thing for thing in fitting if not (thing["plural"] and number_agrees)]):
+                return [[thing] for thing in single]
+    only = [device for device in ACTIONS if action in ACTIONS[device]]
+    return [[{"device": only[0], "room": None}]] if len(only) == 1 else []
+
+
+def split(text):
+    """Sentences, and then their parts if the grammar cannot read the sentence as a whole."""
+    parts = []
+    for sentence in re.split(r"[.!?;]+", text):
+        parts += [sentence] if parse(sentence) else re.split(r",|\b(?:but|so|because)\b", sentence)
+    return [part for part in parts if part.strip()]
+
+
+def to_actions(tree, groups):
+    """One tree -> its possible lists of actions (several if "it" could be two things)."""
+    choices, named = [], []
+    for target in targets(tree):
+        action, minutes = target["action"], target["minutes"] or 0
+        if "pronoun" in target:
+            referents = refer(target["pronoun"], action, groups + [named])
+        elif target.get("any") and not is_possible(target):
+            if target.get("senseless"):
+                return []
+            continue  # "turn everything off" does not concern the door
+        elif is_possible(target):
+            named.append({"device": target["device"], "room": target["room"],
+                          "plural": target.get("word", "").endswith("s")})
+            referents = [[target]]
+        else:
+            return []
+        choices.append([[{"device": thing["device"], "action": action, "minutes": minutes,
+                          "room": thing["room"] if thing["device"] == "lights" else None}
+                         for thing in things] for things in referents])
+    return [sum(choice, []) for choice in product(*choices)] if choices else []
+
+
+def contradicts(actions):
+    """Opposite orders for one device at the same moment: "turn it on and off now"."""
+    orders = {}
+    for a in actions:
+        orders.setdefault((a["device"], a["room"], a["minutes"]), set()).add(a["action"])
+    return any(len(different) > 1 for different in orders.values())
+
+
+def readings(text, memory):
+    """Every reading of a message, as (list of lists of actions, trees).
+
+    Trees but no readings: it is a command, but "it" refers to nothing we know, or
+    the house cannot do it. No trees: this is not a command the grammar can read.
+    """
+    results, trees, groups = [[]], [], memory.groups()
+    for part in split(text):
+        found = parse(part)
+        if found:
+            trees += found
+            options = [actions for tree in found for actions in to_actions(tree, groups)]
+            # "Turn it on, then turn it off in 20 minutes" cannot mean both in 20 minutes.
+            options = [actions for actions in options if not contradicts(actions)] or options
+            results = [before + actions for before in results for actions in options]
+        elif (words := sum(clauses(part), [])) and (intent := request_in(words)):
+            # Not in the grammar, but the rules of step 3 recognise one action.
+            device, action = {"heat_up": ("thermostat", "up"), "heat_down": ("thermostat", "down")}.get(
+                intent) or intent.split("_")
+            room = next((room for room in ROOMS if room in part.lower()), None) if device == "lights" else None
+            results = [before + [{"device": device, "action": action, "minutes": 0, "room": room}] for before in results]
+        groups = groups + [mentions(part)]
+    return (results, trees) if trees else ([], [])
