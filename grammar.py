@@ -178,8 +178,17 @@ def is_possible(target):
     return here is None or target["room"] in (None, here)
 
 
+SCHOOL_NAMES = {"Device": "N", "Room": "N", "Minutes": "N", "Number": "Num", "Be": "V", "Degree": "Adj"}
+
+
 def draw(tree):
-    """The tree as nested lists for the page: ["VP", ["V", "open"], ...]."""
+    """The tree as nested lists for the page, with the usual names: ["VP", ["V", "open"], ...]."""
     if isinstance(tree, str):
         return tree
-    return [tree.label().split("_")[0], *(draw(child) for child in tree)]
+    label = SCHOOL_NAMES.get(tree.label(), tree.label().split("_")[0])
+    children = [draw(child) for child in tree]
+    if len(children) == 1 and children[0][0] == label:
+        return children[0]  # NP above NP above NP says nothing new
+    if all(isinstance(child, str) for child in children):
+        return [label, " ".join(children)]
+    return [label, *children]

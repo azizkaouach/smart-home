@@ -1,0 +1,11 @@
+id,word_a,word_b,sounds,sentence_a,sentence_b
+P1,on,off,n / f,Turn on the oven.,Turn off the oven.
+P2,on,off,n / f,Turn the lights on.,Turn the lights off.
+P3,hot,not,h / n,It's hot in here.,It's not in here.
+P4,cold,gold,k / g,It's cold in here.,It's gold in here.
+P5,heat,seat,h / s,Turn up the heat.,Turn up the seat.
+P6,light,right,l / r,Is the light on?,Is the right on?
+P7,warm,worn,m / n,It's too warm.,It's too worn.
+P8,house,mouse,h / m,Warm the house.,Warm the mouse.
+P9,raise,race,z / s,Raise the temperature.,Race the temperature.
+P10,shut,shot,vowel,Shut the window.,Shot the window.

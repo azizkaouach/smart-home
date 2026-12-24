@@ -113,7 +113,8 @@ def understand(text, house, memory, linguistics=True):
                           reasons=[f'Question: "{asked[1]}" is {join([name(t["device"], t["room"]) for t in referents[0]])}'])
     question, memory.question = memory.question, []
     found, trees = readings(text, memory)
-    result["trees"] = [draw(tree) for tree in trees]
+    result["trees"] = [{"tree": draw(tree), "means": [phrase(actions) for actions in own], "dropped": reason}
+                       for tree, own, reason in trees]
     if not rule_sentiment and trees and all(parse(part) for part in split(text)):
         result["sentiment"] = "neutral"  # nothing but a command: the speaker shows no feeling
     if question and not trees:
@@ -128,10 +129,11 @@ def understand(text, house, memory, linguistics=True):
         result.update(act="request", sure=True, intent="request", reasons=[explain(trees, found, choices)])
         if len(choices) == 1:
             result["actions"] = choices[0]
+            result["reasons"] += who_is_it(trees[0][0], choices[0])
         else:
             result.update(actions=[], options=[phrase(actions) for actions in choices])
             memory.question = choices
-    elif trees and (unknown := next((t for t in targets(trees[0]) if "pronoun" in t), None)):
+    elif trees and (unknown := next((t for t in targets(trees[0][0]) if "pronoun" in t), None)):
         result.update(actions=[], act="request", missing=unknown["action"],
                       reasons=[f'A command, but nothing we talked about fits "{unknown["pronoun"]}"'])
     memory.remember(text, result["actions"])
@@ -155,6 +157,16 @@ def answer_to(question, text):
     return matching[0] if len(matching) == 1 else None
 
 
+def who_is_it(tree, actions):
+    """For the page: what "it" was taken to mean."""
+    words = targets(tree)
+    if len(words) == len(actions):
+        return [f'"{word["pronoun"]}" is {name(a["device"], a["room"])}' for word, a in zip(words, actions) if "pronoun" in word]
+    if len(words) == 1 and "pronoun" in words[0]:
+        return [f'"{words[0]["pronoun"]}" is {join([name(a["device"], a["room"]) for a in actions])}']
+    return []
+
+
 def explain(trees, found, choices):
     """One line for the page: how many readings there were and what became of them."""
     if len(choices) > 1:
@@ -171,6 +183,12 @@ def name(device, room=None):
     if device == "lights":
         return f"the {room} light" if room else "the lights"
     return "the heating" if device == "thermostat" else f"the {device}"
+
+
+def remembered(memory):
+    """The devices in memory, most recent first, for the page."""
+    things = [name(thing["device"], thing["room"]) for group in reversed(memory.groups()) for thing in group]
+    return list(dict.fromkeys(things))
 
 
 def join(parts):

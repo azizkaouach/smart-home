@@ -104,7 +104,8 @@ def contradicts(actions):
 
 
 def readings(text, memory):
-    """Every reading of a message, as (list of lists of actions, trees).
+    """Every reading of a message, as (list of lists of actions, trees). Each tree comes
+    with its own readings and, if it was dropped, the reason: (tree, readings, reason).
 
     Trees but no readings: it is a command, but "it" refers to nothing we know, or
     the house cannot do it. No trees: this is not a command the grammar can read.
@@ -113,10 +114,17 @@ def readings(text, memory):
     for part in split(text):
         found = parse(part)
         if found:
-            trees += found
-            options = [actions for tree in found for actions in to_actions(tree, groups)]
+            options = []
+            for tree in found:
+                own = to_actions(tree, groups)
+                options += own
+                unknown = any("pronoun" in target for target in targets(tree))
+                trees.append((tree, own, None if own else "refers to nothing we know" if unknown else "impossible in this house"))
             # "Turn it on, then turn it off in 20 minutes" cannot mean both in 20 minutes.
-            options = [actions for actions in options if not contradicts(actions)] or options
+            sensible = [actions for actions in options if not contradicts(actions)]
+            if sensible and len(sensible) < len(options):
+                options = sensible
+                trees = [(tree, own, "contradicts itself" if any(map(contradicts, own)) else reason) for tree, own, reason in trees]
             results = [before + actions for before in results for actions in options]
         elif (words := sum(clauses(part), [])) and (intent := request_in(words)):
             # Not in the grammar, but the rules of step 3 recognise one action.
