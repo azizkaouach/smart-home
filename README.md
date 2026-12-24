@@ -74,6 +74,7 @@ internet. Without it, the chat and the device buttons still work.
 | `static/style.css` | Colours and layout |
 | `data/` | Training sentences, test sentences and labelling guide |
 | `tests/` | Automatic checks for the house and the data |
+| `PROGRESS.md` | What is done, known bugs, what is left. Read first |
 | `TEAM_GUIDE.md` | Explanations for group members |
 | `AI_LOG.md` | Notes for the AI-use declaration |
 
