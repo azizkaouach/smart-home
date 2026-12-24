@@ -1,0 +1,41 @@
+id,type,author,start,said_before,sentence,expected,checked_by,note
+D1,and,AI,,,Can you kill the living room light and open the window? It's so stuffy in here.,living room light=off; window=open,AI,Two separate requests; the last part is only the reason.
+D2,except,AI,,,"Switch off all the lights but leave the kitchen one on, I'm still eating.",living room light=off,AI,Only the living room light is left to switch off.
+D3,place,AI,oven=on,,Could you turn off the lights and the cooker in the kitchen?,ask,AI,"All lights or only the kitchen light; the living room light is on, so it matters."
+D4,place,AI,,,"Open the door and the window in the living room, my friends are smoking.",door=open; window=open,AI,"Both are in the living room, so both readings agree."
+D5,time,AI,oven=on,,"Turn off the lights and the oven in 5 minutes, I'm heading out.",ask,AI,Lights now or in 5 minutes.
+D6,time,AI,,,Close the window and switch off the living room light in fifteen minutes.,living room light=off in 15,AI,"Window is already closed, so its timing makes no difference."
+D7,it,AI,,Is the window open?,"Cool, can you open it for me?",window=open,AI,Only the window was named.
+D8,it,AI,oven=on; window=open,Is the oven still on? | Did I leave the window open?,"Turn it off, would you?",oven=off,AI,The window was named last but cannot be turned off.
+D9,them,AI,,Are both lights still on?,"Yeah, switch them off, I'm going to bed.",lights=off,AI,Them = the two lights.
+D10,no_reference,AI,oven=on,Is the oven on?,"It's way too late for this, just turn off the lights.",lights=off,AI,"It is about the time, not the oven."
+D11,and,AI,door=open,,"Put the oven on and close the door, I don't want the smell all over the house.",oven=on; door=closed,AI,Two requests.
+D12,except,AI,window=open; door=open,,"Close everything apart from the window, I need some air while I fry this.",door=closed,AI,Only the window and door can be closed.
+D13,place,AI,oven=on; living room light=off,,"Switch the lights and the oven off in the kitchen, dinner's done.",kitchen light=off; oven=off,AI,"Living room light already off, so both readings agree."
+D14,place,AI,oven=on,,"Open the window and turn off the oven in the kitchen, something's burning!",window=open; oven=off,AI,"There is no kitchen window, so the room belongs to the oven."
+D15,time,AI,oven=on; window=open,,Switch off the oven and shut the window in 25 minutes.,ask,AI,Oven now or in 25 minutes.
+D16,time,AI,oven=on,,"Turn the oven on and open the window in 10 minutes, please.",window=open in 10,AI,"Oven is already on, so its timing makes no difference."
+D17,it,AI,,Turn on the oven.,"Actually, make sure it goes off again in 45 minutes.",oven=off in 45,AI,It = the oven just switched on.
+D18,it,AI,window=open; door=open,Close the window and the door.,"Hmm, open it again, it's getting smoky.",ask,AI,Window and door both fit and were named together.
+D19,them,AI,window=open; door=open,Can somebody tell me if the window and the door are shut?,"Close them, there's a draught on my cake.",window=closed; door=closed,AI,Them = window and door.
+D20,no_reference,AI,,Is the window open?,"It's nearly dinner time, so get the oven going.",oven=on,AI,It is about the time.
+D21,and,AI,door=open,,"Lights off, door shut.",lights=off; door=closed,AI,Two short commands.
+D22,except,AI,,,All lights off except the living room.,kitchen light=off,AI,Living room light stays on.
+D23,place,AI,oven=on,,Kill lights and oven in kitchen.,ask,AI,All lights or only the kitchen one.
+D24,place,AI,window=open; door=open,,Shut window and door in living room.,window=closed; door=closed,AI,Both are in the living room.
+D25,time,AI,window=open; door=open,,Door and window shut in 2 minutes.,door=closed in 2; window=closed in 2,AI,"The verb follows both, so the time covers both."
+D26,time,AI,,,Shut off oven and kitchen light in 30 minutes.,kitchen light=off in 30,AI,"Oven already off, so its timing makes no difference."
+D27,it,AI,oven=on,Oven on?,Off with it.,oven=off,AI,It = the oven.
+D28,it,AI,,Turn off the kitchen light.,Now open it.,ask,AI,A light cannot be opened; window and door both fit.
+D29,them,AI,,Open window and door.,Now shut them.,window=closed; door=closed,AI,Them = window and door.
+D30,no_reference,AI,,Is the window open?,Forget it.,nothing,AI,An idiom; nothing is requested.
+D31,and,AI,window=open,,Would you be so kind as to turn the heating up a little and close the window?,thermostat=22; window=closed,AI,One step up is 2 degrees.
+D32,except,AI,oven=on,,"I'd be grateful if you would switch everything off, but not the light in the living room, as I'm reading.",oven=off; kitchen light=off,AI,"Everything that can be switched off, minus one light."
+D33,place,AI,window=open,,Could you please shut the window and switch off the lights in the living room?,window=closed; living room light=off,AI,The window is in the living room anyway.
+D34,place,AI,kitchen light=off,,Would you kindly turn on the oven and the light in the kitchen?,oven=on; kitchen light=on,AI,Both readings mean the oven and the kitchen light.
+D35,time,AI,window=open,,Could you please close the window and turn the heating up in twenty minutes?,ask,AI,Window now or in 20 minutes.
+D36,time,AI,oven=on,,"Please turn off the kitchen light and then the oven, both of them in 40 minutes.",kitchen light=off in 40; oven=off in 40,AI,Both of them settles the timing.
+D37,it,AI,door=open,I was wondering whether the front door is closed.,"Would you close it for me, please?",door=closed,AI,Only the door was named.
+D38,it,AI,,Is the heating on? | Thank you. And is the window open?,Could you turn it down a touch?,thermostat=18,AI,Only the heating can be turned down.
+D39,them,AI,oven=on,I can't tell from here whether the oven and the kitchen light are on.,Please turn them both off.,oven=off; kitchen light=off,AI,Them = the two devices just named.
+D40,no_reference,AI,window=open; door=open,Is the window open?,It has been a long day; would you mind closing the door?,door=closed,AI,"It is not a device, and the door is named."

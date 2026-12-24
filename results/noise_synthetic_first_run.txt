@@ -1,0 +1,30 @@
+Speakers: David, Hazel, Zira
+
+ON / OFF: both make sense, so the house must ask when it is unsure
+                            n   right  opposite   other   opposite, asked   right, asked
+clean                      12      12         0       0                 0              0
+white noise 10 dB          12      12         0       0                 0              0
+white noise 0 dB           12       9         2       1                 0              1
+people talking 10 dB       12      11         1       0                 0              0
+people talking 0 dB        12       6         3       3                 1              4
+
+WORDS OF THE HOUSE (heat, not seat): right before and after the repair
+                            n   Whisper  + repair
+clean                      24        24        24
+white noise 10 dB          24        23        23
+white noise 0 dB           24        13        14
+people talking 10 dB       24        23        23
+people talking 0 dB        24         8         8
+
+ERRORS OF WHISPER FOR EACH PAIR, all conditions
+                            n   wrong  took the partner
+P1 on / off                30       4                 1
+P2 on / off                30       6                 5
+P3 hot / not               30       6                 2
+P4 cold / gold             30      14                 1
+P5 heat / seat             30       9                 0
+P6 light / right           30       7                 1
+P7 warm / worn             30      18                 3
+P8 house / mouse           30      11                 0
+P9 raise / race            30      10                 5
+P10 shut / shot            30      13                 2

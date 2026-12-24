@@ -1,87 +1,98 @@
-// The page: chat, device buttons, and passing the house state to the 3D view.
+// The page: conversation, analysis, devices and feedback.
 // Python decides what happens. This file only sends requests and shows results.
 
-const messages = document.querySelector("#messages");
-const form = document.querySelector("#command-form");
-const input = document.querySelector("#command");
-const rulesSwitch = document.querySelector("#linguistics");
-const deviceList = document.querySelector("#devices");
+import { scenarios } from "./demo.js";
+import { drawTree } from "./tree.js";
+import { createRecorder } from "./voice.js";
+
+const $ = (selector) => document.querySelector(selector);
+const messages = $("#messages");
+const input = $("#command");
 
 let state = null;
 let house3d = null;
 
-// ---------- talking to Python ----------
+// ---------- small helpers ----------
 
-async function send(url, body) {
-  const options = body && {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  };
-  const response = await fetch(url, options);
-  const data = await response.json();
+function make(tag, text = "", className = "") {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  if (className) element.className = className;
+  return element;
+}
+
+function makeButton(label, onClick) {
+  const button = make("button", label);
+  button.type = "button";
+  button.addEventListener("click", onClick);
+  return button;
+}
+
+async function send(url, body, method = "POST") {
+  const isSound = body instanceof Blob;
+  const response = await fetch(url, body === undefined ? { method } : {
+    method,
+    headers: isSound ? {} : { "Content-Type": "application/json" },
+    body: isSound ? body : JSON.stringify(body),
+  }).catch(() => { throw new Error("I can't reach the house. Check that app.py is still running."); });
+  const data = await response.json().catch(() => ({})); // an error page is not JSON
   if (!response.ok) throw new Error(data.error || "The request failed.");
   return data;
 }
 
-function showState(newState) {
-  state = newState;
-  drawDevices();
-  house3d?.update(state);
+// ---------- conversation: numbered utterances ----------
+
+function addLine(who, text) {
+  const line = make("p", "", who);
+  line.append(make("span", who === "user" ? "You" : "House", "who"), make("span", text, "what"));
+  return line;
 }
 
-// ---------- chat ----------
-
-function addMessage(who, text, note) {
-  const item = document.createElement("li");
-  item.className = who;
-  item.textContent = text;
-  if (note) {
-    const small = document.createElement("small");
-    small.textContent = note;
-    item.append(small);
-  }
-  messages.append(item);
-  messages.scrollTop = messages.scrollHeight;
+function addTurn(text, note) {
+  const turn = make("li");
+  turn.append(addLine("user", text));
+  if (note) turn.append(make("small", note));
+  messages.append(turn);
+  turn.scrollIntoView({ block: "end" });
+  return turn;
 }
 
-function showError(error) {
-  const offline = error instanceof TypeError;
-  addMessage("error", offline ? "I can't reach the house. Check that app.py is still running." : error.message);
+function showError(error, turn) {
+  console.error(error);
+  (turn || messages.appendChild(make("li", "", "unnumbered"))).append(addLine("error", error.message));
+  messages.lastElementChild.scrollIntoView({ block: "end" });
 }
 
-// The panel over the house: what the classifier guessed and what the rules did.
-function showReasoning(reasoning) {
-  const describe = (intent, sentiment) => `${intent.replace("_", " ")}, ${sentiment}`;
-  const guess = describe(reasoning.guess, reasoning.guessed_sentiment);
-  const final = describe(reasoning.intent, reasoning.sentiment);
-  document.querySelector("#r-guess").textContent = `${guess} (${Math.round(reasoning.confidence * 100)}% sure of the intent)`;
-  document.querySelector("#r-act").textContent = reasoning.act || (reasoning.linguistics ? "no rule applies" : "not checked");
-  const reasons = reasoning.reasons.length ? reasoning.reasons : [reasoning.linguistics ? "none" : "rules are off"];
-  document.querySelector("#r-reasons").replaceChildren(...reasons.map((reason) => {
-    const item = document.createElement("li");
-    item.textContent = reason;
-    return item;
-  }));
-  const answer = document.querySelector("#r-final");
-  answer.textContent = reasoning.sure ? final : `${final} (too unsure, so I asked)`;
-  answer.classList.toggle("corrected", guess !== final);
-  document.querySelector("#reasoning").hidden = false;
+// Buttons under a question. Once it is answered they become plain text.
+function addChoices(turn, choices) {
+  const row = make("div", "", "choices");
+  for (const [label, onClick] of choices) row.append(makeButton(label, onClick));
+  turn.append(row);
+  turn.scrollIntoView({ block: "end" });
 }
 
-async function say(text) {
-  addMessage("user", text);
+async function say(text, { spoken = false, heard = "" } = {}) {
+  document.querySelectorAll(".choices button").forEach((button) => button.replaceWith(make("span", button.textContent)));
+  const turn = addTurn(text, heard && heard !== text ? `Heard “${heard}”` : "");
   try {
-    const data = await send("/api/command", { text, linguistics: rulesSwitch.checked });
-    addMessage("bot", data.reply, data.reasoning.linguistics ? "" : "Linguistic rules off");
-    showReasoning(data.reasoning);
-    showState(data.state);
+    const data = await send("/api/command", { text, spoken, linguistics: $("#linguistics").checked });
+    const options = data.reasoning.options;
+    turn.append(addLine("bot", options.length ? "Do you mean:" : data.reply));
+    addChoices(turn, options.map((option, i) => [`${i + 1}. ${option}`, () => say(`${i + 1}`)]));
+    turn.tabIndex = 0;
+    turn.title = "Show the analysis again";
+    const select = () => showAnalysis(data, turn);
+    turn.addEventListener("click", (event) => { if (!event.target.closest("button")) select(); });
+    turn.addEventListener("keydown", (event) => { if (event.key === "Enter" && event.target === turn) select(); });
+    showState(data.state); // first, because the house has already acted
+    if ($("#speak").checked) speak(data.reply);
+    select();
   } catch (error) {
-    showError(error);
+    showError(error, turn);
   }
 }
 
-form.addEventListener("submit", (event) => {
+$("#command-form").addEventListener("submit", (event) => {
   event.preventDefault();
   const text = input.value.trim();
   if (!text) return;
@@ -89,9 +100,101 @@ form.addEventListener("submit", (event) => {
   say(text);
 });
 
-document.querySelector("#examples").addEventListener("click", (event) => {
-  if (event.target.matches("button")) say(event.target.textContent);
+// ---------- voice ----------
+
+const mic = $("#mic");
+const recorder = createRecorder(listen, (recording) => {
+  mic.setAttribute("aria-pressed", recording);
+  mic.textContent = recording ? "Stop" : "Speak";
 });
+
+mic.addEventListener("click", async () => {
+  try {
+    await recorder.toggle();
+  } catch {
+    showError(new Error("The browser gave no access to a microphone. You can still type."));
+  }
+});
+
+async function listen(sound) {
+  mic.disabled = true;
+  mic.textContent = "Listening";
+  try {
+    const { heard, text, check } = await send("/api/speech", sound);
+    if (!text) throw new Error("I didn't hear any words.");
+    if (check) { // "on" or "off"? Ask before doing the opposite.
+      const turn = addTurn(text, "Spoken");
+      turn.append(addLine("bot", "I didn't hear that well. Did you say:"));
+      addChoices(turn, [text, check].map((option) => [option, () => say(option, { spoken: true })]));
+    } else {
+      await say(text, { spoken: true, heard });
+    }
+  } catch (error) {
+    showError(error);
+  }
+  mic.disabled = false;
+  mic.textContent = "Speak";
+}
+
+function speak(text) {
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = "en-GB";
+  speechSynthesis.cancel();
+  speechSynthesis.speak(speech);
+}
+
+// ---------- analysis ----------
+
+function showAnalysis({ reasoning, memory }, turn) {
+  messages.querySelector("[aria-current]")?.removeAttribute("aria-current");
+  turn.setAttribute("aria-current", "true");
+  $("#analysis-empty").hidden = true;
+  $("#analysis-body").hidden = false;
+  $("#r-guess").textContent = `${reasoning.guess.replace("_", " ")} (${Math.round(reasoning.confidence * 100)}%), ${reasoning.guessed_sentiment}`;
+  $("#r-act").textContent = reasoning.linguistics ? reasoning.act : "rules are off";
+  $("#r-sentiment").textContent = reasoning.sentiment;
+  const reasons = reasoning.reasons.length ? reasoning.reasons
+    : [reasoning.linguistics ? "No rule applies, so the classifier decides" : "Only the classifier decides"];
+  $("#r-reasons").replaceChildren(...reasons.map((reason) => make("li", reason)));
+  $("#r-memory").textContent = memory.join(", ") || "nothing";
+  $("#trees").replaceChildren(...reasoning.trees.map(({ tree, means, dropped }) => {
+    const figure = make("figure", "", dropped ? "dropped" : "");
+    const caption = make("figcaption", [means.join(" / "), dropped].filter(Boolean).join(": "));
+    figure.append(caption, drawTree(tree));
+    return figure;
+  }));
+  $("#trees").scrollLeft = 0;
+}
+
+// ---------- demo ----------
+
+const picker = $("#scenario");
+const next = $("#next");
+let step = 0;
+
+picker.append(...scenarios.map((scenario, i) => new Option(`${i + 1}. ${scenario.title}`, i)));
+
+function showNext() {
+  const sentences = scenarios[picker.value].say;
+  next.textContent = step < sentences.length ? `Say: “${sentences[step]}”` : "Start this example again";
+}
+
+async function playNext() {
+  const sentences = scenarios[picker.value].say;
+  if (step >= sentences.length) step = 0;
+  next.disabled = true;
+  if (step === 0) await reset();
+  await say(sentences[step]);
+  step += 1;
+  next.disabled = false;
+  next.focus({ preventScroll: true }); // Enter or Space plays the next sentence
+  showNext();
+}
+
+next.addEventListener("click", playNext);
+picker.addEventListener("change", () => { step = 0; showNext(); });
+$("#linguistics").addEventListener("change", () => { step = 0; showNext(); }); // the same example without rules
+showNext();
 
 // ---------- devices ----------
 
@@ -112,71 +215,125 @@ function toggle(device, room) {
   return act(device, opposite[current], room);
 }
 
-// Rows are built once and then updated, so keyboard focus is never lost.
+// Built once and then updated, so keyboard focus is never lost.
 const rows = [
   { name: "Living room light", device: "lights", room: "living room" },
   { name: "Kitchen light", device: "lights", room: "kitchen" },
   { name: "Window", device: "window" },
   { name: "Door", device: "door" },
   { name: "Oven", device: "oven" },
-  { name: "Thermostat", device: "thermostat" },
+  { name: "Heating", device: "thermostat" },
 ];
-
-function makeButton(label, onClick) {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.textContent = label;
-  button.addEventListener("click", onClick);
-  return button;
-}
-
 for (const row of rows) {
-  const item = document.createElement("li");
-  const name = document.createElement("span");
-  name.className = "name";
-  name.textContent = row.name;
-  row.value = document.createElement("span");
-  item.append(name, row.value);
+  const item = make("li");
+  row.value = make("span", "", "value");
   if (row.device === "thermostat") {
-    const down = makeButton("−2°", () => act("thermostat", "down"));
-    const up = makeButton("+2°", () => act("thermostat", "up"));
-    down.setAttribute("aria-label", "Lower the thermostat by 2 degrees");
-    up.setAttribute("aria-label", "Raise the thermostat by 2 degrees");
-    item.append(down, up);
+    const colder = makeButton("−", () => act("thermostat", "down"));
+    const warmer = makeButton("+", () => act("thermostat", "up"));
+    colder.setAttribute("aria-label", "Colder");
+    warmer.setAttribute("aria-label", "Warmer");
+    item.append(colder, make("span", row.name), row.value, warmer);
+    item.className = "heating";
   } else {
-    row.button = makeButton("…", () => toggle(row.device, row.room));
+    row.button = makeButton("", () => toggle(row.device, row.room));
+    row.button.append(make("span", row.name), row.value);
     item.append(row.button);
   }
-  deviceList.append(item);
+  $("#devices").append(item);
 }
 
-function drawDevices() {
-  const nextLabel = { on: "Turn off", off: "Turn on", open: "Close", closed: "Open" };
-  for (const row of rows) {
-    const value = row.room ? state.lights[row.room] : state[row.device];
-    row.value.textContent = row.device === "thermostat" ? `${value}°C` : value;
-    row.value.className = value === "on" || value === "open" ? "value active" : "value";
-    if (row.button) {
-      row.button.textContent = nextLabel[value];
-      row.button.setAttribute("aria-label", `${nextLabel[value]}: ${row.name}`);
-    }
+function showState(newState) {
+  state = newState;
+  for (const { device, room, value, button } of rows) {
+    const now = device === "lights" ? state.lights[room] : state[device];
+    value.textContent = device === "thermostat" ? `${now}°C` : now;
+    button?.classList.toggle("active", now === "on" || now === "open");
   }
+  $("#waiting").replaceChildren(...state.waiting.map(({ minutes, text }) => make("li", `In ${minutes} min: ${text}`)));
+  $("#later").hidden = state.waiting.length === 0;
+  house3d?.update(state);
+}
+
+$("#wait").addEventListener("click", async () => {
+  try { showState((await send("/api/wait")).state); } catch (error) { showError(error); }
+});
+
+async function reset() {
+  try {
+    showState((await send("/api/reset")).state);
+    messages.replaceChildren();
+    $("#analysis-empty").hidden = false;
+    $("#analysis-body").hidden = true;
+  } catch (error) {
+    showError(error);
+  }
+}
+$("#reset").addEventListener("click", () => { step = 0; showNext(); reset(); });
+
+// ---------- feedback ----------
+
+async function showFeedback(feedback) {
+  const { negative, positive } = feedback || await send("/api/feedback", undefined, "GET");
+  const total = negative.length + positive.length;
+  $("#feedback-summary").textContent = total
+    ? `${total} message${total === 1 ? "" : "s"} with a feeling: ${negative.length} negative, ${positive.length} positive. Neutral messages are not kept.`
+    : "No feedback yet. Every positive or negative message to the house appears here.";
+  $("#clear-feedback").hidden = $("#by-device").hidden = $(".columns").hidden = total === 0;
+
+  for (const [name, entries] of Object.entries({ negative, positive })) {
+    $(`#${name}-title`).textContent = `${name === "negative" ? "Negative" : "Positive"} (${entries.length})`;
+    $(`#${name}`).replaceChildren(...entries.map((entry) => {
+      const item = make("li");
+      const when = new Date(entry.time).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+      item.append(make("q", entry.text), make("small", `${when}, ${entry.spoken ? "spoken" : "typed"}`));
+      return item;
+    }));
+  }
+
+  const devices = ["lights", "window", "door", "oven", "thermostat", null];
+  const count = (entries, device) => entries.filter((entry) => entry.device === device).length;
+  const table = $("#by-device");
+  const headRow = make("tr");
+  headRow.append(make("th", "About"), make("th", "Negative"), make("th", "Positive"));
+  table.replaceChildren(headRow, ...devices.filter((device) => count(negative, device) + count(positive, device)).map((device) => {
+    const row = make("tr");
+    const label = { thermostat: "Heating", null: "The house in general" }[device] || device[0].toUpperCase() + device.slice(1);
+    row.append(make("th", label));
+    for (const [entries, kind] of [[negative, "negative"], [positive, "positive"]]) {
+      const cell = make("td");
+      const bar = make("span", String(count(entries, device)), `bar ${kind}`);
+      bar.style.setProperty("--share", count(entries, device) / Math.max(1, total));
+      cell.append(bar);
+      row.append(cell);
+    }
+    return row;
+  }));
+}
+
+$("#clear-feedback").addEventListener("click", async () => {
+  if (confirm("Delete all feedback? This cannot be undone.")) showFeedback(await send("/api/feedback", undefined, "DELETE"));
+});
+
+for (const tab of document.querySelectorAll("[data-view]")) {
+  tab.addEventListener("click", () => {
+    for (const other of document.querySelectorAll("[data-view]")) {
+      other.setAttribute("aria-pressed", other === tab);
+      $(`#${other.dataset.view}`).hidden = other !== tab;
+    }
+    if (tab.dataset.view === "feedback") showFeedback().catch(showError);
+  });
 }
 
 // ---------- start ----------
 
-send("/api/state").then(showState).catch(showError);
+send("/api/state", undefined, "GET").then(showState).catch(showError);
 
-// Loaded separately: if 3D is unavailable, the chat and buttons still work.
-try {
-  const { createHouse } = await import("./house3d.js");
-  house3d = createHouse(document.querySelector("#house"), document.querySelector("#tooltip"), toggle);
-  if (state) house3d.update(state);
-} catch (error) {
-  console.error(error);
-  const note = document.createElement("p");
-  note.className = "failed";
-  note.textContent = "The 3D house could not load. It needs an internet connection and a browser with WebGL. The chat and the device buttons still work.";
-  document.querySelector("#house").replaceChildren(note);
-  document.querySelector("#hint").hidden = true;
-}
+import("./house3d.js")
+  .then(({ createHouse }) => {
+    house3d = createHouse($("#house"), $("#tooltip"), toggle);
+    if (state) house3d.update(state);
+  })
+  .catch((error) => {
+    console.error(error);
+    $("#house").replaceChildren(make("p", "The 3D house could not start. Everything else still works.", "failed"));
+  });

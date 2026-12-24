@@ -8,56 +8,73 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   <script type="importmap">
   { "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      "three": "{{ url_for('static', filename='vendor/three.module.min.js') }}",
+      "three/addons/controls/OrbitControls.js": "{{ url_for('static', filename='vendor/OrbitControls.js') }}"
   } }
   </script>
 </head>
 <body>
-  <main>
+  <header>
+    <h1>Smart Home Assistant</h1>
+    <nav aria-label="Views">
+      <button type="button" data-view="home" aria-pressed="true">House</button>
+      <button type="button" data-view="feedback" aria-pressed="false">Feedback</button>
+    </nav>
+    <label class="switch"><input type="checkbox" role="switch" id="linguistics" checked> Linguistic rules</label>
+    <label class="switch"><input type="checkbox" role="switch" id="speak"> Speak replies</label>
+    <button type="button" id="reset">Reset house</button>
+  </header>
+
+  <main id="home">
     <section class="stage" aria-label="3D house">
       <div id="house"></div>
-      <p id="hint">Drag to look around. Click a device to use it.</p>
       <div id="tooltip" hidden></div>
-      <section id="reasoning" aria-labelledby="reasoning-title" hidden>
-        <h2 id="reasoning-title">How I understood it</h2>
-        <dl>
-          <dt>Classifier guess</dt><dd id="r-guess"></dd>
-          <dt>Dialogue act</dt><dd id="r-act"></dd>
-          <dt>Rules used</dt><dd><ul id="r-reasons"></ul></dd>
-          <dt>Final answer</dt><dd id="r-final"></dd>
-        </dl>
-      </section>
+      <ul id="devices" aria-label="Devices"></ul>
+      <div id="later">
+        <ul id="waiting" aria-label="Actions waiting for their time"></ul>
+        <button type="button" id="wait">+10 minutes</button>
+      </div>
     </section>
 
-    <aside>
-      <h1>Smart Home Assistant</h1>
-      <label class="switch">
-        <input type="checkbox" role="switch" id="linguistics" checked>
-        Use linguistic rules
-      </label>
+    <section id="analysis" aria-labelledby="analysis-title">
+      <h2 id="analysis-title" class="visually-hidden">Analysis</h2>
+      <p id="analysis-empty">Say or type something to see how it is understood.</p>
+      <div id="analysis-body" hidden>
+        <dl>
+          <div><dt>Classifier alone</dt><dd id="r-guess"></dd></div>
+          <div><dt>Dialogue act</dt><dd id="r-act"></dd></div>
+          <div><dt>Sentiment</dt><dd id="r-sentiment"></dd></div>
+          <div><dt>Why</dt><dd><ul id="r-reasons"></ul></dd></div>
+          <div><dt>In memory</dt><dd id="r-memory"></dd></div>
+        </dl>
+        <div id="trees"></div>
+      </div>
+    </section>
 
-      <section class="chat" aria-label="Chat">
-        <ol id="messages" aria-live="polite">
-          <li class="bot">Tell me what you need, or just how you feel.</li>
-        </ol>
-        <div id="examples">
-          <button type="button">It's too hot, open the window</button>
-          <button type="button">It's freezing in here</button>
-          <button type="button">Turn off the kitchen light</button>
-        </div>
-        <form id="command-form">
-          <label for="command" class="visually-hidden">Your message</label>
-          <input id="command" autocomplete="off" maxlength="300" placeholder="Say it your way">
-          <button type="submit">Send</button>
-        </form>
-      </section>
+    <section class="talk" aria-label="Conversation">
+      <ol id="messages" aria-live="polite"></ol>
+      <div id="demo">
+        <label for="scenario">Demo</label>
+        <select id="scenario"></select>
+        <button type="button" id="next"></button>
+      </div>
+      <form id="command-form">
+        <button type="button" id="mic" aria-pressed="false">Speak</button>
+        <label for="command" class="visually-hidden">Your sentence</label>
+        <input id="command" autocomplete="off" maxlength="300" placeholder="Type what you would say">
+        <button type="submit">Send</button>
+      </form>
+    </section>
+  </main>
 
-      <section aria-labelledby="devices-title">
-        <h2 id="devices-title">Devices</h2>
-        <ul id="devices"></ul>
-      </section>
-    </aside>
+  <main id="feedback" hidden>
+    <p id="feedback-summary"></p>
+    <table id="by-device"></table>
+    <div class="columns">
+      <section aria-labelledby="negative-title"><h2 id="negative-title"></h2><ol id="negative"></ol></section>
+      <section aria-labelledby="positive-title"><h2 id="positive-title"></h2><ol id="positive"></ol></section>
+    </div>
+    <button type="button" id="clear-feedback">Delete all feedback</button>
   </main>
   <script type="module" src="{{ url_for('static', filename='app.js') }}"></script>
 </body>
