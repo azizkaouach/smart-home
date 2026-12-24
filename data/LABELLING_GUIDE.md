@@ -6,6 +6,7 @@
 |---|---|
 | `training.csv` | 523 sentences. Teaches the classifiers. |
 | `test.csv` | 146 different sentences. Only for measuring the final results. |
+| `dialogues.csv` | 40 empty rows for our own test dialogues (step 4). How to fill them in: `docs/step4-design.md` |
 | `generated_original.txt` | The first AI-written training sentences, before corrections. Do not edit. |
 | `build_training.py` | Shows how the first version of `training.csv` was made. Already run. |
 
